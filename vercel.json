@@ -1,1 +1,6 @@
-{ "functions": { "src/app/api/generate/route.ts": { "maxDuration": 300 } } }
+{
+  "functions": {
+    "src/app/api/generate/route.ts": { "maxDuration": 800 },
+    "src/app/api/generate-html/route.ts": { "maxDuration": 800 }
+  }
+}

@@ -5,7 +5,7 @@ import { magazineSystemPrompt } from "@/lib/skills/magazine";
 import { agent3dSystemPrompt, assembleAgent3d } from "@/lib/skills/3d-agent";
 
 export const runtime = "nodejs";
-export const maxDuration = 300;
+export const maxDuration = 800;
 
 // BYOK 텍스트 모델 — 기본값은 WORK_ORDER 기준, env로 교체 가능. 키는 저장·로깅하지 않음.
 const OPENAI_TEXT_MODEL = process.env.OPENAI_TEXT_MODEL || "gpt-5.5";
