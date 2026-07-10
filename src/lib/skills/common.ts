@@ -26,7 +26,7 @@ export function styleVarsBlock(tokens: StyleTokens): string {
     `--bg:${p.bg};`,
     `--ink:${p.text};`,
     `--muted:${p.muted};`,
-    `--rule:color-mix(in srgb, var(--ink) 14%, transparent);`,
+    `--rule:rgba(0,0,0,0.14);`,
     `--title-font:${tokens.typography.title};`,
     `--body-font:${tokens.typography.body};`,
     `--mono-font:${tokens.typography.mono};`

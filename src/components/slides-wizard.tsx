@@ -126,6 +126,8 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   const [htmlSkill, setHtmlSkill] = React.useState<HtmlSkill>("deck");
   const [htmlItems, setHtmlItems] = React.useState<HtmlItem[]>([]);
   const [htmlRefineTarget, setHtmlRefineTarget] = React.useState<number | null>(null);
+  const [tweaks, setTweaks] = React.useState<Tweaks | null>(null);
+  const [pdfBusy, setPdfBusy] = React.useState(false);
 
   const [deckTitle, setDeckTitle] = React.useState("Phoenix Slides 소개");
   const [content, setContent] = React.useState(
@@ -307,6 +309,13 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     if (activeKeyMissing) { setSettingsOpen(true); return; }
     const items = buildHtmlItems();
     setHtmlItems(items);
+    // deck/magazine은 Tweaks 초기값을 선택 토큰에서 세팅 (3d는 자체 팔레트라 제외)
+    if (htmlSkill !== "3d") {
+      const t = styleTokensForHtml();
+      setTweaks({ accent: t.palette.accent, bg: t.palette.bg, ink: t.palette.text, muted: t.palette.muted });
+    } else {
+      setTweaks(null);
+    }
     setRunning(true);
     for (let i = 0; i < items.length; i++) {
       setHtmlItems((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "generating" } : p)));
@@ -340,6 +349,46 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   };
 
   const doneHtml = htmlItems.filter((s) => s.status === "done" && s.html);
+
+  // 모드B PDF: 각 슬라이드를 오프스크린 same-origin(스크립트 없음) iframe에 렌더 → html2canvas → jsPDF.
+  // Tweaks 값을 #slide에 미리 주입해 화면과 동일하게 캡처. (deck/magazine 전용)
+  const exportHtmlPdf = async () => {
+    if (doneHtml.length === 0) return;
+    setPdfBusy(true);
+    try {
+      const [{ jsPDF }, h2c] = await Promise.all([import("jspdf"), import("html2canvas")]);
+      const html2canvas = h2c.default;
+      const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [1280, 720] });
+      const tweakStyle = tweaks
+        ? `<style id="pxtweak-inline">#slide{--accent:${tweaks.accent};--bg:${tweaks.bg};--ink:${tweaks.ink};--muted:${tweaks.muted}}</style>`
+        : "";
+      for (let i = 0; i < doneHtml.length; i++) {
+        const frag = doneHtml[i].html!;
+        const doc = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}</style>${tweakStyle}</head><body>${frag}</body></html>`;
+        const frame = document.createElement("iframe");
+        frame.setAttribute("sandbox", "allow-same-origin"); // 스크립트 없음 → XSS 없이 same-origin 캡처
+        frame.style.cssText = "position:fixed;left:-9999px;top:0;width:1280px;height:720px;border:0";
+        frame.srcdoc = doc;
+        document.body.appendChild(frame);
+        try {
+          await new Promise<void>((res) => { frame.onload = () => res(); setTimeout(res, 1500); });
+          const idoc = frame.contentDocument!;
+          try { await (idoc as any).fonts?.ready; } catch { /* noop */ }
+          const target = (idoc.getElementById("slide") as HTMLElement) || idoc.body;
+          const canvas = await html2canvas(target, { width: 1280, height: 720, scale: 1, backgroundColor: null, useCORS: true });
+          if (i > 0) pdf.addPage([1280, 720], "landscape");
+          pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, 1280, 720);
+        } finally {
+          frame.remove();
+        }
+      }
+      pdf.save(`${deckTitle || "phoenix-slides"}-html.pdf`);
+    } catch (e) {
+      setGlobalError(e instanceof Error ? e.message : "PDF 출력 실패");
+    } finally {
+      setPdfBusy(false);
+    }
+  };
 
   const doneSlides = slides.filter((s) => s.status === "done" && s.imageUrl);
 
@@ -704,13 +753,24 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                   </button>
                 </>
               ) : (
-                <button
-                  disabled
-                  title="3단계 편집형 PPT 변환 서버 연동(T6) 예정"
-                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold opacity-40"
-                >
-                  <Presentation className="size-3.5" /> 편집형 PPT (T6)
-                </button>
+                <>
+                  {htmlSkill !== "3d" && (
+                    <button
+                      onClick={exportHtmlPdf}
+                      disabled={doneHtml.length === 0 || pdfBusy}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold disabled:opacity-40"
+                    >
+                      {pdfBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />} PDF
+                    </button>
+                  )}
+                  <button
+                    disabled
+                    title="3단계 편집형 PPT 변환 서버 연동(T6) 예정"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold opacity-40"
+                  >
+                    <Presentation className="size-3.5" /> 편집형 PPT (T6)
+                  </button>
+                </>
               )}
             </div>
           </div>
@@ -721,6 +781,30 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                 {htmlSkill === "3d" ? "콘텐츠를 준비한 뒤 3D 아키텍처를 생성하세요" : "콘텐츠를 준비한 뒤 HTML 슬라이드를 생성하세요"}
               </div>
             ) : (
+              <>
+                {/* Tweaks 슬라이더 — accent/bg/ink/muted 실시간 반영 (deck/magazine) */}
+                {tweaks && htmlSkill !== "3d" && (
+                  <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-border bg-card px-4 py-3">
+                    <span className="flex items-center gap-1 text-xs font-bold text-navy"><Palette className="size-3.5" /> Tweaks</span>
+                    {(["accent", "bg", "ink", "muted"] as (keyof Tweaks)[]).map((k) => (
+                      <label key={k} className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
+                        {k}
+                        <input
+                          type="color"
+                          value={tweaks[k]}
+                          onChange={(e) => setTweaks((prev) => (prev ? { ...prev, [k]: e.target.value } : prev))}
+                          className="size-6 cursor-pointer rounded border border-border bg-transparent p-0"
+                        />
+                      </label>
+                    ))}
+                    <button
+                      onClick={() => { const t = styleTokensForHtml(); setTweaks({ accent: t.palette.accent, bg: t.palette.bg, ink: t.palette.text, muted: t.palette.muted }); }}
+                      className="ml-auto rounded border border-border px-2 py-1 text-[10px] font-semibold hover:bg-muted"
+                    >
+                      초기화
+                    </button>
+                  </div>
+                )}
               <div className={cn("grid gap-4", htmlSkill === "3d" ? "grid-cols-1" : "sm:grid-cols-2")}>
                 {htmlItems.map((s) => (
                   <div key={s.no} className="overflow-hidden rounded-xl border border-border bg-card">
@@ -730,7 +814,7 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                           <Loader2 className="size-6 animate-spin text-flame" />
                         </div>
                       )}
-                      {s.html && <HtmlSlidePreview html={s.html} interactive={htmlSkill === "3d"} />}
+                      {s.html && <HtmlSlidePreview html={s.html} interactive={htmlSkill === "3d"} tweaks={tweaks} />}
                       {s.status === "error" && (
                         <div className="absolute inset-0 grid place-items-center p-4 text-center text-xs font-semibold text-red-600">
                           {s.error}
@@ -750,6 +834,7 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                   </div>
                 ))}
               </div>
+              </>
             )
           ) : slides.length === 0 ? (
             <div className="grid h-72 place-items-center rounded-xl border border-dashed border-border bg-card/50 text-sm text-muted-foreground">
@@ -882,9 +967,17 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   );
 }
 
+// Tweaks 리스너 — sandbox iframe 안에서 postMessage로 CSS 커스텀 프로퍼티를 실시간 반영.
+// Adapted 발상: open-codesign packages/runtime tweaks-bridge (MIT).
+const TWEAK_LISTENER = `<script>addEventListener('message',function(e){var d=e.data;if(d&&d.t==='pxtweak'){var s=document.getElementById('slide')||document.documentElement;for(var k in d.v){s.style.setProperty(k,d.v[k]);}}});</script>`;
+
+export type Tweaks = { accent: string; bg: string; ink: string; muted: string };
+const tweakVars = (t: Tweaks) => ({ "--accent": t.accent, "--bg": t.bg, "--ink": t.ink, "--muted": t.muted });
+
 // 모드B HTML 결과 프리뷰 — 1280x720 슬라이드를 컨테이너 폭에 맞춰 스케일한 sandbox iframe.
-function HtmlSlidePreview({ html, interactive }: { html: string; interactive?: boolean }) {
+function HtmlSlidePreview({ html, interactive, tweaks }: { html: string; interactive?: boolean; tweaks?: Tweaks | null }) {
   const wrapRef = React.useRef<HTMLDivElement>(null);
+  const frameRef = React.useRef<HTMLIFrameElement>(null);
   const [scale, setScale] = React.useState(0.25);
   React.useEffect(() => {
     const el = wrapRef.current;
@@ -895,17 +988,27 @@ function HtmlSlidePreview({ html, interactive }: { html: string; interactive?: b
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  const postTweaks = React.useCallback(() => {
+    if (!tweaks || interactive) return;
+    frameRef.current?.contentWindow?.postMessage({ t: "pxtweak", v: tweakVars(tweaks) }, "*");
+  }, [tweaks, interactive]);
+  // Tweaks 변경 시 실시간 주입
+  React.useEffect(() => { postTweaks(); }, [postTweaks]);
+
   const isDoc = /^\s*<!doctype|^\s*<html/i.test(html);
   const doc = isDoc
     ? html
-    : `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>${html}</body></html>`;
+    : `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>${html}${interactive ? "" : TWEAK_LISTENER}</body></html>`;
   return (
     <div ref={wrapRef} className="absolute inset-0 overflow-hidden">
       <iframe
+        ref={frameRef}
         title="slide-preview"
         srcDoc={doc}
         sandbox="allow-scripts"
         scrolling="no"
+        onLoad={postTweaks}
         style={{
           width: 1280,
           height: 720,
