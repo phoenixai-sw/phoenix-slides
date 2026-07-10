@@ -9,7 +9,9 @@ const OPENAI_IMAGE_QUALITY = process.env.OPENAI_IMAGE_QUALITY || "high";
 const OPENAI_FALLBACK_QUALITY = process.env.OPENAI_FALLBACK_QUALITY || "medium";
 const GOOGLE_IMAGE_MODEL = process.env.GOOGLE_IMAGE_MODEL || "gemini-3.1-flash-image-preview";
 const MAX_REFERENCE_IMAGES = 4;
-const TIMEOUT_MS = 240000;
+// 품질 단계별 시간 예산 (합계 최대 660s < maxDuration 800). env로 교체 가능.
+const OPENAI_IMAGE_HIGH_TIMEOUT_MS = Number(process.env.OPENAI_IMAGE_HIGH_TIMEOUT_MS || 420000);
+const OPENAI_IMAGE_FALLBACK_TIMEOUT_MS = Number(process.env.OPENAI_IMAGE_FALLBACK_TIMEOUT_MS || 240000);
 
 type Ref = { name: string; mimeType: string; buffer: Buffer };
 
@@ -52,16 +54,16 @@ export async function POST(request: NextRequest) {
 
 async function generateOpenAI(apiKey: string, prompt: string, refs: Ref[]) {
   try {
-    return await callOpenAI(apiKey, prompt, refs, OPENAI_IMAGE_QUALITY);
+    return await callOpenAI(apiKey, prompt, refs, OPENAI_IMAGE_QUALITY, OPENAI_IMAGE_HIGH_TIMEOUT_MS);
   } catch (e) {
     const msg = e instanceof Error ? e.message : String(e);
     if (OPENAI_IMAGE_QUALITY === OPENAI_FALLBACK_QUALITY) throw e;
-    const img = await callOpenAI(apiKey, prompt, refs, OPENAI_FALLBACK_QUALITY);
+    const img = await callOpenAI(apiKey, prompt, refs, OPENAI_FALLBACK_QUALITY, OPENAI_IMAGE_FALLBACK_TIMEOUT_MS);
     return { ...img, notice: `high 품질 응답 지연으로 ${OPENAI_FALLBACK_QUALITY} 품질로 자동 전환했습니다. (${msg.slice(0, 80)})` };
   }
 }
 
-async function callOpenAI(apiKey: string, prompt: string, refs: Ref[], quality: string) {
+async function callOpenAI(apiKey: string, prompt: string, refs: Ref[], quality: string, timeoutMs: number) {
   const form = new FormData();
   form.append("model", OPENAI_IMAGE_MODEL);
   form.append("prompt", prompt);
@@ -74,8 +76,8 @@ async function callOpenAI(apiKey: string, prompt: string, refs: Ref[], quality: 
   const res = await fetchWithTimeout(
     "https://api.openai.com/v1/images/edits",
     { method: "POST", headers: { Authorization: `Bearer ${apiKey}` }, body: form },
-    TIMEOUT_MS,
-    `OpenAI ${quality} 품질 요청이 ${Math.round(TIMEOUT_MS / 1000)}초를 초과했습니다.`
+    timeoutMs,
+    `OpenAI ${quality} 품질 요청이 ${Math.round(timeoutMs / 1000)}초를 초과했습니다.`
   );
   const data = (await res.json().catch(() => null)) as { data?: Array<{ b64_json?: string }>; error?: { message?: string } } | null;
   if (!res.ok) throw new Error(data?.error?.message || `OpenAI 이미지 생성 실패 (${res.status})`);
@@ -94,7 +96,7 @@ async function generateGoogle(apiKey: string, prompt: string, refs: Ref[]) {
       headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts }] })
     },
-    TIMEOUT_MS,
+    OPENAI_IMAGE_HIGH_TIMEOUT_MS,
     "Google 이미지 생성 요청이 시간 초과되었습니다."
   );
   const data = (await res.json().catch(() => null)) as {
