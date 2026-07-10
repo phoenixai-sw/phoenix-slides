@@ -223,8 +223,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     const form = new FormData();
     form.append("prompt", buildPrompt(s, refine));
     form.append("provider", provider);
-    form.append("openaiKey", openaiKey.trim());
-    form.append("googleKey", googleKey.trim());
+    // BYOK: 선택된 provider의 키만 전송 (노출면 최소화)
+    if (provider === "openai") form.append("openaiKey", openaiKey.trim());
+    else form.append("googleKey", googleKey.trim());
     for (const f of await templateFiles()) form.append("templates", f, f.name);
     const res = await fetch("/api/generate", { method: "POST", body: form });
     const data = (await res.json().catch(() => null)) as { image?: string; notice?: string; error?: string } | null;
@@ -279,8 +280,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     const form = new FormData();
     form.append("skill", htmlSkill);
     form.append("provider", provider);
-    form.append("openaiKey", openaiKey.trim());
-    form.append("googleKey", googleKey.trim());
+    // BYOK: 선택된 provider의 키만 전송
+    if (provider === "openai") form.append("openaiKey", openaiKey.trim());
+    else form.append("googleKey", googleKey.trim());
     form.append("deckTitle", deckTitle);
     form.append("slideNo", String(item.no));
     form.append("slideTitle", item.title);
@@ -363,7 +365,7 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
         ? `<style id="pxtweak-inline">#slide{--accent:${tweaks.accent};--bg:${tweaks.bg};--ink:${tweaks.ink};--muted:${tweaks.muted}}</style>`
         : "";
       for (let i = 0; i < doneHtml.length; i++) {
-        const frag = doneHtml[i].html!;
+        const frag = sanitizeSlideFragment(doneHtml[i].html!);
         const doc = `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}</style>${tweakStyle}</head><body>${frag}</body></html>`;
         const frame = document.createElement("iframe");
         frame.setAttribute("sandbox", "allow-same-origin"); // 스크립트 없음 → XSS 없이 same-origin 캡처
@@ -974,6 +976,18 @@ const TWEAK_LISTENER = `<script>addEventListener('message',function(e){var d=e.d
 export type Tweaks = { accent: string; bg: string; ink: string; muted: string };
 const tweakVars = (t: Tweaks) => ({ "--accent": t.accent, "--bg": t.bg, "--ink": t.ink, "--muted": t.muted });
 
+// deck/magazine LLM HTML 정제 — 스크립트/이벤트핸들러/javascript: 제거.
+// iframe은 allow-scripts지만 LLM 스크립트를 없애 우리 신뢰 리스너만 실행되게 한다(인젝션 방어).
+function sanitizeSlideFragment(html: string): string {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<\/?(?:iframe|object|embed|form|link|meta|base)\b[^>]*>/gi, "")
+    .replace(/\son\w+\s*=\s*"[^"]*"/gi, "")
+    .replace(/\son\w+\s*=\s*'[^']*'/gi, "")
+    .replace(/\son\w+\s*=\s*[^\s>]+/gi, "")
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+}
+
 // 모드B HTML 결과 프리뷰 — 1280x720 슬라이드를 컨테이너 폭에 맞춰 스케일한 sandbox iframe.
 function HtmlSlidePreview({ html, interactive, tweaks }: { html: string; interactive?: boolean; tweaks?: Tweaks | null }) {
   const wrapRef = React.useRef<HTMLDivElement>(null);
@@ -997,9 +1011,10 @@ function HtmlSlidePreview({ html, interactive, tweaks }: { html: string; interac
   React.useEffect(() => { postTweaks(); }, [postTweaks]);
 
   const isDoc = /^\s*<!doctype|^\s*<html/i.test(html);
+  // 3d(interactive)는 신뢰된 프레임워크 전체 문서 → 그대로. deck/magazine 조각은 정제 후 신뢰 리스너만 주입.
   const doc = isDoc
     ? html
-    : `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>${html}${interactive ? "" : TWEAK_LISTENER}</body></html>`;
+    : `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>${sanitizeSlideFragment(html)}${TWEAK_LISTENER}</body></html>`;
   return (
     <div ref={wrapRef} className="absolute inset-0 overflow-hidden">
       <iframe

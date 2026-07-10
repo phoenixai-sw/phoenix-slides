@@ -1170,9 +1170,9 @@
       "muted": "#e8e6dc"
     },
     "typography": {
-      "title": "Macro tokens (font",
-      "body": "Macro tokens (font",
-      "mono": "monospace"
+      "title": "Charter",
+      "body": "Charter",
+      "mono": "JetBrains Mono"
     },
     "source": "open-design",
     "license": "Apache-2.0"
@@ -1474,8 +1474,8 @@
       "muted": "#fb6424"
     },
     "typography": {
-      "title": "Arial (custom)",
-      "body": "Arial (custom)",
+      "title": "Arial",
+      "body": "Arial",
       "mono": "monospace"
     },
     "source": "open-design",

@@ -27,10 +27,11 @@ if (!html.includes('id="tablist"')) throw new Error('nav patch failed');
 
 // (c) PAGES에서 탭 자동 생성 (const tabs 선언 직전에 삽입)
 const tabBuilder =
+  "var __esc=function(x){return String(x==null?'':x).replace(/[&<>\"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c];});};" +
   "document.getElementById('tablist').innerHTML = PAGES.map(function(p,i){" +
   "var n = p.tab || ('P'+(i+1));" +
   "var label = p.tabLabel || p.title || ('페이지 '+(i+1));" +
-  "return '<button class=\"tab\" role=\"tab\" aria-selected=\"'+(i===0)+'\" data-i=\"'+i+'\"><span class=\"n\">'+n+'</span>'+label+'</button>';" +
+  "return '<button class=\"tab\" role=\"tab\" aria-selected=\"'+(i===0)+'\" data-i=\"'+i+'\"><span class=\"n\">'+__esc(n)+'</span>'+__esc(label)+'</button>';" +
   "}).join('');\n";
 html = html.replace("const tabs = [...document.querySelectorAll('.tab')];",
   tabBuilder + "const tabs = [...document.querySelectorAll('.tab')];");
@@ -45,12 +46,47 @@ const out = `// 3d-agent 프레임워크 — Phoenix 3D 바이블 §12 (docs/pho
 /* eslint-disable */
 export const AGENT3D_FRAMEWORK = \`${escaped}\`;
 
-// LLM이 만든 PAGES(JSON 배열)를 프레임워크에 주입해 완전한 HTML 반환.
+const NODE_T = ["io", "slm", "llm", "data", "tool", "know", "router", "proc", "safe", "out"];
+const EDGE_FLAGS = ["o", "g", "tool"];
+const str = (s: unknown, n: number) => String(s == null ? "" : s).slice(0, n);
+// principle만 innerHTML로 렌더됨 → <b>만 허용, 나머지 태그/속성 제거.
+// (title/q/desc/eyebrow=textContent, 노드 라벨=canvas, tab=빌더의 __esc → 별도 이스케이프 불필요)
+const sanitizePrinciple = (s: unknown) => String(s == null ? "" : s)
+  .replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" } as Record<string, string>)[c])
+  .replace(/&lt;(\\/?)b&gt;/gi, "<$1b>")
+  .slice(0, 320);
+
+// LLM이 만든 PAGES(JSON 배열)를 검증·정제 후 프레임워크에 주입해 완전한 HTML 반환.
 export function assembleAgent3d(pagesJson: string): string {
-  // 안전: JSON 파싱 검증 후 그대로 삽입 (실패 시 데모 기본 페이지로 폴백은 route에서 처리)
   const parsed = JSON.parse(pagesJson);
   if (!Array.isArray(parsed) || parsed.length === 0) throw new Error("PAGES가 비어있거나 배열이 아닙니다.");
-  return AGENT3D_FRAMEWORK.replace("__PAGES__", JSON.stringify(parsed));
+  if (parsed.length > 12) throw new Error("PAGES 개수가 너무 많습니다(최대 12).");
+  const clean = parsed.map((p: any, pi: number) => {
+    if (!p || typeof p !== "object") throw new Error("PAGES[" + pi + "]가 객체가 아닙니다.");
+    const nodes = Array.isArray(p.nodes) ? p.nodes : [];
+    if (nodes.length === 0 || nodes.length > 40) throw new Error("PAGES[" + pi + "].nodes 개수가 유효하지 않습니다.");
+    const ids = new Set<string>();
+    const num = (v: any, d = 0) => (typeof v === "number" && isFinite(v) ? Math.max(-40, Math.min(40, v)) : d);
+    const cleanNodes = nodes.map((n: any, ni: number) => {
+      if (!n || typeof n.id !== "string" || !NODE_T.includes(n.t)) throw new Error("PAGES[" + pi + "].nodes[" + ni + "] id/t가 유효하지 않습니다.");
+      ids.add(n.id);
+      return { id: n.id, t: n.t, x: num(n.x), y: num(n.y), z: num(n.z), a: str(n.a, 40), b: n.b ? str(n.b, 40) : undefined };
+    });
+    const cleanEdges = (Array.isArray(p.edges) ? p.edges : [])
+      .filter((e: any) => Array.isArray(e) && ids.has(e[0]) && ids.has(e[1]))
+      .map((e: any) => (e[2] && EDGE_FLAGS.includes(e[2]) ? [e[0], e[1], e[2]] : [e[0], e[1]]));
+    return {
+      eyebrow: str(p.eyebrow, 80), title: str(p.title, 80), q: str(p.q, 120), desc: str(p.desc, 400),
+      principle: sanitizePrinciple(p.principle),
+      tab: str(p.tab, 12), tabLabel: str(p.tabLabel, 24),
+      camRadius: typeof p.camRadius === "number" && isFinite(p.camRadius) ? Math.max(9, Math.min(34, p.camRadius)) : 20,
+      nodes: cleanNodes, edges: cleanEdges
+    };
+  });
+  // <script> 블록 안에 JSON을 주입하므로 '<'를 유니코드 이스케이프 → </script> 탈출·태그 주입 차단.
+  // (JS 파서는 데이터를 정상 '<'로 되돌리고, HTML 파서는 태그로 보지 않음)
+  const safeJson = JSON.stringify(clean).replace(/</g, "\\\\u003c");
+  return AGENT3D_FRAMEWORK.replace("__PAGES__", () => safeJson);
 }
 `;
 

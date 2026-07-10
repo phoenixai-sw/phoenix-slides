@@ -14,9 +14,13 @@ const HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 const isHex = (s) => typeof s === 'string' && HEX.test(s.trim());
 const clip = (s, n) => (s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
+// 폰트 패밀리 정규화: 첫 패밀리만, 괄호주석 제거, 노이즈/설명 텍스트는 무효 처리
+const FONT_NOISE = /token|macro|scale|weight|detected|likely|rem\b|px\b|^\d|—|:/i;
 function fam(s) {
   if (!s) return '';
-  return String(s).split(',')[0].replace(/['"]/g, '').trim();
+  let v = String(s).split(',')[0].split('(')[0].replace(/['"`]/g, '').trim();
+  if (!v || v.length > 40 || FONT_NOISE.test(v)) return '';
+  return v;
 }
 
 // ---- Format A: open-codesign (YAML frontmatter) ----
@@ -128,14 +132,24 @@ function parseOpenDesign(dir, id) {
     if (/body|ui|text|paragraph|primary|reading/.test(l)) return 'body';
     return label.replace(/[^a-z]/gi, '').toLowerCase();
   };
-  while ((fm2 = famRe.exec(typoSec))) { const key = classify(fm2[1]); if (!famMap[key]) famMap[key] = fam(fm2[2]); }
+  while ((fm2 = famRe.exec(typoSec))) { const key = classify(fm2[1]); const v = fam(fm2[2]); if (v && !famMap[key]) famMap[key] = v; }
+  // CSS 커스텀 프로퍼티 폰트 스택 (예: kami의 --serif/--sans/--mono)
+  const cssFontRe = /--(?:font-)?(serif|sans|display|heading|body|mono|code)[^:]*:\s*([^;]+);/gi; let cf;
+  while ((cf = cssFontRe.exec(typoSec))) {
+    const kind = cf[1].toLowerCase();
+    const key = /mono|code/.test(kind) ? 'mono' : /serif|display|heading/.test(kind) ? 'display' : 'body';
+    const v = fam(cf[2]);
+    if (v && !famMap[key]) famMap[key] = v;
+    if (v && key === 'display' && !famMap.body) famMap.body = v; // 세리프를 본문에도 사용
+  }
   // hierarchy 표의 데이터 행에서 Font 컬럼 (헤더/구분선/키워드 제외)
   let tableFont;
   for (const row of typoSec.split('\n')) {
     const cols = row.split('|').map((c) => c.trim()).filter(Boolean);
     if (cols.length < 2 || /^-+$/.test(cols[1])) continue;
     if (/^(font|role|size|weight|line ?height|letter ?spacing|notes?)$/i.test(cols[1])) continue;
-    if (/^[A-Za-z]/.test(cols[1])) { tableFont = cols[1]; break; }
+    const v = fam(cols[1]);
+    if (v) { tableFont = v; break; }
   }
 
   const theme = section(md, /##\s*1\./i);
@@ -149,8 +163,8 @@ function parseOpenDesign(dir, id) {
     name,
     palette,
     typography: {
-      title: famMap.display || famMap.heading || famMap.primary || fam(tableFont) || 'Inter',
-      body: famMap.primary || famMap.body || famMap.text || fam(tableFont) || 'Inter',
+      title: famMap.display || famMap.heading || famMap.primary || tableFont || 'Inter',
+      body: famMap.primary || famMap.body || famMap.text || tableFont || 'Inter',
       mono: famMap.mono || famMap.code || 'monospace',
     },
     grammar,
