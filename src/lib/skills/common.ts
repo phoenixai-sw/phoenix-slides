@@ -22,11 +22,12 @@ export const PHOENIX_TOKENS: StyleTokens = {
 export function styleVarsBlock(tokens: StyleTokens): string {
   const p = tokens.palette;
   return [
+    `--primary:${p.primary};`,
     `--accent:${p.accent};`,
     `--bg:${p.bg};`,
     `--ink:${p.text};`,
     `--muted:${p.muted};`,
-    `--rule:color-mix(in srgb, var(--ink) 14%, transparent);`,
+    `--rule:rgba(0,0,0,0.14);`,
     `--title-font:${tokens.typography.title};`,
     `--body-font:${tokens.typography.body};`,
     `--mono-font:${tokens.typography.mono};`
@@ -38,7 +39,7 @@ export const COMMON_RULES = `공통 출력 규칙(반드시 준수):
 1. 출력은 완전한 단일 HTML 조각 하나뿐. 설명·마크다운 코드펜스 금지. 루트는 반드시:
    <div id="slide" style="width:1280px;height:720px;position:relative;overflow:hidden">
 2. <style> 태그를 슬라이드 안에 인라인으로 둔다. 외부 CSS/폰트 import 금지(폰트는 시스템/제공 var만).
-3. :root 또는 #slide에 전달된 CSS 커스텀 프로퍼티(--accent,--bg,--ink,--muted,--rule,--title-font,--body-font,--mono-font)를 그대로 재정의해 넣고, 모든 색·폰트는 var()로만 참조한다. 하드코딩 색상 금지.
+3. :root 또는 #slide에 전달된 CSS 커스텀 프로퍼티(--primary,--accent,--bg,--ink,--muted,--rule,--title-font,--body-font,--mono-font)를 그대로 재정의해 넣고, 모든 색·폰트는 var()로만 참조한다. 하드코딩 색상 금지.
 4. 프레임의 구조·문법만 모방한다. 프레임의 더미 텍스트를 복사하지 말 것.
 5. 전달된 콘텐츠(title/points)만 사용한다. 장식용 가짜 수치·가짜 출처 금지.
 6. points 개수에 따라 프레임 선택·변형: 0~1개→타이틀/빅넘버, 2~4개→2단 또는 빅카드, 5개+→2단 리스트.

@@ -9,9 +9,9 @@
     "muted": "#e8e6dc"
   },
   "typography": {
-    "title": "Macro tokens (font",
-    "body": "Macro tokens (font",
-    "mono": "monospace"
+    "title": "Charter",
+    "body": "Charter",
+    "mono": "JetBrains Mono"
   },
   "grammar": "The page background is parchment (`#f5f4ed`), never pure white. Text sits on cream. The single chromatic move is ink-blue (`#1B365D`) — used on section numbers, primary CTAs, the left rule of a quote, the W500 weight in a metric. Everything else is a warm neutral with a yellow-brown undertone; cool blue-grays are absent on purpose.",
   "avoid": [],
