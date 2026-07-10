@@ -352,14 +352,17 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
       setSlides((prev) => prev.map((p) => {
         if (p.no !== target.no) return p;
         const hist = withRevisions(p);
+        // 롤백 상태에서 재편집하면 현재 활성 리비전 이후("미래" 리비전)를 버리고 이어붙인다(선형 히스토리)
+        const curIdx = Math.max(0, hist.findIndex((r) => r.imageUrl === p.imageUrl));
+        const base = hist.slice(0, curIdx + 1);
         const rev: SlideRevision = {
           id: `rev-${Date.now()}-${Math.random().toString(16).slice(2)}`,
           imageUrl: newImageUrl,
-          label: `수정 ${hist.length}`,
+          label: `수정 ${base.length}`,
           request: req || undefined,
           method
         };
-        return { ...p, imageUrl: newImageUrl, status: "done", notice, error: undefined, revisions: [...hist, rev] };
+        return { ...p, imageUrl: newImageUrl, status: "done", notice, error: undefined, revisions: [...base, rev] };
       }));
     } catch (e) {
       const msg = e instanceof Error ? e.message : method === "edit" ? "정밀 수정 실패" : "재생성 실패";

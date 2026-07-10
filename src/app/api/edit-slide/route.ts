@@ -13,6 +13,7 @@ const OPENAI_IMAGE_FALLBACK_QUALITY = process.env.OPENAI_FALLBACK_QUALITY || "me
 const OPENAI_IMAGE_PARTIAL_IMAGES = process.env.OPENAI_IMAGE_PARTIAL_IMAGES || "1";
 const OPENAI_IMAGE_HIGH_TIMEOUT_MS = Number(process.env.OPENAI_IMAGE_HIGH_TIMEOUT_MS || 420000);
 const OPENAI_IMAGE_FALLBACK_TIMEOUT_MS = Number(process.env.OPENAI_IMAGE_FALLBACK_TIMEOUT_MS || 240000);
+const GOOGLE_IMAGE_TIMEOUT_MS = Number(process.env.GOOGLE_IMAGE_TIMEOUT_MS || 240000);
 const GOOGLE_IMAGE_MODEL = process.env.GOOGLE_IMAGE_MODEL || "gemini-3.1-flash-image-preview";
 
 type Provider = "openai" | "google";
@@ -126,7 +127,7 @@ async function editWithGoogle(apiKey: string, prompt: string, image: InputImage)
         ] }]
       })
     },
-    OPENAI_IMAGE_HIGH_TIMEOUT_MS,
+    GOOGLE_IMAGE_TIMEOUT_MS,
     "Google 이미지 수정 요청이 시간 초과되었습니다."
   );
   const data = (await res.json().catch(() => null)) as {
@@ -158,7 +159,7 @@ async function readOpenAIImageStream(response: Response): Promise<string> {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
-  let imageBase64 = "";
+  let finalBase64 = ""; // 완료(completed) 이벤트의 이미지만 최종으로 채택
   const consumeLine = (line: string) => {
     const trimmed = line.trim();
     if (!trimmed.startsWith("data:")) return;
@@ -166,7 +167,13 @@ async function readOpenAIImageStream(response: Response): Promise<string> {
     if (!payload || payload === "[DONE]") return;
     try {
       const event = JSON.parse(payload);
-      imageBase64 = event.b64_json || event.data?.[0]?.b64_json || imageBase64;
+      const type = String(event.type || "");
+      const b64 = event.b64_json || event.data?.[0]?.b64_json;
+      if (!b64) return;
+      // partial_images 프리뷰는 keep-alive용으로만 흘려보내고 최종 결과로 쓰지 않는다.
+      if (type.includes("partial")) return;
+      // completed 이벤트 또는 타입 없는 단순 응답만 최종으로 채택
+      if (type.includes("completed") || !type) finalBase64 = b64;
     } catch { /* SSE 메타데이터 라인 무시 */ }
   };
   for (;;) {
@@ -178,7 +185,8 @@ async function readOpenAIImageStream(response: Response): Promise<string> {
     for (const line of lines) consumeLine(line);
   }
   if (buffer) consumeLine(buffer);
-  return imageBase64;
+  // 완료 이미지가 없으면 빈 값 → 상위에서 "이미지 데이터 없음"으로 폴백 트리거
+  return finalBase64;
 }
 
 async function fetchWithTimeout(url: string, init: RequestInit, timeoutMs: number, timeoutMessage: string) {

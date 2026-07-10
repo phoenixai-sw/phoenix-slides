@@ -9,9 +9,11 @@ const OPENAI_IMAGE_QUALITY = process.env.OPENAI_IMAGE_QUALITY || "high";
 const OPENAI_FALLBACK_QUALITY = process.env.OPENAI_FALLBACK_QUALITY || "medium";
 const GOOGLE_IMAGE_MODEL = process.env.GOOGLE_IMAGE_MODEL || "gemini-3.1-flash-image-preview";
 const MAX_REFERENCE_IMAGES = 4;
-// 품질 단계별 시간 예산 (합계 최대 660s < maxDuration 800). env로 교체 가능.
+// OpenAI 품질 단계별 시간 예산 (합계 최대 660s < maxDuration 800). env로 교체 가능.
 const OPENAI_IMAGE_HIGH_TIMEOUT_MS = Number(process.env.OPENAI_IMAGE_HIGH_TIMEOUT_MS || 420000);
 const OPENAI_IMAGE_FALLBACK_TIMEOUT_MS = Number(process.env.OPENAI_IMAGE_FALLBACK_TIMEOUT_MS || 240000);
+// Google(Nano Banana)은 단일 호출·빠름 → 별도 타임아웃(OpenAI 예산과 분리)
+const GOOGLE_IMAGE_TIMEOUT_MS = Number(process.env.GOOGLE_IMAGE_TIMEOUT_MS || 240000);
 
 type Ref = { name: string; mimeType: string; buffer: Buffer };
 
@@ -96,7 +98,7 @@ async function generateGoogle(apiKey: string, prompt: string, refs: Ref[]) {
       headers: { "x-goog-api-key": apiKey, "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts }] })
     },
-    OPENAI_IMAGE_HIGH_TIMEOUT_MS,
+    GOOGLE_IMAGE_TIMEOUT_MS,
     "Google 이미지 생성 요청이 시간 초과되었습니다."
   );
   const data = (await res.json().catch(() => null)) as {
