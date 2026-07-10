@@ -88,6 +88,11 @@ const HTML_SKILLS: { id: HtmlSkill; label: string; desc: string }[] = [
 ];
 type HtmlItem = { no: number; title: string; points: string[]; html?: string; status: "pending" | "generating" | "done" | "error"; error?: string };
 
+// 슬라이드 장수 옵션
+type SlideCount = "auto" | 3 | 6 | 10;
+const SLIDE_COUNTS: SlideCount[] = [3, 6, 10, "auto"];
+const slideCountLabel = (c: SlideCount) => (c === "auto" ? "자동" : `${c}장`);
+
 // design-system → styleTokens (모드B 생성 요청용). 기본은 Phoenix.
 const PHOENIX_STYLE_TOKENS = {
   id: "phoenix",
@@ -134,6 +139,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     "## Phoenix Slides란?\n생각을 슬라이드로, 대화로 완성\n템플릿 참조 + AI 이미지 생성\n\n## 작동 방식\n템플릿 선택\n콘텐츠 입력\nAI 생성 후 PDF/PPT 출력\n\n## 차별점\n브랜드 스타일 고정\n한국어 특화\n대화형 재생성"
   );
 
+  const [slideCount, setSlideCount] = React.useState<SlideCount>("auto");
+  const [outlining, setOutlining] = React.useState(false);
+
   const [slides, setSlides] = React.useState<SlideItem[]>([]);
   const [running, setRunning] = React.useState(false);
   const [refineTarget, setRefineTarget] = React.useState<number | null>(null);
@@ -178,19 +186,49 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   const filteredBrand = React.useMemo(() => brandSystems.filter(matchDs), [brandSystems, q]);
   const filteredMagazine = React.useMemo(() => magazineSystems.filter(matchDs), [magazineSystems, q]);
 
-  const parseSlides = React.useCallback((): SlideItem[] => {
-    const blocks = content
+  const parseSlidesFrom = React.useCallback((md: string): SlideItem[] => {
+    const blocks = md
       .split(/\n(?=##\s)/)
       .map((b) => b.trim())
       .filter(Boolean);
     const items: SlideItem[] = blocks.map((b, i) => {
       const lines = b.split("\n").map((l) => l.trim()).filter(Boolean);
       const title = lines[0].replace(/^##\s*/, "") || `슬라이드 ${i + 1}`;
-      return { no: i + 1, title, points: lines.slice(1, 7), status: "pending" };
+      const points = lines.slice(1, 7).map((l) => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").trim()).filter(Boolean);
+      return { no: i + 1, title, points, status: "pending" };
     });
     if (items.length === 0) items.push({ no: 1, title: deckTitle, points: [], status: "pending" });
     return items;
-  }, [content, deckTitle]);
+  }, [deckTitle]);
+
+  const parseSlides = React.useCallback((): SlideItem[] => parseSlidesFrom(content), [parseSlidesFrom, content]);
+
+  // 장수 옵션: "auto"면 현행 ## 분리 유지, 3/6/10이면 필요 시 텍스트 LLM으로 아웃라인 재구성
+  const resolveContent = async (): Promise<string> => {
+    if (slideCount === "auto") return content;
+    if (parseSlidesFrom(content).length === slideCount) return content; // 이미 목표 장수면 재구성 생략
+    setOutlining(true);
+    try {
+      const form = new FormData();
+      form.append("content", content);
+      form.append("count", String(slideCount));
+      form.append("provider", provider);
+      if (provider === "openai") form.append("openaiKey", openaiKey.trim());
+      else form.append("googleKey", googleKey.trim());
+      const res = await fetch("/api/outline", { method: "POST", body: form });
+      const data = (await res.json().catch(() => null)) as { outline?: string; error?: string } | null;
+      if (!res.ok || !data?.outline) {
+        setGlobalError((data?.error || "아웃라인 재구성 실패") + " — 원본 콘텐츠로 진행합니다.");
+        return content;
+      }
+      return data.outline;
+    } catch (e) {
+      setGlobalError((e instanceof Error ? e.message : "아웃라인 재구성 오류") + " — 원본 콘텐츠로 진행합니다.");
+      return content;
+    } finally {
+      setOutlining(false);
+    }
+  };
 
   const buildPrompt = (s: SlideItem, refine?: string) => {
     const pts = s.points.length ? `Key points (Korean): ${s.points.join("; ")}.` : "";
@@ -239,9 +277,10 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
       setSettingsOpen(true);
       return;
     }
-    const items = parseSlides();
-    setSlides(items);
     setRunning(true);
+    const md = await resolveContent();
+    const items = parseSlidesFrom(md);
+    setSlides(items);
     for (let i = 0; i < items.length; i++) {
       setSlides((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "generating" } : p)));
       try {
@@ -296,8 +335,8 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     return { ...item, html: data.html, status: "done", error: undefined };
   };
 
-  const buildHtmlItems = (): HtmlItem[] => {
-    const parsed = parseSlides();
+  const buildHtmlItems = (md: string): HtmlItem[] => {
+    const parsed = parseSlidesFrom(md);
     if (htmlSkill === "3d") {
       // 3D는 덱 전체를 1개 아키텍처 페이지로
       const points = parsed.flatMap((s) => [s.title, ...s.points]).slice(0, 12);
@@ -309,7 +348,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   const runHtmlAll = async () => {
     setGlobalError("");
     if (activeKeyMissing) { setSettingsOpen(true); return; }
-    const items = buildHtmlItems();
+    setRunning(true);
+    const md = await resolveContent();
+    const items = buildHtmlItems(md);
     setHtmlItems(items);
     // deck/magazine은 Tweaks 초기값을 선택 토큰에서 세팅 (3d는 자체 팔레트라 제외)
     if (htmlSkill !== "3d") {
@@ -318,7 +359,6 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     } else {
       setTweaks(null);
     }
-    setRunning(true);
     for (let i = 0; i < items.length; i++) {
       setHtmlItems((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "generating" } : p)));
       try {
@@ -699,6 +739,28 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
               rows={10}
               className="w-full rounded-md border border-border px-3 py-2 font-mono text-xs leading-relaxed"
             />
+            {/* 슬라이드 장수 옵션 */}
+            <div className="mt-2 flex items-center gap-2">
+              <span className="text-[11px] font-semibold text-muted-foreground">장수</span>
+              <div className="flex overflow-hidden rounded-md border border-border">
+                {SLIDE_COUNTS.map((c, i) => (
+                  <button
+                    key={String(c)}
+                    onClick={() => setSlideCount(c)}
+                    className={cn(
+                      "px-2.5 py-1 text-[11px] font-semibold",
+                      i > 0 && "border-l border-border",
+                      slideCount === c ? "bg-navy text-white" : "bg-white text-muted-foreground hover:text-navy"
+                    )}
+                  >
+                    {slideCountLabel(c)}
+                  </button>
+                ))}
+              </div>
+              {slideCount !== "auto" && (
+                <span className="text-[10px] text-muted-foreground">AI가 {slideCount}장으로 재구성</span>
+              )}
+            </div>
             <label className="mt-2 flex cursor-pointer items-center gap-2 text-[11px] font-semibold text-muted-foreground hover:text-navy">
               <Upload className="size-3.5" /> .txt / .md 업로드
               <input
@@ -719,11 +781,13 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
             className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-flame py-3 text-sm font-black text-white shadow-lg shadow-flame/30 transition hover:bg-[#ff6d3f] disabled:opacity-60"
           >
             {running ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-            {running
-              ? "생성 중..."
-              : mode === "html"
-                ? htmlSkill === "3d" ? "3D 아키텍처 생성" : `HTML 슬라이드 ${parseSlides().length}장 생성`
-                : `슬라이드 ${parseSlides().length}장 생성`}
+            {outlining
+              ? `아웃라인 재구성 중... (${slideCount}장)`
+              : running
+                ? "생성 중..."
+                : mode === "html"
+                  ? htmlSkill === "3d" ? "3D 아키텍처 생성" : `HTML 슬라이드 ${slideCount === "auto" ? parseSlides().length : slideCount}장 생성`
+                  : `슬라이드 ${slideCount === "auto" ? parseSlides().length : slideCount}장 생성`}
           </button>
           {globalError && <p className="text-xs font-semibold text-red-600">{globalError}</p>}
         </section>
