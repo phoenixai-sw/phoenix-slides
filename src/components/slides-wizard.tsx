@@ -230,14 +230,14 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     }
   };
 
-  const buildPrompt = (s: SlideItem, refine?: string) => {
+  const buildPrompt = (s: SlideItem, total: number, refine?: string) => {
     const pts = s.points.length ? `Key points (Korean): ${s.points.join("; ")}.` : "";
     const styleNote = customTemplates.length > 0 ? "" : selectedRef.note ? `Template style note: ${selectedRef.note}.` : `Follow the reference template "${selectedRef.name}".`;
     const dsNote = selectedDs
       ? `Brand palette hint — primary ${selectedDs.palette.primary}, accent ${selectedDs.palette.accent}, background ${selectedDs.palette.bg}, text ${selectedDs.palette.text}; title font mood like "${selectedDs.typography.title}".`
       : "";
     return [
-      `Create ONE presentation slide as a single 16:9 landscape image (slide ${s.no} of ${slides.length || parseSlides().length}).`,
+      `Create ONE presentation slide as a single 16:9 landscape image (slide ${s.no} of ${total}).`,
       `Follow the visual style of the attached template image(s) exactly: colors, typography mood, layout grammar, decorative language. Do NOT copy the template's text or logos.`,
       `Deck title: "${deckTitle}". Slide title (Korean): "${s.title}". ${pts}`,
       `All visible text must be in Korean, correctly spelled, sharp and highly legible. Title prominent; supporting points arranged cleanly per the template style.`,
@@ -257,9 +257,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     return [new File([blob], `${selectedRef.id}.png`, { type: blob.type || "image/png" })];
   };
 
-  const generateOne = async (s: SlideItem, refine?: string): Promise<SlideItem> => {
+  const generateOne = async (s: SlideItem, total: number, refine?: string): Promise<SlideItem> => {
     const form = new FormData();
-    form.append("prompt", buildPrompt(s, refine));
+    form.append("prompt", buildPrompt(s, total, refine));
     form.append("provider", provider);
     // BYOK: 선택된 provider의 키만 전송 (노출면 최소화)
     if (provider === "openai") form.append("openaiKey", openaiKey.trim());
@@ -284,7 +284,7 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     for (let i = 0; i < items.length; i++) {
       setSlides((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "generating" } : p)));
       try {
-        const done = await generateOne(items[i]);
+        const done = await generateOne(items[i], items.length);
         setSlides((prev) => prev.map((p) => (p.no === done.no ? done : p)));
         items[i] = done;
       } catch (e) {
@@ -304,7 +304,7 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     setRefineText("");
     setSlides((prev) => prev.map((p) => (p.no === target.no ? { ...p, status: "generating" } : p)));
     try {
-      const done = await generateOne(target, req || undefined);
+      const done = await generateOne(target, slides.length, req || undefined);
       setSlides((prev) => prev.map((p) => (p.no === done.no ? done : p)));
     } catch (e) {
       const msg = e instanceof Error ? e.message : "재생성 실패";
@@ -349,7 +349,8 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     setGlobalError("");
     if (activeKeyMissing) { setSettingsOpen(true); return; }
     setRunning(true);
-    const md = await resolveContent();
+    // 3D는 항상 1개 아키텍처 페이지라 장수 재구성을 건너뛴다(불필요한 LLM 호출 방지)
+    const md = htmlSkill === "3d" ? content : await resolveContent();
     const items = buildHtmlItems(md);
     setHtmlItems(items);
     // deck/magazine은 Tweaks 초기값을 선택 토큰에서 세팅 (3d는 자체 팔레트라 제외)
