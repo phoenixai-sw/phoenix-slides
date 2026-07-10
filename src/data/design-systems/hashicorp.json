@@ -1,0 +1,21 @@
+{
+  "id": "hashicorp",
+  "name": "HashiCorp",
+  "palette": {
+    "primary": "#7b42bc",
+    "accent": "#ffcf25",
+    "bg": "#f1f2f3",
+    "text": "#000000",
+    "muted": "#f1f2f3"
+  },
+  "typography": {
+    "title": "HashiCorp Sans",
+    "body": "__hashicorpSans_96f0ca",
+    "mono": "monospace"
+  },
+  "grammar": "HashiCorp's website is enterprise infrastructure made tangible — a design system that must communicate the complexity of cloud infrastructure management while remaining approachable. The visual language splits between two modes: a clean white light-mode for informational sections and a dramatic dark-mode (`#15181e`, `#0d0e12`) for hero areas and product showcases, creating a day/night duality that",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

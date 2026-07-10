@@ -1,0 +1,21 @@
+{
+  "id": "wired",
+  "name": "WIRED",
+  "palette": {
+    "primary": "#057dbc",
+    "accent": "#057dbc",
+    "bg": "#ffffff",
+    "text": "#000000",
+    "muted": "#000000"
+  },
+  "typography": {
+    "title": "WiredDisplay",
+    "body": "WiredDisplay",
+    "mono": "monospace"
+  },
+  "grammar": "WIRED's homepage feels like a printed broadsheet that someone has plugged into a wall socket. The grid is dense, the rules are thin, the type is loud, and almost every surface is paper-white or pure black with no rounded corners and no decoration that doesn't earn its place. Image rectangles butt directly against headlines, hairline dividers separate stories the way pica rules separate columns in ",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

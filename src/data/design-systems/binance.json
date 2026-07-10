@@ -1,0 +1,21 @@
+{
+  "id": "binance",
+  "name": "Binance.US",
+  "palette": {
+    "primary": "#F0B90B",
+    "accent": "#FFD000",
+    "bg": "#FFFFFF",
+    "text": "#1E2026",
+    "muted": "#FFD000"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "monospace"
+  },
+  "grammar": "Binance.US radiates the polished urgency of a digital trading floor — a space where money moves and decisions happen in seconds. The design is a two-tone composition that alternates between stark white trading surfaces and deep near-black panels (`#222126`), creating a visual rhythm that mirrors the bull-and-bear duality of crypto markets. Binance Yellow (`#F0B90B`) cuts through this monochrome fo",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

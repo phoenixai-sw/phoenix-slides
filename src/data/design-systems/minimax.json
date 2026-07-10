@@ -1,0 +1,21 @@
+{
+  "id": "minimax",
+  "name": "MiniMax",
+  "palette": {
+    "primary": "#1456f0",
+    "accent": "#3daeff",
+    "bg": "#bfdbfe",
+    "text": "#222222",
+    "muted": "#ea5ec1"
+  },
+  "typography": {
+    "title": "Outfit",
+    "body": "DM Sans",
+    "mono": "monospace"
+  },
+  "grammar": "MiniMax's website is a clean, product-showcase platform for a Chinese AI technology company that bridges consumer-friendly appeal with technical credibility. The design language is predominantly white-space-driven with a light, airy feel — pure white backgrounds (`#ffffff`) dominate, letting colorful product cards and AI model illustrations serve as the visual anchors. The overall aesthetic sits a",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

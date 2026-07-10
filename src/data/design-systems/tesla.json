@@ -1,0 +1,21 @@
+{
+  "id": "tesla",
+  "name": "Tesla",
+  "palette": {
+    "primary": "#3E6AE1",
+    "accent": "#3E6AE1",
+    "bg": "#FFFFFF",
+    "text": "#3E6AE1",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Universal Sans Display",
+    "body": "Universal Sans Text",
+    "mono": "monospace"
+  },
+  "grammar": "Tesla's website is an exercise in radical subtraction — a digital showroom where the product is everything and the interface is almost nothing. The page opens with a full-viewport hero that fills the entire screen with cinematic car photography: three vehicles arranged on polished concrete against a hazy cityscape sky, with a single model name floating above in translucent white type. There are no",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

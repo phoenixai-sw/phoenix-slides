@@ -1,0 +1,21 @@
+{
+  "id": "playstation",
+  "name": "PlayStation",
+  "palette": {
+    "primary": "#0070cc",
+    "accent": "#0068bd",
+    "bg": "#ffffff",
+    "text": "#0070cc",
+    "muted": "#1eaedb"
+  },
+  "typography": {
+    "title": "SST",
+    "body": "SST",
+    "mono": "monospace"
+  },
+  "grammar": "PlayStation.com carries itself like the marketing wing of a premium consumer-electronics brand that happens to sell entertainment. The page is organized as a **vertical channel of alternating surfaces**: a near-black masthead and hero, a sequence of paper-white editorial panels in the middle, and a deep cobalt-blue footer that anchors the entire experience. Between those surface modes the site lea",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

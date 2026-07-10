@@ -1,0 +1,27 @@
+{
+  "id": "runwayml",
+  "name": "Runway",
+  "palette": {
+    "primary": "#FFFFFF",
+    "accent": "#FFFFFF",
+    "bg": "#000000",
+    "text": "#F5F5F5",
+    "muted": "#7A7A7A"
+  },
+  "typography": {
+    "title": "Söhne",
+    "body": "Söhne",
+    "mono": "Söhne Mono"
+  },
+  "grammar": "Runway AI design reference inspired by public brand materials.",
+  "avoid": [
+    "Add chromatic accents — the brand is monochrome.",
+    "Use rounded corners larger than 8 px on chrome.",
+    "Decorate with gradients, glows, or color washes.",
+    "Cluster multiple CTAs; one white pill is enough.",
+    "Show the editor in marketing mockups; show the output (video) instead."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

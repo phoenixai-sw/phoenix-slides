@@ -1,0 +1,21 @@
+{
+  "id": "clickhouse",
+  "name": "ClickHouse",
+  "palette": {
+    "primary": "#166534",
+    "accent": "#4f5100",
+    "bg": "#faff69",
+    "text": "#161600",
+    "muted": "#faff69"
+  },
+  "typography": {
+    "title": "Basier",
+    "body": "Inter",
+    "mono": "Inconsolata"
+  },
+  "grammar": "ClickHouse's interface is a high-performance cockpit rendered in acid yellow-green on obsidian black — a design that screams \"speed\" before you read a single word. The entire experience lives in darkness: pure black backgrounds (`#000000`) with dark charcoal cards (`#414141` borders) creating a terminal-grade aesthetic where the only chromatic interruption is the signature neon yellow-green (`#faf",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arc",
+  "name": "Arc Browser",
+  "palette": {
+    "primary": "#ff5f5f",
+    "accent": "#ff7e5f",
+    "bg": "#fafafa",
+    "text": "#1a1a1f",
+    "muted": "#54545a"
+  },
+  "typography": {
+    "title": "Argent CF",
+    "body": "Inter",
+    "mono": "Berkeley Mono"
+  },
+  "grammar": "Arc Browser dissolves the boundary between the chrome and the page. Where Chrome and Safari treat the browser frame as a container, Arc treats it as scenery — the toolbar fades into the system wallpaper, the sidebar carries gradient warmth from the user's chosen \"theme color\", and translucency is everywhere. The visual signature is **frosted glass plus a single saturated gradient** — most often a ",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

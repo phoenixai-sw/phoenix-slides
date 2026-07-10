@@ -1,0 +1,27 @@
+{
+  "id": "webex",
+  "name": "Webex",
+  "palette": {
+    "primary": "#1170cf",
+    "accent": "#0353a8",
+    "bg": "#ffffff",
+    "text": "#1170cf",
+    "muted": "#9AA0A6"
+  },
+  "typography": {
+    "title": "Momentum",
+    "body": "Momentum",
+    "mono": "monospace"
+  },
+  "grammar": "Webex is cleaner, friendlier, and more product-led than Cisco corporate while still living inside the same trust-oriented universe. The brand language combines bright white canvases with dark in-product surfaces, then anchors interaction around a precise family of blue action colors drawn from Momentum. The result is a collaboration platform aesthetic: capable, legible, modern, and designed for co",
+  "avoid": [
+    "Do not turn Webex into a rainbow-heavy consumer social product",
+    "Do not use collaboration colors as primary CTA colors",
+    "Do not overuse gradients as core brand language",
+    "Do not make the system overly corporate-dark when the artifact is meant to feel collaborative and accessible",
+    "Do not use decorative typography that harms scannability"
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

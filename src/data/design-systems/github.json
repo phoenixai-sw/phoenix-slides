@@ -1,0 +1,21 @@
+{
+  "id": "github",
+  "name": "GitHub",
+  "palette": {
+    "primary": "#0969da",
+    "accent": "#9a6700",
+    "bg": "#ffffff",
+    "text": "#1f2328",
+    "muted": "#f6f8fa"
+  },
+  "typography": {
+    "title": "system-ui",
+    "body": "-apple-system",
+    "mono": "ui-monospace"
+  },
+  "grammar": "GitHub's surface is engineered, not decorated. Every pixel announces a stance: this is a tool for people who care about diffs, builds, and pull requests. The page background is a clean `#ffffff` (light) or `#0d1117` (dark), with content arranged on dense rectangular panes separated by hairline borders rather than negative space. Information density is the brand — list rows, code lines, repository ",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

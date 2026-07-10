@@ -1,0 +1,26 @@
+{
+  "id": "publication",
+  "name": "Publication",
+  "palette": {
+    "primary": "#A855F7",
+    "accent": "#0A1829",
+    "bg": "#FFFFFF",
+    "text": "#0A1829",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Oswald",
+    "body": "Nunito",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Print-inspired visual language for books, magazines, and reports with editorial grids and expressive typography.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

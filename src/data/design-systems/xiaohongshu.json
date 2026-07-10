@@ -1,0 +1,21 @@
+{
+  "id": "xiaohongshu",
+  "name": "Xiaohongshu",
+  "palette": {
+    "primary": "#FF2442",
+    "accent": "#FF2E4D",
+    "bg": "#FFFFFF",
+    "text": "#FF2E4D",
+    "muted": "#FF2E4D"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "monospace"
+  },
+  "grammar": "Xiaohongshu (小红书 / RED) is the visual opposite of a SaaS console. Open the app and you do not see \"Xiaohongshu\" — you see other people's breakfasts, hotel sofas, the lipstick they bought on the third try. That is by design. The entire UI tries to act as a transparent picture frame: white surfaces, low-noise components, no shadow stacks competing for attention. Everything yields to the user-uploade",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

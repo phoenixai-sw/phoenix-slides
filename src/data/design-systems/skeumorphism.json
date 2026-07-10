@@ -1,0 +1,26 @@
+{
+  "id": "skeumorphism",
+  "name": "Skeumorphism",
+  "palette": {
+    "primary": "#FA3C00",
+    "accent": "#F08321",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Germania One",
+    "body": "Roboto",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Real-world mimicry with textured surfaces, 3D effects, and familiar physical metaphors for intuitive digital interfaces.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

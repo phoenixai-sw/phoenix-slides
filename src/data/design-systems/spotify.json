@@ -1,0 +1,27 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "palette": {
+    "primary": "#1DB954",
+    "accent": "#1ED760",
+    "bg": "#121212",
+    "text": "#FFFFFF",
+    "muted": "#B3B3B3"
+  },
+  "typography": {
+    "title": "Spotify Circular",
+    "body": "Spotify Circular",
+    "mono": "ui-monospace"
+  },
+  "grammar": "Spotify Media design reference inspired by public brand materials.",
+  "avoid": [
+    "Use pure black backgrounds (`#000`) — Spotify uses `#121212`.",
+    "Introduce additional brand colors; let cover art supply color.",
+    "Square off the play button — it's always a circle or pill.",
+    "Add icon decoration to track rows beyond play/heart/menu.",
+    "Use dramatic shadows on inline cards — depth comes from background tone."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

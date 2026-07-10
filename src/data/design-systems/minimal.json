@@ -1,0 +1,26 @@
+{
+  "id": "minimal",
+  "name": "Minimal",
+  "palette": {
+    "primary": "#0C0C09",
+    "accent": "#312C85",
+    "bg": "#F4F4F1",
+    "text": "#0C0C09",
+    "muted": "#F4F4F1"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Open Sans",
+    "mono": "Inconsolata"
+  },
+  "grammar": "Stripped-back design emphasizing whitespace, clean typography, and restrained color for maximum clarity and focus.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

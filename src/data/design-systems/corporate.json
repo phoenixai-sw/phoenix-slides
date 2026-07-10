@@ -1,0 +1,26 @@
+{
+  "id": "corporate",
+  "name": "Corporate",
+  "palette": {
+    "primary": "#3B82F6",
+    "accent": "#8B5CF6",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Poppins",
+    "body": "Open Sans",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "Professional, brand-aligned design with structured grids, minimalist layouts, and consistent enterprise patterns.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

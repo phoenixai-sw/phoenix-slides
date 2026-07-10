@@ -1,0 +1,26 @@
+{
+  "id": "doodle",
+  "name": "Doodle",
+  "palette": {
+    "primary": "#49B6E5",
+    "accent": "#263D5B",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Delius Swash Caps",
+    "body": "Delius Swash Caps",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Hand-drawn, sketch-like style with doodles, handwritten fonts, and imperfect lines for a playful, informal feel.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

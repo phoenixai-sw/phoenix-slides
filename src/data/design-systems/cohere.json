@@ -1,0 +1,21 @@
+{
+  "id": "cohere",
+  "name": "Cohere",
+  "palette": {
+    "primary": "#1863dc",
+    "accent": "#9b60aa",
+    "bg": "#ffffff",
+    "text": "#000000",
+    "muted": "#9b60aa"
+  },
+  "typography": {
+    "title": "CohereText",
+    "body": "Unica77 Cohere Web",
+    "mono": "CohereMono"
+  },
+  "grammar": "Cohere's interface is a polished enterprise command deck — confident, clean, and designed to make AI feel like serious infrastructure rather than a consumer toy. The experience lives on a bright white canvas where content is organized into generously rounded cards (22px radius) that create an organic, cloud-like containment language. This is a site that speaks to CTOs and enterprise architects: pr",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

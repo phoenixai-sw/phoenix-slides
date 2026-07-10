@@ -1,0 +1,21 @@
+{
+  "id": "duolingo",
+  "name": "Duolingo",
+  "palette": {
+    "primary": "#58cc02",
+    "accent": "#58a700",
+    "bg": "#dbf8c5",
+    "text": "#1cb0f6",
+    "muted": "#f7f7f7"
+  },
+  "typography": {
+    "title": "Feather Bold",
+    "body": "Mona Sans",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Duolingo is gamification rendered as visual language. The interface is unapologetically bright, with **owl green** (`#58cc02`) as the brand primary and a chunky 4px bottom-shadow on every interactive element that reads like a 3D button waiting to be pressed. The page is white (`#ffffff`) with thick 2–3px borders in a deep gray (`#e5e5e5`) and the entire system reads like an iOS app from 2015 rebor",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

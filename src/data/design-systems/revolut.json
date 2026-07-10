@@ -1,0 +1,27 @@
+{
+  "id": "revolut",
+  "name": "Revolut",
+  "palette": {
+    "primary": "#0666EB",
+    "accent": "#0666EB",
+    "bg": "#FFFFFF",
+    "text": "#191C1F",
+    "muted": "#6E7178"
+  },
+  "typography": {
+    "title": "Aeonik",
+    "body": "Aeonik",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Revolut Fintech design reference inspired by public brand materials.",
+  "avoid": [
+    "Use small (≤8 px) corner radii on chrome — the brand is rounded.",
+    "Color the app screens uniformly; per-category color is the spec.",
+    "Use bold (700+) display weights.",
+    "Show data tables; the brand prefers list rows.",
+    "Decorate marketing with gradient washes; rely on photography for atmosphere."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

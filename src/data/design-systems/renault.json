@@ -1,0 +1,21 @@
+{
+  "id": "renault",
+  "name": "Renault",
+  "palette": {
+    "primary": "#EFDF00",
+    "accent": "#1883FD",
+    "bg": "#FFFFFF",
+    "text": "#000000",
+    "muted": "#F8EB4C"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "monospace"
+  },
+  "grammar": "Renault's website is a vibrant digital showroom that balances French automotive elegance with bold, forward-leaning energy — a departure from the monochromatic austerity of German or Italian luxury brands. The page opens with a full-screen hero that washes the viewport in a sweeping aurora gradient — ribbons of magenta, violet, and teal bleeding across the frame behind a dramatically lit vehicle. ",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

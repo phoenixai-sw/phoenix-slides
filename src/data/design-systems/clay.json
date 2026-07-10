@@ -1,0 +1,21 @@
+{
+  "id": "clay",
+  "name": "Clay",
+  "palette": {
+    "primary": "#fbbd41",
+    "accent": "#0089ad",
+    "bg": "#ffffff",
+    "text": "#000000",
+    "muted": "#9f9b93"
+  },
+  "typography": {
+    "title": "Roobert",
+    "body": "Roobert",
+    "mono": "Space Mono"
+  },
+  "grammar": "Clay's website is a warm, playful celebration of color that treats B2B data enrichment like a craft rather than an enterprise chore. The design language is built on a foundation of warm cream backgrounds (`#faf9f7`) and oat-toned borders (`#dad4c8`, `#eee9df`) that give every surface the tactile quality of handmade paper. Against this artisanal canvas, a vivid swatch palette explodes with personal",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

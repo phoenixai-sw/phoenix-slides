@@ -1,0 +1,27 @@
+{
+  "id": "nike",
+  "name": "Nike",
+  "palette": {
+    "primary": "#000000",
+    "accent": "#FA5400",
+    "bg": "#FFFFFF",
+    "text": "#111111",
+    "muted": "#757575"
+  },
+  "typography": {
+    "title": "Nike Futura",
+    "body": "Helvetica Neue",
+    "mono": "ui-monospace"
+  },
+  "grammar": "Nike Retail design reference inspired by public brand materials.",
+  "avoid": [
+    "Use rounded corners on cards or inputs — the brand is sharp-edged.",
+    "Decorate with gradients or glows.",
+    "Cluster multiple CTAs in the hero.",
+    "Use serif type for editorial copy.",
+    "Color the swoosh; it's black or white only (or the legacy brand red on heritage assets)."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

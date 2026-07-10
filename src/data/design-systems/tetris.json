@@ -1,0 +1,26 @@
+{
+  "id": "tetris",
+  "name": "Tetris",
+  "palette": {
+    "primary": "#1C202B",
+    "accent": "#7107E7",
+    "bg": "#DFE7FF",
+    "text": "#1C398E",
+    "muted": "#DFE7FF"
+  },
+  "typography": {
+    "title": "Bangers",
+    "body": "Bangers",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Classic block-game inspired design with playful colors, bold display fonts, and compact, high-energy layouts.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

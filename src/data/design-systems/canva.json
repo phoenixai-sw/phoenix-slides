@@ -1,0 +1,21 @@
+{
+  "id": "canva",
+  "name": "Canva",
+  "palette": {
+    "primary": "#7d2ae8",
+    "accent": "#00c4cc",
+    "bg": "#ffffff",
+    "text": "#ff5757",
+    "muted": "#00c4cc"
+  },
+  "typography": {
+    "title": "Canva Sans",
+    "body": "Canva Sans",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Canva is the friendly face of design tools — the brand makes a point of looking inviting where Adobe looks intimidating. The page is built on a clean white canvas (`#ffffff`) with a signature **purple-to-blue gradient** (`#7d2ae8` → `#00c4cc`) used in the brand mark, hero buttons, and Pro/Magic moments. Surfaces are generously padded, edges are gently rounded (8–16px), and shadows are soft and coo",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

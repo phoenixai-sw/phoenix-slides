@@ -1,0 +1,21 @@
+{
+  "id": "vodafone",
+  "name": "Vodafone",
+  "palette": {
+    "primary": "#e60000",
+    "accent": "#ac1811",
+    "bg": "#ffffff",
+    "text": "#3860be",
+    "muted": "#f2f2f2"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Vodafone",
+    "mono": "monospace"
+  },
+  "grammar": "Vodafone's corporate web system carries the confident, broadcast-scale presence of a global telecom brand — built around a single, fiercely-owned brand red and a restrained, editorial layout that lets imagery and type carry the emotional weight. Every page opens the same way: a cinematic dark hero image behind a towering, tight-tracked uppercase display headline (\"EVERYONE. CONNECTED.\", \"INVESTORS",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

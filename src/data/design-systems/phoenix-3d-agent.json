@@ -1,0 +1,42 @@
+{
+  "id": "phoenix-3d-agent",
+  "name": "3D 에이전트 그래프",
+  "palette": {
+    "primary": "#C9A84C",
+    "accent": "#F1592A",
+    "bg": "#0A0F1C",
+    "text": "#F5F3EC",
+    "muted": "#8896B0"
+  },
+  "typography": {
+    "title": "Pretendard",
+    "body": "Pretendard",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "Three.js r128 다크 네이비 캔버스에 노드-엣지 그래프로 에이전트 아키텍처를 시각화. 노드 팔레트와 엣지 플래그(오렌지/골드/그린) 준수.",
+  "avoid": [
+    "OrbitControls·CapsuleGeometry 사용 금지",
+    "노드 팔레트 밖 임의 색상 사용 금지",
+    "한글 라벨은 document.fonts.ready 후 생성 (미준수 시 깨짐)"
+  ],
+  "nodes": {
+    "io": "#8896B0",
+    "slm": "#C9A84C",
+    "llm": "#4E82C8",
+    "data": "#2FB6B0",
+    "tool": "#43C06B",
+    "know": "#D9B26A",
+    "router": "#C9A84C",
+    "proc": "#5AA0D8",
+    "safe": "#F1592A",
+    "out": "#E7E2D2"
+  },
+  "edgeFlags": {
+    "o": "#F1592A",
+    "g": "#C9A84C",
+    "tool": "#43C06B"
+  },
+  "category": "3d",
+  "source": "phoenix-3d-bible",
+  "license": "Phoenix"
+}

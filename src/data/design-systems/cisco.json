@@ -1,0 +1,28 @@
+{
+  "id": "cisco",
+  "name": "Cisco",
+  "palette": {
+    "primary": "#049fd9",
+    "accent": "#005073",
+    "bg": "#e8ebf1",
+    "text": "#049fd9",
+    "muted": "#64bbe3"
+  },
+  "typography": {
+    "title": "CiscoSansTT",
+    "body": "CiscoSansTT",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "Cisco's current public web presence is enterprise infrastructure rendered with cinematic restraint. The canvas is dark but not pure black: layered navy-charcoal surfaces create depth without resorting to glossy startup gradients. Bright Cisco Blue is used as a precise signal color rather than a wash across the page. The overall impression is \"serious global platform\" rather than \"friendly SaaS app",
+  "avoid": [
+    "Do not turn Cisco into a generic gradient startup site",
+    "Do not flood the page with many equally loud accent colors",
+    "Do not use pastel palettes or lifestyle-illustration aesthetics",
+    "Do not use overly rounded, bubbly controls",
+    "Do not rely on pure black alone; use layered charcoals and deep blue-blacks instead",
+    "Do not make body copy feel whimsical, editorial, or ironic"
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "phoenix-mag-kraft",
+  "name": "크래프트 페이퍼",
+  "palette": {
+    "primary": "#2A1E13",
+    "accent": "#B07A3C",
+    "bg": "#EEDFC7",
+    "text": "#2A1E13",
+    "muted": "#8A7355"
+  },
+  "typography": {
+    "title": "Playfair Display",
+    "body": "Noto Serif KR",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "딥 브라운 + 웜 크림. 크래프트 봉투·노트 같은 온기와 연대감. 인문·독서·역사 주제.",
+  "avoid": [
+    "한 덱 안에서 두 테마를 섞지 말 것 (ink/paper 혼용 금지)",
+    "팔레트 밖의 임의 hex 색상 추가 금지",
+    "장식 효과로 가독성을 해치지 말 것"
+  ],
+  "category": "magazine",
+  "source": "phoenix-original",
+  "license": "Phoenix"
+}

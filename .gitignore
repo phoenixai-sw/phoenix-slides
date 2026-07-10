@@ -15,3 +15,9 @@ harvest/_harvest-log.json
 harvest/_run-full.log
 harvest/_contact.png
 harvest/_contact.html
+
+# T2 design-system 수확 도구 산출물
+scripts/node_modules
+scripts/_swatches.html
+scripts/_swatches.png
+scripts/_ds-brand-count.txt

@@ -1,0 +1,21 @@
+{
+  "id": "huggingface",
+  "name": "Hugging Face",
+  "palette": {
+    "primary": "#ffd21e",
+    "accent": "#f59e0b",
+    "bg": "#fff4cc",
+    "text": "#0d1117",
+    "muted": "#374151"
+  },
+  "typography": {
+    "title": "IBM Plex Mono",
+    "body": "Source Sans Pro",
+    "mono": "monospace"
+  },
+  "grammar": "Hugging Face is the rare ML brand that refuses to look serious. The hub leans into a sunshine-yellow accent (`#ffd21e`), a cartoon hugging-face emoji as the logo, and a confident **IBM Plex Mono** voice that reads more like a community zine than a research lab. The page background is a clean off-white (`#fafafa`) with text in a deep slate (`#0d1117`), and the yellow appears in pull quotes, tags, \"",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

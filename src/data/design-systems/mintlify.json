@@ -1,0 +1,21 @@
+{
+  "id": "mintlify",
+  "name": "Mintlify",
+  "palette": {
+    "primary": "#18E299",
+    "accent": "#c37d0d",
+    "bg": "#ffffff",
+    "text": "#0d0d0d",
+    "muted": "#0d0d0d"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "Geist Mono"
+  },
+  "grammar": "Mintlify's website is a study in documentation-as-product design — a white, airy, information-rich surface that treats clarity as its highest aesthetic value. The page opens with a luminous white (`#ffffff`) background, near-black (`#0d0d0d`) text, and a signature green brand accent (`#18E299`) that signals freshness and intelligence without dominating the palette. The overall mood is calm, confid",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}
