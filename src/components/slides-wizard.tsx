@@ -2,10 +2,12 @@
 
 import * as React from "react";
 import {
+  Code2,
   Download,
   FileText,
   ImageIcon,
   KeyRound,
+  Layers,
   Loader2,
   Palette,
   Presentation,
@@ -77,6 +79,23 @@ const PAGE_SIZE = 24;
 // 모드A 참조 이미지 선택 (내장/Presenton/업로드)
 type ImageRef = { source: "builtin" | "presenton"; id: string; name: string; file: string; note?: string };
 
+// 모드B HTML
+type HtmlSkill = "deck" | "magazine" | "3d";
+const HTML_SKILLS: { id: HtmlSkill; label: string; desc: string }[] = [
+  { id: "deck", label: "슬라이드 덱", desc: "에디토리얼 키노트" },
+  { id: "magazine", label: "매거진", desc: "전자잡지 지면" },
+  { id: "3d", label: "3D 에이전트", desc: "인터랙티브 그래프" }
+];
+type HtmlItem = { no: number; title: string; points: string[]; html?: string; status: "pending" | "generating" | "done" | "error"; error?: string };
+
+// design-system → styleTokens (모드B 생성 요청용). 기본은 Phoenix.
+const PHOENIX_STYLE_TOKENS = {
+  id: "phoenix",
+  name: "Phoenix",
+  palette: { primary: "#1B2A4A", accent: "#C9A84C", bg: "#faf8f3", text: "#1a1a1a", muted: "#6b6258" },
+  typography: { title: "'Fraunces','DM Serif Display',Georgia,serif", body: "'DM Sans',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" }
+};
+
 type Props = {
   presenton?: PresentonTemplate[];
   designSystems?: DesignSystem[];
@@ -101,6 +120,12 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   });
   const [selectedDs, setSelectedDs] = React.useState<DesignSystem | null>(null);
   const [customTemplates, setCustomTemplates] = React.useState<File[]>([]);
+
+  // 모드 A(이미지) / 모드 B(HTML)
+  const [mode, setMode] = React.useState<"image" | "html">("image");
+  const [htmlSkill, setHtmlSkill] = React.useState<HtmlSkill>("deck");
+  const [htmlItems, setHtmlItems] = React.useState<HtmlItem[]>([]);
+  const [htmlRefineTarget, setHtmlRefineTarget] = React.useState<number | null>(null);
 
   const [deckTitle, setDeckTitle] = React.useState("Phoenix Slides 소개");
   const [content, setContent] = React.useState(
@@ -245,6 +270,77 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     }
   };
 
+  // ---- 모드B HTML 생성 ----
+  const styleTokensForHtml = () => (selectedDs ? { palette: selectedDs.palette, typography: selectedDs.typography } : PHOENIX_STYLE_TOKENS);
+
+  const generateHtmlOne = async (item: HtmlItem, total: number, refine?: string): Promise<HtmlItem> => {
+    const form = new FormData();
+    form.append("skill", htmlSkill);
+    form.append("provider", provider);
+    form.append("openaiKey", openaiKey.trim());
+    form.append("googleKey", googleKey.trim());
+    form.append("deckTitle", deckTitle);
+    form.append("slideNo", String(item.no));
+    form.append("slideTitle", item.title);
+    form.append("points", JSON.stringify(item.points));
+    form.append("total", String(total));
+    form.append("styleTokens", JSON.stringify(styleTokensForHtml()));
+    if (refine) form.append("refine", refine);
+    const res = await fetch("/api/generate-html", { method: "POST", body: form });
+    const data = (await res.json().catch(() => null)) as { html?: string; error?: string } | null;
+    if (!res.ok || !data?.html) throw new Error(data?.error || `생성 실패 (${res.status})`);
+    return { ...item, html: data.html, status: "done", error: undefined };
+  };
+
+  const buildHtmlItems = (): HtmlItem[] => {
+    const parsed = parseSlides();
+    if (htmlSkill === "3d") {
+      // 3D는 덱 전체를 1개 아키텍처 페이지로
+      const points = parsed.flatMap((s) => [s.title, ...s.points]).slice(0, 12);
+      return [{ no: 1, title: deckTitle, points, status: "pending" }];
+    }
+    return parsed.map((s) => ({ no: s.no, title: s.title, points: s.points, status: "pending" }));
+  };
+
+  const runHtmlAll = async () => {
+    setGlobalError("");
+    if (activeKeyMissing) { setSettingsOpen(true); return; }
+    const items = buildHtmlItems();
+    setHtmlItems(items);
+    setRunning(true);
+    for (let i = 0; i < items.length; i++) {
+      setHtmlItems((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "generating" } : p)));
+      try {
+        const done = await generateHtmlOne(items[i], items.length);
+        setHtmlItems((prev) => prev.map((p) => (p.no === done.no ? done : p)));
+        items[i] = done;
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : "생성 실패";
+        setHtmlItems((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "error", error: msg } : p)));
+      }
+    }
+    setRunning(false);
+  };
+
+  const refineHtmlOne = async () => {
+    if (htmlRefineTarget == null) return;
+    const target = htmlItems.find((s) => s.no === htmlRefineTarget);
+    if (!target) return;
+    const req = refineText.trim();
+    setHtmlRefineTarget(null);
+    setRefineText("");
+    setHtmlItems((prev) => prev.map((p) => (p.no === target.no ? { ...p, status: "generating" } : p)));
+    try {
+      const done = await generateHtmlOne(target, htmlItems.length, req || undefined);
+      setHtmlItems((prev) => prev.map((p) => (p.no === done.no ? done : p)));
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "재생성 실패";
+      setHtmlItems((prev) => prev.map((p) => (p.no === target.no ? { ...p, status: "error", error: msg } : p)));
+    }
+  };
+
+  const doneHtml = htmlItems.filter((s) => s.status === "done" && s.html);
+
   const doneSlides = slides.filter((s) => s.status === "done" && s.imageUrl);
 
   const exportPdf = async () => {
@@ -312,9 +408,48 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
       <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
         {/* Left panel */}
         <section className="space-y-5">
+          {/* Mode toggle: 이미지 / HTML */}
+          <div className="rounded-xl border border-border bg-card p-4">
+            <p className="mb-2 flex items-center gap-1 text-xs font-bold text-navy">
+              <Layers className="size-3.5" /> 생성 모드
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => setMode("image")}
+                className={cn("rounded-md border px-3 py-2 text-xs font-semibold", mode === "image" ? "border-flame bg-flame text-white" : "border-border bg-white")}
+              >
+                <ImageIcon className="mr-1 inline size-3.5" /> 이미지
+              </button>
+              <button
+                onClick={() => setMode("html")}
+                className={cn("rounded-md border px-3 py-2 text-xs font-semibold", mode === "html" ? "border-flame bg-flame text-white" : "border-border bg-white")}
+              >
+                <Code2 className="mr-1 inline size-3.5" /> HTML
+              </button>
+            </div>
+            {mode === "html" && (
+              <div className="mt-3">
+                <p className="mb-1.5 text-[11px] font-semibold text-muted-foreground">HTML 스킬</p>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {HTML_SKILLS.map((s) => (
+                    <button
+                      key={s.id}
+                      onClick={() => setHtmlSkill(s.id)}
+                      className={cn("rounded-md border px-2 py-1.5 text-left", htmlSkill === s.id ? "border-navy bg-navy text-white" : "border-border bg-white")}
+                      title={s.desc}
+                    >
+                      <span className="block text-[11px] font-bold">{s.label}</span>
+                      <span className={cn("block text-[9px]", htmlSkill === s.id ? "text-white/70" : "text-muted-foreground")}>{s.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Provider */}
           <div className="rounded-xl border border-border bg-card p-4">
-            <p className="mb-2 text-xs font-bold text-navy">생성 모델</p>
+            <p className="mb-2 text-xs font-bold text-navy">{mode === "image" ? "이미지 모델" : "텍스트 모델"} <span className="font-normal text-muted-foreground">(BYOK)</span></p>
             <div className="grid grid-cols-2 gap-2">
               {(["openai", "google"] as Provider[]).map((p) => (
                 <button
@@ -325,7 +460,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                     provider === p ? "border-navy bg-navy text-white" : "border-border bg-white"
                   )}
                 >
-                  {p === "openai" ? "GPT Image 2 (high)" : "Nano Banana 2"}
+                  {mode === "image"
+                    ? p === "openai" ? "GPT Image 2 (high)" : "Nano Banana 2"
+                    : p === "openai" ? "GPT-5.5" : "Gemini 3 Flash"}
                 </button>
               ))}
             </div>
@@ -526,12 +663,16 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
           </div>
 
           <button
-            onClick={runAll}
+            onClick={mode === "html" ? runHtmlAll : runAll}
             disabled={running}
             className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-flame py-3 text-sm font-black text-white shadow-lg shadow-flame/30 transition hover:bg-[#ff6d3f] disabled:opacity-60"
           >
             {running ? <Loader2 className="size-4 animate-spin" /> : <Sparkles className="size-4" />}
-            {running ? "생성 중..." : `슬라이드 ${parseSlides().length}장 생성`}
+            {running
+              ? "생성 중..."
+              : mode === "html"
+                ? htmlSkill === "3d" ? "3D 아키텍처 생성" : `HTML 슬라이드 ${parseSlides().length}장 생성`
+                : `슬라이드 ${parseSlides().length}장 생성`}
           </button>
           {globalError && <p className="text-xs font-semibold text-red-600">{globalError}</p>}
         </section>
@@ -540,27 +681,77 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
         <section>
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-bold text-navy">
-              생성 결과 {doneSlides.length > 0 && <span className="text-muted-foreground">· {doneSlides.length}/{slides.length}장 완료</span>}
+              생성 결과 {mode === "image"
+                ? doneSlides.length > 0 && <span className="text-muted-foreground">· {doneSlides.length}/{slides.length}장 완료</span>
+                : doneHtml.length > 0 && <span className="text-muted-foreground">· {doneHtml.length}/{htmlItems.length}장 완료</span>}
             </p>
             <div className="flex gap-2">
-              <button
-                onClick={exportPdf}
-                disabled={doneSlides.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold disabled:opacity-40"
-              >
-                <Download className="size-3.5" /> PDF
-              </button>
-              <button
-                onClick={exportPptx}
-                disabled={doneSlides.length === 0}
-                className="inline-flex items-center gap-1.5 rounded-md bg-navy px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
-              >
-                <Presentation className="size-3.5" /> PPTX
-              </button>
+              {mode === "image" ? (
+                <>
+                  <button
+                    onClick={exportPdf}
+                    disabled={doneSlides.length === 0}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold disabled:opacity-40"
+                  >
+                    <Download className="size-3.5" /> PDF
+                  </button>
+                  <button
+                    onClick={exportPptx}
+                    disabled={doneSlides.length === 0}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-navy px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"
+                  >
+                    <Presentation className="size-3.5" /> PPTX
+                  </button>
+                </>
+              ) : (
+                <button
+                  disabled
+                  title="3단계 편집형 PPT 변환 서버 연동(T6) 예정"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold opacity-40"
+                >
+                  <Presentation className="size-3.5" /> 편집형 PPT (T6)
+                </button>
+              )}
             </div>
           </div>
 
-          {slides.length === 0 ? (
+          {mode === "html" ? (
+            htmlItems.length === 0 ? (
+              <div className="grid h-72 place-items-center rounded-xl border border-dashed border-border bg-card/50 text-sm text-muted-foreground">
+                {htmlSkill === "3d" ? "콘텐츠를 준비한 뒤 3D 아키텍처를 생성하세요" : "콘텐츠를 준비한 뒤 HTML 슬라이드를 생성하세요"}
+              </div>
+            ) : (
+              <div className={cn("grid gap-4", htmlSkill === "3d" ? "grid-cols-1" : "sm:grid-cols-2")}>
+                {htmlItems.map((s) => (
+                  <div key={s.no} className="overflow-hidden rounded-xl border border-border bg-card">
+                    <div className="relative aspect-video bg-muted">
+                      {s.status === "generating" && (
+                        <div className="absolute inset-0 z-10 grid place-items-center bg-card/60">
+                          <Loader2 className="size-6 animate-spin text-flame" />
+                        </div>
+                      )}
+                      {s.html && <HtmlSlidePreview html={s.html} interactive={htmlSkill === "3d"} />}
+                      {s.status === "error" && (
+                        <div className="absolute inset-0 grid place-items-center p-4 text-center text-xs font-semibold text-red-600">
+                          {s.error}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between px-3 py-2">
+                      <p className="truncate text-xs font-bold">{s.no}. {s.title}</p>
+                      <button
+                        onClick={() => { setHtmlRefineTarget(s.no); setRefineText(""); }}
+                        disabled={s.status === "generating" || running}
+                        className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
+                      >
+                        <RefreshCw className="size-3" /> 수정 재생성
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )
+          ) : slides.length === 0 ? (
             <div className="grid h-72 place-items-center rounded-xl border border-dashed border-border bg-card/50 text-sm text-muted-foreground">
               옷장에서 스타일을 고르고 콘텐츠를 준비한 뒤 생성 버튼을 눌러주세요
             </div>
@@ -663,7 +854,68 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
           </div>
         </div>
       )}
+
+      {/* HTML Refine dialog */}
+      {htmlRefineTarget != null && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={() => setHtmlRefineTarget(null)}>
+          <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <p className="mb-3 text-sm font-black text-navy">{htmlRefineTarget}번 {htmlSkill === "3d" ? "아키텍처" : "슬라이드"} 수정 요청</p>
+            <textarea
+              value={refineText}
+              onChange={(e) => setRefineText(e.target.value)}
+              rows={3}
+              placeholder={htmlSkill === "3d" ? "예: 라우터를 중심 허브로, 위기 노드 추가" : "예: 제목을 더 크게, 2단 레이아웃으로"}
+              className="mb-3 w-full rounded-md border border-border px-3 py-2 text-sm"
+            />
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setHtmlRefineTarget(null)} className="rounded-md border border-border px-4 py-2 text-xs font-bold">
+                취소
+              </button>
+              <button onClick={refineHtmlOne} className="rounded-md bg-flame px-4 py-2 text-xs font-bold text-white">
+                재생성
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
+  );
+}
+
+// 모드B HTML 결과 프리뷰 — 1280x720 슬라이드를 컨테이너 폭에 맞춰 스케일한 sandbox iframe.
+function HtmlSlidePreview({ html, interactive }: { html: string; interactive?: boolean }) {
+  const wrapRef = React.useRef<HTMLDivElement>(null);
+  const [scale, setScale] = React.useState(0.25);
+  React.useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const update = () => setScale(el.clientWidth / 1280);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const isDoc = /^\s*<!doctype|^\s*<html/i.test(html);
+  const doc = isDoc
+    ? html
+    : `<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:transparent}</style></head><body>${html}</body></html>`;
+  return (
+    <div ref={wrapRef} className="absolute inset-0 overflow-hidden">
+      <iframe
+        title="slide-preview"
+        srcDoc={doc}
+        sandbox="allow-scripts"
+        scrolling="no"
+        style={{
+          width: 1280,
+          height: 720,
+          border: 0,
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+          pointerEvents: interactive ? "auto" : "none"
+        }}
+      />
+    </div>
   );
 }
 
