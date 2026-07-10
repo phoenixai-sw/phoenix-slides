@@ -7,8 +7,10 @@ import {
   ImageIcon,
   KeyRound,
   Loader2,
+  Palette,
   Presentation,
   RefreshCw,
+  Search,
   Settings,
   Sparkles,
   Upload,
@@ -17,6 +19,28 @@ import {
 import { cn } from "@/lib/utils";
 
 type Provider = "openai" | "google";
+
+export type PresentonTemplate = {
+  id: string;
+  template: string;
+  category: string;
+  layout: string;
+  name: string;
+  description: string;
+  file: string;
+  source: string;
+  license: string;
+};
+
+export type DesignSystem = {
+  id: string;
+  name: string;
+  category: "brand" | "magazine" | "3d" | string;
+  palette: { primary: string; accent: string; bg: string; text: string; muted: string };
+  typography: { title: string; body: string; mono: string };
+  source: string;
+  license: string;
+};
 
 type SlideItem = {
   no: number;
@@ -40,13 +64,42 @@ const BUILTIN_TEMPLATES: BuiltinTemplate[] = [
 const OPENAI_KEY_STORAGE = "phoenix-slides-openai-key";
 const GOOGLE_KEY_STORAGE = "phoenix-slides-google-key";
 
-export default function SlidesWizard() {
+type WardrobeTab = "builtin" | "presenton" | "brand" | "magazine" | "upload";
+const TAB_LABELS: Record<WardrobeTab, string> = {
+  builtin: "내장",
+  presenton: "Presenton",
+  brand: "브랜드 시스템",
+  magazine: "매거진",
+  upload: "내 업로드"
+};
+const PAGE_SIZE = 24;
+
+// 모드A 참조 이미지 선택 (내장/Presenton/업로드)
+type ImageRef = { source: "builtin" | "presenton"; id: string; name: string; file: string; note?: string };
+
+type Props = {
+  presenton?: PresentonTemplate[];
+  designSystems?: DesignSystem[];
+};
+
+export default function SlidesWizard({ presenton = [], designSystems = [] }: Props) {
   const [openaiKey, setOpenaiKey] = React.useState("");
   const [googleKey, setGoogleKey] = React.useState("");
   const [provider, setProvider] = React.useState<Provider>("openai");
   const [settingsOpen, setSettingsOpen] = React.useState(false);
 
-  const [templateId, setTemplateId] = React.useState<string>("navy");
+  // 옷장 상태
+  const [tab, setTab] = React.useState<WardrobeTab>("builtin");
+  const [search, setSearch] = React.useState("");
+  const [page, setPage] = React.useState(1);
+  const [selectedRef, setSelectedRef] = React.useState<ImageRef>({
+    source: "builtin",
+    id: BUILTIN_TEMPLATES[0].id,
+    name: BUILTIN_TEMPLATES[0].name,
+    file: BUILTIN_TEMPLATES[0].file,
+    note: BUILTIN_TEMPLATES[0].note
+  });
+  const [selectedDs, setSelectedDs] = React.useState<DesignSystem | null>(null);
   const [customTemplates, setCustomTemplates] = React.useState<File[]>([]);
 
   const [deckTitle, setDeckTitle] = React.useState("Phoenix Slides 소개");
@@ -65,6 +118,9 @@ export default function SlidesWizard() {
     setGoogleKey(localStorage.getItem(GOOGLE_KEY_STORAGE) || "");
   }, []);
 
+  // 탭/검색 변경 시 페이지 리셋
+  React.useEffect(() => { setPage(1); }, [tab, search]);
+
   const saveKeys = () => {
     localStorage.setItem(OPENAI_KEY_STORAGE, openaiKey.trim());
     localStorage.setItem(GOOGLE_KEY_STORAGE, googleKey.trim());
@@ -72,6 +128,28 @@ export default function SlidesWizard() {
   };
 
   const activeKeyMissing = provider === "openai" ? !openaiKey.trim() : !googleKey.trim();
+
+  const brandSystems = React.useMemo(() => designSystems.filter((d) => d.category === "brand" || d.category === "3d"), [designSystems]);
+  const magazineSystems = React.useMemo(() => designSystems.filter((d) => d.category === "magazine"), [designSystems]);
+
+  const counts: Record<WardrobeTab, number> = {
+    builtin: BUILTIN_TEMPLATES.length,
+    presenton: presenton.length,
+    brand: brandSystems.length,
+    magazine: magazineSystems.length,
+    upload: customTemplates.length
+  };
+
+  const q = search.trim().toLowerCase();
+  const matchImg = (name: string, extra = "") => !q || (name + " " + extra).toLowerCase().includes(q);
+  const matchDs = (d: DesignSystem) => !q || (d.name + " " + d.id + " " + d.source).toLowerCase().includes(q);
+
+  const filteredPresenton = React.useMemo(
+    () => presenton.filter((p) => matchImg(p.name, p.category + " " + p.layout)),
+    [presenton, q]
+  );
+  const filteredBrand = React.useMemo(() => brandSystems.filter(matchDs), [brandSystems, q]);
+  const filteredMagazine = React.useMemo(() => magazineSystems.filter(matchDs), [magazineSystems, q]);
 
   const parseSlides = React.useCallback((): SlideItem[] => {
     const blocks = content
@@ -88,14 +166,18 @@ export default function SlidesWizard() {
   }, [content, deckTitle]);
 
   const buildPrompt = (s: SlideItem, refine?: string) => {
-    const tpl = BUILTIN_TEMPLATES.find((t) => t.id === templateId);
     const pts = s.points.length ? `Key points (Korean): ${s.points.join("; ")}.` : "";
+    const styleNote = customTemplates.length > 0 ? "" : selectedRef.note ? `Template style note: ${selectedRef.note}.` : `Follow the reference template "${selectedRef.name}".`;
+    const dsNote = selectedDs
+      ? `Brand palette hint — primary ${selectedDs.palette.primary}, accent ${selectedDs.palette.accent}, background ${selectedDs.palette.bg}, text ${selectedDs.palette.text}; title font mood like "${selectedDs.typography.title}".`
+      : "";
     return [
       `Create ONE presentation slide as a single 16:9 landscape image (slide ${s.no} of ${slides.length || parseSlides().length}).`,
       `Follow the visual style of the attached template image(s) exactly: colors, typography mood, layout grammar, decorative language. Do NOT copy the template's text or logos.`,
       `Deck title: "${deckTitle}". Slide title (Korean): "${s.title}". ${pts}`,
       `All visible text must be in Korean, correctly spelled, sharp and highly legible. Title prominent; supporting points arranged cleanly per the template style.`,
-      tpl ? `Template style note: ${tpl.note}.` : "",
+      styleNote,
+      dsNote,
       refine ? `Revision request (apply strictly): ${refine}` : "",
       `No watermark, no border artifacts, professional finish.`
     ]
@@ -105,10 +187,9 @@ export default function SlidesWizard() {
 
   const templateFiles = async (): Promise<File[]> => {
     if (customTemplates.length > 0) return customTemplates.slice(0, 3);
-    const tpl = BUILTIN_TEMPLATES.find((t) => t.id === templateId) || BUILTIN_TEMPLATES[0];
-    const res = await fetch(tpl.file);
+    const res = await fetch(selectedRef.file);
     const blob = await res.blob();
-    return [new File([blob], `${tpl.id}.png`, { type: "image/png" })];
+    return [new File([blob], `${selectedRef.id}.png`, { type: blob.type || "image/png" })];
   };
 
   const generateOne = async (s: SlideItem, refine?: string): Promise<SlideItem> => {
@@ -199,15 +280,23 @@ export default function SlidesWizard() {
     await pres.writeFile({ fileName: `${deckTitle || "phoenix-slides"}.pptx` });
   };
 
+  const pickImageRef = (r: ImageRef) => {
+    setSelectedRef(r);
+    setCustomTemplates([]);
+  };
+
+  const isRefActive = (source: ImageRef["source"], id: string) =>
+    customTemplates.length === 0 && selectedRef.source === source && selectedRef.id === id;
+
   return (
     <main className="mx-auto min-h-screen max-w-6xl px-4 py-6">
       {/* Header */}
       <header className="mb-6 flex items-center justify-between">
         <div>
           <h1 className="text-xl font-black tracking-tight text-navy">
-            PHOENIX <span className="text-flame">SLIDES</span> <span className="ml-2 rounded bg-gold/20 px-2 py-0.5 text-[10px] font-bold text-navy align-middle">MVP</span>
+            PHOENIX <span className="text-flame">SLIDES</span> <span className="ml-2 rounded bg-gold/20 px-2 py-0.5 text-[10px] font-bold text-navy align-middle">v2</span>
           </h1>
-          <p className="mt-1 text-xs text-muted-foreground">템플릿 참조 → AI 통이미지 슬라이드 → PDF / PPTX</p>
+          <p className="mt-1 text-xs text-muted-foreground">옷장(템플릿·브랜드 시스템) → AI 슬라이드 → PDF / PPTX</p>
         </div>
         <button
           onClick={() => setSettingsOpen(true)}
@@ -220,7 +309,7 @@ export default function SlidesWizard() {
         </button>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
         {/* Left panel */}
         <section className="space-y-5">
           {/* Provider */}
@@ -242,43 +331,167 @@ export default function SlidesWizard() {
             </div>
           </div>
 
-          {/* Template gallery */}
+          {/* Wardrobe (옷장) */}
           <div className="rounded-xl border border-border bg-card p-4">
             <p className="mb-2 flex items-center gap-1 text-xs font-bold text-navy">
-              <ImageIcon className="size-3.5" /> 템플릿 선택 <span className="font-normal text-muted-foreground">(스타일 참조로 첨부됩니다)</span>
+              <ImageIcon className="size-3.5" /> 옷장 <span className="font-normal text-muted-foreground">(스타일 참조)</span>
             </p>
-            <div className="grid grid-cols-2 gap-2">
-              {BUILTIN_TEMPLATES.map((t) => (
+
+            {/* Tabs */}
+            <div className="mb-2 flex flex-wrap gap-1">
+              {(Object.keys(TAB_LABELS) as WardrobeTab[]).map((t) => (
                 <button
-                  key={t.id}
-                  onClick={() => { setTemplateId(t.id); setCustomTemplates([]); }}
+                  key={t}
+                  onClick={() => setTab(t)}
                   className={cn(
-                    "overflow-hidden rounded-lg border text-left",
-                    templateId === t.id && customTemplates.length === 0 ? "border-flame ring-2 ring-flame/40" : "border-border"
+                    "rounded-md border px-2 py-1 text-[11px] font-semibold",
+                    tab === t ? "border-navy bg-navy text-white" : "border-border bg-white text-muted-foreground hover:text-navy"
                   )}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={t.file} alt={t.name} className="aspect-video w-full object-cover" />
-                  <span className="block px-2 py-1 text-[11px] font-semibold">{t.name}</span>
+                  {TAB_LABELS[t]} <span className={cn("ml-0.5", tab === t ? "text-white/70" : "text-muted-foreground")}>{counts[t]}</span>
                 </button>
               ))}
             </div>
-            <label className="mt-3 flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-border py-2 text-[11px] font-semibold text-muted-foreground hover:bg-muted">
-              <Upload className="size-3.5" /> 내 템플릿 이미지 업로드 (최대 3장)
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                className="hidden"
-                onChange={(e) => setCustomTemplates(Array.from(e.target.files || []).slice(0, 3))}
-              />
-            </label>
-            {customTemplates.length > 0 && (
-              <p className="mt-2 flex items-center gap-1 text-[11px] text-flame">
-                업로드 템플릿 {customTemplates.length}장 사용 중
-                <button onClick={() => setCustomTemplates([])}><X className="size-3" /></button>
-              </p>
+
+            {/* Search (not for upload tab) */}
+            {tab !== "upload" && (
+              <label className="mb-3 flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5">
+                <Search className="size-3.5 text-muted-foreground" />
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={`${TAB_LABELS[tab]} 검색...`}
+                  className="w-full bg-transparent text-xs outline-none"
+                />
+                {search && <button onClick={() => setSearch("")}><X className="size-3 text-muted-foreground" /></button>}
+              </label>
             )}
+
+            {/* ---- Built-in ---- */}
+            {tab === "builtin" && (
+              <div className="grid grid-cols-2 gap-2">
+                {BUILTIN_TEMPLATES.filter((t) => matchImg(t.name, t.note)).map((t) => (
+                  <button
+                    key={t.id}
+                    onClick={() => pickImageRef({ source: "builtin", id: t.id, name: t.name, file: t.file, note: t.note })}
+                    className={cn(
+                      "overflow-hidden rounded-lg border text-left",
+                      isRefActive("builtin", t.id) ? "border-flame ring-2 ring-flame/40" : "border-border"
+                    )}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.file} alt={t.name} loading="lazy" decoding="async" className="aspect-video w-full object-cover" />
+                    <span className="block px-2 py-1 text-[11px] font-semibold">{t.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* ---- Presenton (paginated) ---- */}
+            {tab === "presenton" && (
+              <PaginatedImages
+                items={filteredPresenton.slice(0, page * PAGE_SIZE)}
+                total={filteredPresenton.length}
+                hasMore={filteredPresenton.length > page * PAGE_SIZE}
+                onMore={() => setPage((p) => p + 1)}
+                render={(p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => pickImageRef({ source: "presenton", id: p.id, name: p.name, file: p.file, note: `${p.category} style presentation layout` })}
+                    className={cn(
+                      "overflow-hidden rounded-lg border text-left",
+                      isRefActive("presenton", p.id) ? "border-flame ring-2 ring-flame/40" : "border-border"
+                    )}
+                    title={`${p.category} / ${p.layout}`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={p.file} alt={p.name} loading="lazy" decoding="async" className="aspect-video w-full bg-muted object-cover" />
+                    <span className="block truncate px-2 py-1 text-[10px] font-semibold">{p.name}</span>
+                  </button>
+                )}
+              />
+            )}
+
+            {/* ---- Brand systems ---- */}
+            {tab === "brand" && (
+              <PaginatedDs
+                items={filteredBrand.slice(0, page * PAGE_SIZE)}
+                total={filteredBrand.length}
+                hasMore={filteredBrand.length > page * PAGE_SIZE}
+                onMore={() => setPage((p) => p + 1)}
+                selectedId={selectedDs?.id}
+                onPick={setSelectedDs}
+              />
+            )}
+
+            {/* ---- Magazine ---- */}
+            {tab === "magazine" && (
+              <PaginatedDs
+                items={filteredMagazine.slice(0, page * PAGE_SIZE)}
+                total={filteredMagazine.length}
+                hasMore={filteredMagazine.length > page * PAGE_SIZE}
+                onMore={() => setPage((p) => p + 1)}
+                selectedId={selectedDs?.id}
+                onPick={setSelectedDs}
+              />
+            )}
+
+            {/* ---- Upload ---- */}
+            {tab === "upload" && (
+              <div>
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-border py-6 text-[11px] font-semibold text-muted-foreground hover:bg-muted">
+                  <Upload className="size-3.5" /> 내 템플릿 이미지 업로드 (최대 3장)
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    className="hidden"
+                    onChange={(e) => setCustomTemplates(Array.from(e.target.files || []).slice(0, 3))}
+                  />
+                </label>
+                {customTemplates.length > 0 && (
+                  <div className="mt-2 grid grid-cols-3 gap-2">
+                    {customTemplates.map((f, i) => (
+                      <div key={i} className="overflow-hidden rounded-md border border-flame ring-2 ring-flame/40">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={URL.createObjectURL(f)} alt={f.name} className="aspect-video w-full object-cover" />
+                      </div>
+                    ))}
+                  </div>
+                )}
+                {customTemplates.length > 0 && (
+                  <p className="mt-2 flex items-center gap-1 text-[11px] text-flame">
+                    업로드 {customTemplates.length}장 사용 중
+                    <button onClick={() => setCustomTemplates([])}><X className="size-3" /></button>
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Selection summary */}
+            <div className="mt-3 space-y-1.5 border-t border-border pt-3 text-[11px]">
+              <p className="flex items-center gap-1.5 text-muted-foreground">
+                <ImageIcon className="size-3" /> 이미지 참조:
+                <span className="font-semibold text-navy">
+                  {customTemplates.length > 0 ? `업로드 ${customTemplates.length}장` : selectedRef.name}
+                </span>
+              </p>
+              {selectedDs && (
+                <p className="flex items-center gap-1.5 text-muted-foreground">
+                  <Palette className="size-3" /> 브랜드 시스템:
+                  <span className="font-semibold text-navy">{selectedDs.name}</span>
+                  <span className="flex gap-0.5">
+                    {(["primary", "accent", "bg", "text", "muted"] as const).map((k) => (
+                      <span key={k} className="inline-block size-3 rounded-sm border border-border" style={{ background: selectedDs.palette[k] }} />
+                    ))}
+                  </span>
+                  <button onClick={() => setSelectedDs(null)} className="ml-auto"><X className="size-3" /></button>
+                </p>
+              )}
+              {selectedDs && (
+                <p className="text-[10px] text-muted-foreground">↳ 브랜드/매거진 토큰은 HTML 모드(다음 단계)에서 편집형 슬라이드에 적용됩니다.</p>
+              )}
+            </div>
           </div>
 
           {/* Content */}
@@ -349,7 +562,7 @@ export default function SlidesWizard() {
 
           {slides.length === 0 ? (
             <div className="grid h-72 place-items-center rounded-xl border border-dashed border-border bg-card/50 text-sm text-muted-foreground">
-              템플릿과 콘텐츠를 준비한 뒤 생성 버튼을 눌러주세요
+              옷장에서 스타일을 고르고 콘텐츠를 준비한 뒤 생성 버튼을 눌러주세요
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
@@ -451,5 +664,89 @@ export default function SlidesWizard() {
         </div>
       )}
     </main>
+  );
+}
+
+// 이미지 그리드 + "더 보기" 페이지네이션
+function PaginatedImages<T extends { id: string }>({
+  items,
+  total,
+  hasMore,
+  onMore,
+  render
+}: {
+  items: T[];
+  total: number;
+  hasMore: boolean;
+  onMore: () => void;
+  render: (item: T) => React.ReactNode;
+}) {
+  if (total === 0) return <p className="py-6 text-center text-[11px] text-muted-foreground">검색 결과가 없습니다</p>;
+  // 내부 스크롤 컨테이너를 두지 않는다 — native loading="lazy"가 페이지 뷰포트 기준으로
+  // 동작하도록 하여 화면 밖 썸네일은 스크롤 전까지 로드하지 않음(Lighthouse 최적화).
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-2">
+        {items.map(render)}
+      </div>
+      <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground">
+        <span>{items.length} / {total}</span>
+        {hasMore && (
+          <button onClick={onMore} className="rounded border border-border px-2 py-1 font-semibold hover:bg-muted">더 보기</button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// design-system 스와치 카드 그리드
+function PaginatedDs({
+  items,
+  total,
+  hasMore,
+  onMore,
+  selectedId,
+  onPick
+}: {
+  items: DesignSystem[];
+  total: number;
+  hasMore: boolean;
+  onMore: () => void;
+  selectedId?: string;
+  onPick: (d: DesignSystem) => void;
+}) {
+  if (total === 0) return <p className="py-6 text-center text-[11px] text-muted-foreground">검색 결과가 없습니다</p>;
+  return (
+    <div>
+      <div className="grid grid-cols-2 gap-2">
+        {items.map((d) => (
+          <button
+            key={d.id}
+            onClick={() => onPick(d)}
+            className={cn(
+              "overflow-hidden rounded-lg border text-left",
+              selectedId === d.id ? "border-flame ring-2 ring-flame/40" : "border-border"
+            )}
+            title={`${d.name} · ${d.source}`}
+          >
+            <div className="flex h-9">
+              {(["primary", "accent", "bg", "text", "muted"] as const).map((k) => (
+                <span key={k} className="flex-1" style={{ background: d.palette[k] }} />
+              ))}
+            </div>
+            <div className="px-2 py-1">
+              <span className="block truncate text-[11px] font-semibold">{d.name}</span>
+              <span className="block truncate text-[9px] text-muted-foreground">{d.typography.title}</span>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground">
+        <span>{items.length} / {total}</span>
+        {hasMore && (
+          <button onClick={onMore} className="rounded border border-border px-2 py-1 font-semibold hover:bg-muted">더 보기</button>
+        )}
+      </div>
+    </div>
   );
 }

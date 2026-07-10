@@ -16,8 +16,7 @@ harvest/_run-full.log
 harvest/_contact.png
 harvest/_contact.html
 
-# T2 design-system 수확 도구 산출물
+# 수확/검증 도구 임시 산출물 (밑줄 접두 파일)
 scripts/node_modules
-scripts/_swatches.html
-scripts/_swatches.png
-scripts/_ds-brand-count.txt
+scripts/_*
+harvest/_*
