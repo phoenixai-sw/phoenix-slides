@@ -6,18 +6,11 @@ out
 # 참조용 오픈소스 클론 (커밋 금지 — WORK_ORDER §1)
 _ref/
 
-# T1 렌더 하네스 산출물 (중간 파일)
+# 수확/검증 도구 (앱과 분리)
 harvest/node_modules
-harvest/slide_*.html
-harvest/_html/
-harvest/_rendered.json
-harvest/_harvest-log.json
-harvest/_run-full.log
-harvest/_contact.png
-harvest/_contact.html
-
-# T2 design-system 수확 도구 산출물
 scripts/node_modules
-scripts/_swatches.html
-scripts/_swatches.png
-scripts/_ds-brand-count.txt
+
+# 수확/검증 도구 임시 산출물 (밑줄 접두 파일)
+scripts/_*
+harvest/_*
+harvest/slide_*.html
