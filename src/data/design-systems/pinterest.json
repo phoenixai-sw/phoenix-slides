@@ -1,0 +1,21 @@
+{
+  "id": "pinterest",
+  "name": "Pinterest",
+  "palette": {
+    "primary": "#e60023",
+    "accent": "#0866ff",
+    "bg": "#ffffff",
+    "text": "#211922",
+    "muted": "#000000"
+  },
+  "typography": {
+    "title": "Pin Sans",
+    "body": "Pin Sans",
+    "mono": "monospace"
+  },
+  "grammar": "Pinterest's website is a warm, inspiration-driven canvas that treats visual discovery like a lifestyle magazine. The design operates on a soft, slightly warm white background with Pinterest Red (`#e60023`) as the singular, bold brand accent. Unlike the cool blues of most tech platforms, Pinterest's neutral scale has a distinctly warm undertone — grays lean toward olive/sand (`#91918c`, `#62625b`, ",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

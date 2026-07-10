@@ -1,0 +1,26 @@
+{
+  "id": "energetic",
+  "name": "Energetic",
+  "palette": {
+    "primary": "#EA580B",
+    "accent": "#F59E0B",
+    "bg": "#FDBA74",
+    "text": "#EA580C",
+    "muted": "#FDBA74"
+  },
+  "typography": {
+    "title": "Limelight",
+    "body": "Limelight",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Dynamic, vibrant style with thick borders, geometric shapes, high-contrast colors, and expressive typography conveying motion and vitality.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

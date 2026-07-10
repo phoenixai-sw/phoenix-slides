@@ -1,0 +1,21 @@
+{
+  "id": "intercom",
+  "name": "Intercom",
+  "palette": {
+    "primary": "#ff5600",
+    "accent": "#65b5ff",
+    "bg": "#ffffff",
+    "text": "#111111",
+    "muted": "#313130"
+  },
+  "typography": {
+    "title": "Saans",
+    "body": "Saans",
+    "mono": "SaansMono"
+  },
+  "grammar": "Intercom's website is a warm, confident customer service platform that communicates \"AI-first helpdesk\" through a clean, editorial design language. The page operates on a warm off-white canvas (`#faf9f6`) with off-black (`#111111`) text, creating an intimate, magazine-like reading experience. The signature Fin Orange (`#ff5600`) — named after Intercom's AI agent — serves as the singular vibrant ac",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "nvidia",
+  "name": "NVIDIA",
+  "palette": {
+    "primary": "#76b900",
+    "accent": "#df6500",
+    "bg": "#ffffff",
+    "text": "#000000",
+    "muted": "#76b900"
+  },
+  "typography": {
+    "title": "NVIDIA-EMEA",
+    "body": "NVIDIA-EMEA",
+    "mono": "monospace"
+  },
+  "grammar": "NVIDIA's website is a high-contrast, technology-forward experience that communicates raw computational power through design restraint. The page is built on a stark black (`#000000`) and white (`#ffffff`) foundation, punctuated by NVIDIA's signature green (`#76b900`) -- a color so specific it functions as a brand fingerprint. This is not the lush green of nature; it's the electric, lime-shifted gre",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

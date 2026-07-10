@@ -1,0 +1,26 @@
+{
+  "id": "mono",
+  "name": "Mono",
+  "palette": {
+    "primary": "#37F712",
+    "accent": "#00A6F4",
+    "bg": "#E7E5E4",
+    "text": "#78716B",
+    "muted": "#E7E5E4"
+  },
+  "typography": {
+    "title": "Space Mono",
+    "body": "Space Mono",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Monospace-driven, matrix-inspired design with high-contrast elements, compact density, and a hacker-chic aesthetic.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

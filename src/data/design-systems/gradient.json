@@ -1,0 +1,26 @@
+{
+  "id": "gradient",
+  "name": "Gradient",
+  "palette": {
+    "primary": "#990FFA",
+    "accent": "#E60076",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Space Grotesk",
+    "body": "Montserrat",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Smooth color transitions and gradient-rich surfaces for modern, playful interfaces with visual depth.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

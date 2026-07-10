@@ -1,0 +1,26 @@
+{
+  "id": "friendly",
+  "name": "Friendly",
+  "palette": {
+    "primary": "#F2D9DC",
+    "accent": "#D9F2D8",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Noto Serif Display",
+    "body": "Noto Serif Display",
+    "mono": "Space Mono"
+  },
+  "grammar": "Approachable, intuitive design with rounded elements, ample whitespace, and soft pastel color palettes.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

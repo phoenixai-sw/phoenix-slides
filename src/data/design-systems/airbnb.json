@@ -1,0 +1,27 @@
+{
+  "id": "airbnb",
+  "name": "Airbnb",
+  "palette": {
+    "primary": "#FF385C",
+    "accent": "#FF385C",
+    "bg": "#FFFFFF",
+    "text": "#222222",
+    "muted": "#717171"
+  },
+  "typography": {
+    "title": "Cereal",
+    "body": "Cereal",
+    "mono": "ui-monospace"
+  },
+  "grammar": "Airbnb Consumer design reference inspired by public brand materials.",
+  "avoid": [
+    "Introduce a secondary accent color — coral does the whole job.",
+    "Use heavy borders on listing cards — they live borderless.",
+    "Color the star rating — it stays filled black.",
+    "Decorate with gradients beyond the single hero CTA.",
+    "Use pure black for text — `#222222` is the brand value."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "cursor",
+  "name": "Cursor",
+  "palette": {
+    "primary": "#FFFFFF",
+    "accent": "#A6A6A6",
+    "bg": "#000000",
+    "text": "#F5F5F5",
+    "muted": "#888888"
+  },
+  "typography": {
+    "title": "GT America",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Cursor Dev Tools design reference inspired by public brand materials.",
+  "avoid": [
+    "Add a brand accent color — the brand is monochrome.",
+    "Use rounded corners larger than 12 px on chrome.",
+    "Decorate with gradients, glows, or neon outlines.",
+    "Show the full editor UI on the marketing surface; show focused mockups instead.",
+    "Stack many CTAs — one primary action per page."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

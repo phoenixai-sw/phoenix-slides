@@ -1,0 +1,27 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "palette": {
+    "primary": "#635BFF",
+    "accent": "#00D4FF",
+    "bg": "#FFFFFF",
+    "text": "#0A2540",
+    "muted": "#425466"
+  },
+  "typography": {
+    "title": "Sohne",
+    "body": "Sohne",
+    "mono": "Sohne Mono"
+  },
+  "grammar": "Stripe Fintech design reference inspired by public brand materials.",
+  "avoid": [
+    "Apply the marketing gradient inside the product UI.",
+    "Use pure black for body copy — navy `#0A2540` is the brand text color.",
+    "Use heavy 700+ weight for display headlines.",
+    "Show monetary values in proportional figures.",
+    "Add drop shadows to product UI elements; reserve them for the marketing surface."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

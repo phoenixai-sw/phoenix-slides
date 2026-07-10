@@ -1,0 +1,26 @@
+{
+  "id": "bold",
+  "name": "Bold",
+  "palette": {
+    "primary": "#0077BC",
+    "accent": "#009866",
+    "bg": "#111111",
+    "text": "#111827",
+    "muted": "#111111"
+  },
+  "typography": {
+    "title": "Archivo Black",
+    "body": "Archivo Black",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Strong visual presence with heavyweight typography, high-contrast colors, and commanding layouts.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

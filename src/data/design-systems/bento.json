@@ -1,0 +1,26 @@
+{
+  "id": "bento",
+  "name": "Bento",
+  "palette": {
+    "primary": "#FAD4C0",
+    "accent": "#80A1C1",
+    "bg": "#FFF5E6",
+    "text": "#111827",
+    "muted": "#FFF5E6"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Modular grid layout with card-like blocks, clear hierarchy, soft spacing, and subtle visual contrast for organized, scannable interfaces.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

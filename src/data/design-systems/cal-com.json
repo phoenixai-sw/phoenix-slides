@@ -1,0 +1,27 @@
+{
+  "id": "cal-com",
+  "name": "Cal.com",
+  "palette": {
+    "primary": "#111827",
+    "accent": "#292929",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#6B7280"
+  },
+  "typography": {
+    "title": "Cal Sans",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Cal.com SaaS design reference inspired by public brand materials.",
+  "avoid": [
+    "Introduce a chromatic accent — black does the CTA work.",
+    "Use bold (700+) display weights; Cal Sans 600 is the brand's max.",
+    "Decorate with gradients or glows.",
+    "Square corners on chrome — the brand is gently rounded.",
+    "Cluster multiple CTAs; one primary action per band."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

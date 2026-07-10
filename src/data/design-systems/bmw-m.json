@@ -1,0 +1,21 @@
+{
+  "id": "bmw-m",
+  "name": "BMW M",
+  "palette": {
+    "primary": "#0066b1",
+    "accent": "#f4b400",
+    "bg": "#ffffff",
+    "text": "#262626",
+    "muted": "#1a1a1a"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "monospace"
+  },
+  "grammar": "The **M tricolor stripe** — `{colors.m-blue-light}` (#0066b1) → `{colors.m-blue-dark}` (#1c69d4) → `{colors.m-red}` (#e22718) — appears sparingly as the brand's signature accent, used on the M wordmark, motorsport chrome, vehicle-tech callouts, and model badges. It is never a CTA color and never used as a background fill — the tricolor is exclusively a brand-identity marker.",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

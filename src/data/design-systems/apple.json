@@ -1,0 +1,27 @@
+{
+  "id": "apple",
+  "name": "Apple",
+  "palette": {
+    "primary": "#0071E3",
+    "accent": "#0071E3",
+    "bg": "#FFFFFF",
+    "text": "#1D1D1F",
+    "muted": "#6E6E73"
+  },
+  "typography": {
+    "title": "SF Pro Display",
+    "body": "SF Pro Text",
+    "mono": "SF Mono"
+  },
+  "grammar": "Apple Consumer design reference inspired by public brand materials.",
+  "avoid": [
+    "Decorate with gradients or painted accents — let product photography supply color.",
+    "Use rounded corners smaller than ~6 px on cards and tiles.",
+    "Crowd the hero with multiple CTAs; one primary action.",
+    "Use pure black for text — `#1D1D1F` is the brand color.",
+    "Animate with bouncy or playful easing; Apple motion is smooth and slow."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

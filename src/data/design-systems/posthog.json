@@ -1,0 +1,27 @@
+{
+  "id": "posthog",
+  "name": "PostHog",
+  "palette": {
+    "primary": "#1D4AFF",
+    "accent": "#F54E00",
+    "bg": "#EEEFE9",
+    "text": "#151515",
+    "muted": "#5F5F5F"
+  },
+  "typography": {
+    "title": "MatterSQ",
+    "body": "MatterSQ",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "PostHog Dev Tools design reference inspired by public brand materials.",
+  "avoid": [
+    "Use soft drop shadows or gradients; the brand is hard-edged.",
+    "Sanitize the voice — PostHog is irreverent.",
+    "Use thin (1 px) borders on primary chrome — borders are 1.5-2 px black.",
+    "Use a pure white background; cream is the brand canvas.",
+    "Center everything; the brand layouts are intentionally asymmetric."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

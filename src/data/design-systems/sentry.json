@@ -1,0 +1,21 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "palette": {
+    "primary": "#6a5fc1",
+    "accent": "#ffb287",
+    "bg": "#ffffff",
+    "text": "#6a5fc1",
+    "muted": "#150f23"
+  },
+  "typography": {
+    "title": "Dammit Sans",
+    "body": "Rubik",
+    "mono": "Monaco"
+  },
+  "grammar": "Sentry's website is a dark-mode-first developer tool interface that speaks the language of code editors and terminal windows. The entire aesthetic is rooted in deep purple-black backgrounds (`#1f1633`, `#150f23`) that evoke the late-night debugging sessions Sentry was built for. Against this inky canvas, a carefully curated set of purples, pinks, and a distinctive lime-green accent (`#c2ef4e`) cre",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

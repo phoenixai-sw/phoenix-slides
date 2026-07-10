@@ -1,0 +1,27 @@
+{
+  "id": "starbucks",
+  "name": "Starbucks",
+  "palette": {
+    "primary": "#006241",
+    "accent": "#D4E9E2",
+    "bg": "#FFFFFF",
+    "text": "#1E3932",
+    "muted": "#6E6E6E"
+  },
+  "typography": {
+    "title": "SoDo Sans",
+    "body": "SoDo Sans",
+    "mono": "ui-monospace"
+  },
+  "grammar": "Starbucks Retail design reference inspired by public brand materials.",
+  "avoid": [
+    "Use pure black for text — `#1E3932` is the brand text color.",
+    "Use a cool gray neutral; the brand canvas is warm ivory.",
+    "Decorate with gradients on UI chrome (rewards card is the exception).",
+    "Cluster competing accent colors; pick one beyond the green.",
+    "Square the corners of CTAs; the brand is rounded."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

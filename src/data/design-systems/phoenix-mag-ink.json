@@ -1,0 +1,25 @@
+{
+  "id": "phoenix-mag-ink",
+  "name": "잉크 클래식",
+  "palette": {
+    "primary": "#0A0A0B",
+    "accent": "#C9A84C",
+    "bg": "#F1EFEA",
+    "text": "#0A0A0B",
+    "muted": "#6E6A61"
+  },
+  "typography": {
+    "title": "Playfair Display",
+    "body": "Noto Serif KR",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "순 잉크블랙 + 웜 미백. 잡지 표지처럼 강한 대비, 넓은 여백, 세리프 헤드라인. 어떤 주제에도 안전한 기본 매거진.",
+  "avoid": [
+    "한 덱 안에서 두 테마를 섞지 말 것 (ink/paper 혼용 금지)",
+    "팔레트 밖의 임의 hex 색상 추가 금지",
+    "장식 효과로 가독성을 해치지 말 것"
+  ],
+  "category": "magazine",
+  "source": "phoenix-original",
+  "license": "Phoenix"
+}

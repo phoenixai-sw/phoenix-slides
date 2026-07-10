@@ -1,0 +1,21 @@
+{
+  "id": "cal",
+  "name": "Cal.com",
+  "palette": {
+    "primary": "#0099ff",
+    "accent": "#0099ff",
+    "bg": "#ffffff",
+    "text": "#242424",
+    "muted": "#898989"
+  },
+  "typography": {
+    "title": "Cal Sans",
+    "body": "Inter",
+    "mono": "Roboto Mono"
+  },
+  "grammar": "Cal.com's website is a masterclass in monochromatic restraint — a grayscale world where boldness comes not from color but from the sheer confidence of black text on white space. Inspired by Uber's minimal aesthetic, the palette is deliberately stripped of hue: near-black headings (`#242424`), mid-gray secondary text (`#898989`), and pure white surfaces. Color is treated as a foreign substance — wh",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

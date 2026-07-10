@@ -1,0 +1,27 @@
+{
+  "id": "shopify",
+  "name": "Shopify",
+  "palette": {
+    "primary": "#008060",
+    "accent": "#008060",
+    "bg": "#FFFFFF",
+    "text": "#1A1A1A",
+    "muted": "#6D7175"
+  },
+  "typography": {
+    "title": "ABC Diatype",
+    "body": "Inter",
+    "mono": "ui-monospace"
+  },
+  "grammar": "Shopify E-commerce design reference inspired by public brand materials.",
+  "avoid": [
+    "Mix marketing scale into the admin (admin uses 14-16 px body, modest controls).",
+    "Decorate Polaris with gradient fills or glows.",
+    "Use a second accent color in admin chrome — green does the work.",
+    "Square corners on cards or buttons; the brand is rounded.",
+    "Use pure black for text — `#1A1A1A` is the brand value."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

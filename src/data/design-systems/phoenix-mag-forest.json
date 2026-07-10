@@ -1,0 +1,25 @@
+{
+  "id": "phoenix-mag-forest",
+  "name": "포레스트 잉크",
+  "palette": {
+    "primary": "#1A2E1F",
+    "accent": "#5F8A5A",
+    "bg": "#F5F1E8",
+    "text": "#1A2E1F",
+    "muted": "#6C7A66"
+  },
+  "typography": {
+    "title": "Playfair Display",
+    "body": "Noto Serif KR",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "딥 포레스트 그린 + 아이보리. 안정적이고 호흡이 있는, 구 내셔널지오그래픽 톤. 자연·지속가능성 주제.",
+  "avoid": [
+    "한 덱 안에서 두 테마를 섞지 말 것 (ink/paper 혼용 금지)",
+    "팔레트 밖의 임의 hex 색상 추가 금지",
+    "장식 효과로 가독성을 해치지 말 것"
+  ],
+  "category": "magazine",
+  "source": "phoenix-original",
+  "license": "Phoenix"
+}

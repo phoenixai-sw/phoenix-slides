@@ -1,0 +1,26 @@
+{
+  "id": "lingo",
+  "name": "Lingo",
+  "palette": {
+    "primary": "#58CC02",
+    "accent": "#CE82FF",
+    "bg": "#FFFFFF",
+    "text": "#3C3C3C",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Nunito",
+    "body": "Nunito",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Playful, minimal design with bright colors, rounded shapes, tactile 3D borders, and friendly illustrations for approachable interfaces.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

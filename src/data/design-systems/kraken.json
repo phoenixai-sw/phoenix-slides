@@ -1,0 +1,21 @@
+{
+  "id": "kraken",
+  "name": "Kraken",
+  "palette": {
+    "primary": "#7132f5",
+    "accent": "#026b3f",
+    "bg": "#ffffff",
+    "text": "#7132f5",
+    "muted": "#5741d8"
+  },
+  "typography": {
+    "title": "Kraken-Brand",
+    "body": "Kraken-Product",
+    "mono": "monospace"
+  },
+  "grammar": "Kraken's website is a clean, trustworthy crypto exchange that uses purple as its commanding brand color. The design operates on white backgrounds with Kraken Purple (`#7132f5`, `#5741d8`, `#5b1ecf`) creating a distinctive, professional crypto identity. The proprietary Kraken-Brand font handles display headings with bold (700) weight and negative tracking, while Kraken-Product (with IBM Plex Sans f",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

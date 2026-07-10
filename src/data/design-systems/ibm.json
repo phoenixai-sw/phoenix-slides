@@ -1,0 +1,27 @@
+{
+  "id": "ibm",
+  "name": "IBM",
+  "palette": {
+    "primary": "#0F62FE",
+    "accent": "#0F62FE",
+    "bg": "#FFFFFF",
+    "text": "#161616",
+    "muted": "#525252"
+  },
+  "typography": {
+    "title": "IBM Plex Sans",
+    "body": "IBM Plex Sans",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "IBM Enterprise design reference inspired by public brand materials.",
+  "avoid": [
+    "Round corners on chrome — Carbon is rectilinear.",
+    "Use bold (700+) display weights; IBM display goes thin.",
+    "Decorate with gradients or glows.",
+    "Use a substitute typeface; Plex is essential.",
+    "Apply drop shadows to inline cards."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

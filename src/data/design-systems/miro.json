@@ -1,0 +1,21 @@
+{
+  "id": "miro",
+  "name": "Miro",
+  "palette": {
+    "primary": "#5b76fe",
+    "accent": "#00b473",
+    "bg": "#ffffff",
+    "text": "#1c1c1e",
+    "muted": "#e3c5c5"
+  },
+  "typography": {
+    "title": "Roobert PRO Medium",
+    "body": "Noto Sans",
+    "mono": "monospace"
+  },
+  "grammar": "Miro's website is a clean, collaborative-tool-forward platform that communicates \"visual thinking\" through generous whitespace, pastel accent colors, and a confident geometric font. The design uses a predominantly white canvas with near-black text (`#1c1c1e`) and a distinctive pastel color palette — coral, rose, teal, orange, yellow, moss — each representing different collaboration contexts.",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

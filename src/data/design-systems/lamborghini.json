@@ -1,0 +1,21 @@
+{
+  "id": "lamborghini",
+  "name": "Lamborghini",
+  "palette": {
+    "primary": "#FFC000",
+    "accent": "#917300",
+    "bg": "#FFFFFF",
+    "text": "#3860BE",
+    "muted": "#202020"
+  },
+  "typography": {
+    "title": "LamboType",
+    "body": "Open Sans",
+    "mono": "monospace"
+  },
+  "grammar": "Lamborghini's website is a cathedral of darkness — a digital stage where jet-black surfaces stretch infinitely and every element emerges from the void like a machine under a spotlight. The page is almost entirely black. Not dark gray, not near-black — true, uncompromising black (`#000000`) that saturates the viewport and refuses to yield. Into this abyss, white type and Lamborghini Gold (`#FFC000`",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

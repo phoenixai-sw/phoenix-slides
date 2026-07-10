@@ -1,0 +1,27 @@
+{
+  "id": "ferrari",
+  "name": "Ferrari",
+  "palette": {
+    "primary": "#DA291C",
+    "accent": "#DA291C",
+    "bg": "#000000",
+    "text": "#FFFFFF",
+    "muted": "#9A9A9A"
+  },
+  "typography": {
+    "title": "Ferrari Sans",
+    "body": "Ferrari Sans",
+    "mono": "ui-monospace"
+  },
+  "grammar": "Ferrari Luxury design reference inspired by public brand materials.",
+  "avoid": [
+    "Use the brand red as a background fill for cards or buttons; it's an accent.",
+    "Round corners on chrome — the brand is angular.",
+    "Decorate with gradients, glows, or color washes.",
+    "Cluster CTAs; one decisive action per hero band.",
+    "Over-style hero typography — Ferrari hero text is restrained, not theatrical."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

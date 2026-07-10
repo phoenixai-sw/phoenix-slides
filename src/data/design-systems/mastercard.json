@@ -1,0 +1,21 @@
+{
+  "id": "mastercard",
+  "name": "Mastercard",
+  "palette": {
+    "primary": "#EB001B",
+    "accent": "#CF4500",
+    "bg": "#F3F0EE",
+    "text": "#141413",
+    "muted": "#9A3A0A"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "MarkForMC",
+    "mono": "monospace"
+  },
+  "grammar": "Mastercard's experience reads like a warm, editorial magazine built from soft stone and signal orange. The canvas is a muted putty-cream (`#F3F0EE`) — not white, not gray, but a color that feels like the paper of a premium annual report. On top of that canvas, everything that matters is shaped like a stadium, a pill, or a perfect circle. The dominant visual gesture is the **oversized radius**: her",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}
