@@ -16,6 +16,7 @@ import {
   Settings,
   Sparkles,
   Upload,
+  Wand2,
   X
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -44,6 +45,10 @@ export type DesignSystem = {
   license: string;
 };
 
+// 슬라이드 수정 방식: edit=현재 이미지 기반 정밀 수정, regen=템플릿 참조 재생성
+type RefineMethod = "edit" | "regen";
+type SlideRevision = { id: string; imageUrl: string; label: string; request?: string; method?: RefineMethod };
+
 type SlideItem = {
   no: number;
   title: string;
@@ -52,6 +57,7 @@ type SlideItem = {
   status: "pending" | "generating" | "done" | "error";
   error?: string;
   notice?: string;
+  revisions?: SlideRevision[]; // 수정 이력(세션 메모리). imageUrl은 현재 활성 리비전
 };
 
 type BuiltinTemplate = { id: string; name: string; file: string; note: string };
@@ -145,6 +151,7 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   const [slides, setSlides] = React.useState<SlideItem[]>([]);
   const [running, setRunning] = React.useState(false);
   const [refineTarget, setRefineTarget] = React.useState<number | null>(null);
+  const [refineMethod, setRefineMethod] = React.useState<RefineMethod>("edit");
   const [refineText, setRefineText] = React.useState("");
   const [globalError, setGlobalError] = React.useState("");
 
@@ -285,8 +292,12 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
       setSlides((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "generating" } : p)));
       try {
         const done = await generateOne(items[i], items.length);
-        setSlides((prev) => prev.map((p) => (p.no === done.no ? done : p)));
-        items[i] = done;
+        // 생성 성공 시 "원본" 리비전으로 이력 시작
+        const withRev: SlideItem = done.imageUrl
+          ? { ...done, revisions: [{ id: `${done.no}-orig`, imageUrl: done.imageUrl, label: "원본" }] }
+          : done;
+        setSlides((prev) => prev.map((p) => (p.no === done.no ? withRev : p)));
+        items[i] = withRev;
       } catch (e) {
         const msg = e instanceof Error ? e.message : "생성 실패";
         setSlides((prev) => prev.map((p) => (p.no === items[i].no ? { ...p, status: "error", error: msg } : p)));
@@ -295,21 +306,83 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     setRunning(false);
   };
 
-  const refineOne = async () => {
+  // 수정 이력 헬퍼: imageUrl은 항상 현재 활성 리비전을 가리킨다
+  const withRevisions = (s: SlideItem): SlideRevision[] =>
+    s.revisions?.length ? s.revisions : s.imageUrl ? [{ id: `${s.no}-orig`, imageUrl: s.imageUrl, label: "원본" }] : [];
+
+  // 정밀 수정: 현재 슬라이드 이미지를 입력으로 첨부해 /api/edit-slide로 편집
+  const editSlideOne = async (target: SlideItem, request: string): Promise<{ imageUrl: string; notice?: string }> => {
+    const form = new FormData();
+    form.append("provider", provider);
+    if (provider === "openai") form.append("openaiKey", openaiKey.trim());
+    else form.append("googleKey", googleKey.trim());
+    form.append("request", request);
+    form.append("imageUrl", target.imageUrl || "");
+    const res = await fetch("/api/edit-slide", { method: "POST", body: form });
+    const data = (await res.json().catch(() => null)) as { image?: string; notice?: string; error?: string } | null;
+    if (!res.ok || !data?.image) throw new Error(data?.error || `수정 실패 (${res.status})`);
+    return { imageUrl: data.image, notice: data.notice || undefined };
+  };
+
+  // 수정 다이얼로그 제출: refineMethod에 따라 정밀 수정(edit) 또는 다시 생성(regen)
+  const applyRefine = async () => {
     if (refineTarget == null) return;
     const target = slides.find((s) => s.no === refineTarget);
     if (!target) return;
     const req = refineText.trim();
+    const method = refineMethod;
+    if (method === "edit" && !req) { setGlobalError("정밀 수정은 수정 요청 문구가 필요합니다."); return; }
+    if (method === "edit" && !target.imageUrl) { setGlobalError("정밀 수정할 이미지가 없습니다."); return; }
+    setGlobalError("");
     setRefineTarget(null);
     setRefineText("");
     setSlides((prev) => prev.map((p) => (p.no === target.no ? { ...p, status: "generating" } : p)));
     try {
-      const done = await generateOne(target, slides.length, req || undefined);
-      setSlides((prev) => prev.map((p) => (p.no === done.no ? done : p)));
+      let newImageUrl: string;
+      let notice: string | undefined;
+      if (method === "edit") {
+        const r = await editSlideOne(target, req);
+        newImageUrl = r.imageUrl;
+        notice = r.notice;
+      } else {
+        const done = await generateOne(target, slides.length, req || undefined);
+        newImageUrl = done.imageUrl!;
+        notice = done.notice;
+      }
+      setSlides((prev) => prev.map((p) => {
+        if (p.no !== target.no) return p;
+        const hist = withRevisions(p);
+        const rev: SlideRevision = {
+          id: `rev-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+          imageUrl: newImageUrl,
+          label: `수정 ${hist.length}`,
+          request: req || undefined,
+          method
+        };
+        return { ...p, imageUrl: newImageUrl, status: "done", notice, error: undefined, revisions: [...hist, rev] };
+      }));
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "재생성 실패";
+      const msg = e instanceof Error ? e.message : method === "edit" ? "정밀 수정 실패" : "재생성 실패";
       setSlides((prev) => prev.map((p) => (p.no === target.no ? { ...p, status: "error", error: msg } : p)));
     }
+  };
+
+  // 이전/다음 리비전으로 롤백 (imageUrl을 해당 리비전으로 이동)
+  const navigateRevision = (no: number, step: number) => {
+    setSlides((prev) => prev.map((p) => {
+      if (p.no !== no) return p;
+      const hist = withRevisions(p);
+      if (hist.length <= 1) return p;
+      const cur = Math.max(0, hist.findIndex((r) => r.imageUrl === p.imageUrl));
+      const next = (cur + step + hist.length) % hist.length;
+      return { ...p, imageUrl: hist[next].imageUrl };
+    }));
+  };
+
+  const openRefine = (no: number, method: RefineMethod) => {
+    setRefineMethod(method);
+    setRefineTarget(no);
+    setRefineText("");
   };
 
   // ---- 모드B HTML 생성 ----
@@ -909,11 +982,16 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
             </div>
           ) : (
             <div className="grid gap-4 sm:grid-cols-2">
-              {slides.map((s) => (
+              {slides.map((s) => {
+                const revs = withRevisions(s);
+                const revIdx = Math.max(0, revs.findIndex((r) => r.imageUrl === s.imageUrl));
+                const activeRev = revs[revIdx];
+                const busy = s.status === "generating" || running;
+                return (
                 <div key={s.no} className="overflow-hidden rounded-xl border border-border bg-card">
                   <div className="relative aspect-video bg-muted">
                     {s.status === "generating" && (
-                      <div className="absolute inset-0 grid place-items-center">
+                      <div className="absolute inset-0 z-10 grid place-items-center bg-card/50">
                         <Loader2 className="size-6 animate-spin text-flame" />
                       </div>
                     )}
@@ -926,22 +1004,42 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                         {s.error}
                       </div>
                     )}
+                    {/* 수정 이력 네비게이션 (이전 버전 보기 / 롤백) */}
+                    {revs.length > 1 && s.status !== "generating" && (
+                      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-black/45 px-2 py-1 text-[10px] font-semibold text-white">
+                        <button onClick={() => navigateRevision(s.no, -1)} className="rounded px-1.5 py-0.5 hover:bg-white/20" title="이전 버전">‹</button>
+                        <span>{activeRev?.label} · {revIdx + 1}/{revs.length}</span>
+                        <button onClick={() => navigateRevision(s.no, 1)} className="rounded px-1.5 py-0.5 hover:bg-white/20" title="다음 버전">›</button>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex items-center justify-between px-3 py-2">
+                  <div className="flex items-center justify-between gap-2 px-3 py-2">
                     <p className="truncate text-xs font-bold">
                       {s.no}. {s.title}
                     </p>
-                    <button
-                      onClick={() => { setRefineTarget(s.no); setRefineText(""); }}
-                      disabled={s.status === "generating" || running}
-                      className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
-                    >
-                      <RefreshCw className="size-3" /> 수정 재생성
-                    </button>
+                    <div className="flex shrink-0 items-center gap-1">
+                      <button
+                        onClick={() => openRefine(s.no, "edit")}
+                        disabled={busy || !s.imageUrl}
+                        title="현재 이미지를 기반으로 요청 부분만 편집"
+                        className="inline-flex items-center gap-1 rounded bg-flame px-2 py-1 text-[11px] font-bold text-white hover:bg-[#ff6d3f] disabled:opacity-40"
+                      >
+                        <Wand2 className="size-3" /> 정밀 수정
+                      </button>
+                      <button
+                        onClick={() => openRefine(s.no, "regen")}
+                        disabled={busy}
+                        title="템플릿을 참조해 처음부터 다시 생성"
+                        className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
+                      >
+                        <RefreshCw className="size-3" /> 다시 생성
+                      </button>
+                    </div>
                   </div>
                   {s.notice && <p className="border-t border-border px-3 py-1.5 text-[10px] text-muted-foreground">{s.notice}</p>}
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>
@@ -983,24 +1081,37 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
         </div>
       )}
 
-      {/* Refine dialog */}
+      {/* Refine dialog (이미지 모드) */}
       {refineTarget != null && (
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={() => setRefineTarget(null)}>
           <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <p className="mb-3 text-sm font-black text-navy">{refineTarget}번 슬라이드 수정 요청</p>
+            <div className="mb-1 flex items-center gap-2">
+              <span className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold",
+                refineMethod === "edit" ? "bg-flame/15 text-flame" : "bg-navy/10 text-navy"
+              )}>
+                {refineMethod === "edit" ? <><Wand2 className="size-3" /> 정밀 수정</> : <><RefreshCw className="size-3" /> 다시 생성</>}
+              </span>
+              <p className="text-sm font-black text-navy">{refineTarget}번 슬라이드</p>
+            </div>
+            <p className="mb-3 text-[11px] text-muted-foreground">
+              {refineMethod === "edit"
+                ? "현재 이미지를 그대로 두고 요청한 부분만 편집합니다 (원본 유지)."
+                : "선택한 템플릿을 참조해 슬라이드를 처음부터 다시 생성합니다."}
+            </p>
             <textarea
               value={refineText}
               onChange={(e) => setRefineText(e.target.value)}
               rows={3}
-              placeholder="예: 제목을 더 크게, 배경을 밝게"
+              placeholder={refineMethod === "edit" ? "예: 제목만 '2025 전략'으로 바꿔줘, 배경은 그대로" : "예: 제목을 더 크게, 배경을 밝게"}
               className="mb-3 w-full rounded-md border border-border px-3 py-2 text-sm"
             />
             <div className="flex justify-end gap-2">
               <button onClick={() => setRefineTarget(null)} className="rounded-md border border-border px-4 py-2 text-xs font-bold">
                 취소
               </button>
-              <button onClick={refineOne} className="rounded-md bg-flame px-4 py-2 text-xs font-bold text-white">
-                재생성
+              <button onClick={applyRefine} className="rounded-md bg-flame px-4 py-2 text-xs font-bold text-white">
+                {refineMethod === "edit" ? "정밀 수정 적용" : "다시 생성"}
               </button>
             </div>
           </div>
