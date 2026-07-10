@@ -11,10 +11,14 @@ import {
   Loader2,
   Palette,
   Presentation,
+  Pencil,
+  Plus,
   RefreshCw,
+  Save,
   Search,
   Settings,
   Sparkles,
+  Trash2,
   Upload,
   Wand2,
   X
@@ -107,6 +111,95 @@ const PHOENIX_STYLE_TOKENS = {
   typography: { title: "'Fraunces','DM Serif Display',Georgia,serif", body: "'DM Sans',system-ui,sans-serif", mono: "'JetBrains Mono',ui-monospace,monospace" }
 };
 
+// ---- 3뷰 구조 (참조: phoenix-detail-page redesign-wizard) ----
+type View = "dashboard" | "workspace" | "results";
+const VIEWS: [View, string, string][] = [
+  ["dashboard", "홈보드", "01"],
+  ["workspace", "제작실", "02"],
+  ["results", "결과함", "03"]
+];
+
+type ProjectStatus = "임시" | "저장됨";
+
+// 작품 저장 스키마 — 슬라이드 데이터 모델. 키(BYOK)는 저장하지 않는다.
+type Project = {
+  id: string;
+  title: string;
+  savedAt: string;
+  status: ProjectStatus;
+  mode: "image" | "html";
+  skill: HtmlSkill;
+  slideCount: SlideCount;
+  provider: Provider;
+  deckTitle: string;
+  content: string;
+  selectedRef: ImageRef;
+  customTemplates: File[]; // 업로드 참조(IndexedDB structured clone로 보존)
+  selectedDsId: string | null;
+  tweaks: Tweaks | null;
+  slides: SlideItem[];   // 이미지 모드 결과(revisions 포함, dataURL)
+  htmlItems: HtmlItem[]; // HTML 모드 결과(html 문자열)
+};
+
+// ---- IndexedDB (참조 패턴 이식) — 이미지 용량 때문에 localStorage 금지 ----
+// TODO(3단계): 클라우드 저장으로 확장(현재는 브라우저 IndexedDB에만 보관).
+const PROJECT_DB = "phoenix-slides-projects";
+const PROJECT_STORE = "projects";
+
+function openProjectDb(): Promise<IDBDatabase | null> {
+  if (typeof indexedDB === "undefined") return Promise.resolve(null);
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(PROJECT_DB, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(PROJECT_STORE)) db.createObjectStore(PROJECT_STORE, { keyPath: "id" });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function loadProjectsFromDb(): Promise<Project[]> {
+  const db = await openProjectDb();
+  if (!db) return [];
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PROJECT_STORE, "readonly");
+    const req = tx.objectStore(PROJECT_STORE).getAll();
+    req.onsuccess = () => {
+      const list = (req.result as Project[])
+        .filter((p) => p?.id)
+        .sort((a, b) => new Date(b.savedAt).getTime() - new Date(a.savedAt).getTime());
+      resolve(list);
+    };
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function saveProjectToDb(project: Project): Promise<void> {
+  const db = await openProjectDb();
+  if (!db) throw new Error("브라우저 저장소를 열 수 없습니다.");
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PROJECT_STORE, "readwrite");
+    tx.objectStore(PROJECT_STORE).put(project); // structured clone (dataURL 문자열 등 그대로)
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+async function deleteProjectFromDb(id: string): Promise<void> {
+  const db = await openProjectDb();
+  if (!db) throw new Error("브라우저 저장소를 열 수 없습니다.");
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(PROJECT_STORE, "readwrite");
+    tx.objectStore(PROJECT_STORE).delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+const CAPACITY_NOTICE_KEY = "phoenix-slides-capacity-notice-seen";
+
 type Props = {
   presenton?: PresentonTemplate[];
   designSystems?: DesignSystem[];
@@ -155,10 +248,37 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   const [refineText, setRefineText] = React.useState("");
   const [globalError, setGlobalError] = React.useState("");
 
+  // ---- T5.9: 3뷰 + 작품 저장 ----
+  const [view, setView] = React.useState<View>("dashboard");
+  const [projects, setProjects] = React.useState<Project[]>([]);
+  const [currentProjectId, setCurrentProjectId] = React.useState<string | null>(null);
+  const [projectStatus, setProjectStatus] = React.useState<ProjectStatus>("임시");
+  const [toast, setToast] = React.useState("");
+  const [confirmDelete, setConfirmDelete] = React.useState<Project | null>(null);
+  const [renamingId, setRenamingId] = React.useState<string | null>(null);
+  const [renameText, setRenameText] = React.useState("");
+  const toastTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showToast = React.useCallback((msg: string) => {
+    setToast(msg);
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 4000);
+  }, []);
+
   React.useEffect(() => {
     setOpenaiKey(localStorage.getItem(OPENAI_KEY_STORAGE) || "");
     setGoogleKey(localStorage.getItem(GOOGLE_KEY_STORAGE) || "");
+    // 저장된 작품 로드 (실패해도 앱은 계속)
+    loadProjectsFromDb().then(setProjects).catch(() => setProjects([]));
   }, []);
+
+  // 보관함 첫 사용 시 용량 안내 1회
+  const maybeShowCapacityNotice = React.useCallback(() => {
+    try {
+      if (localStorage.getItem(CAPACITY_NOTICE_KEY)) return;
+      localStorage.setItem(CAPACITY_NOTICE_KEY, "1");
+      showToast("작품은 이 브라우저에만 저장됩니다. 기기 변경·브라우저 초기화 시 사라질 수 있으니 중요한 작품은 다운로드하세요.");
+    } catch { /* localStorage 불가 시 무시 */ }
+  }, [showToast]);
 
   // 탭/검색 변경 시 페이지 리셋
   React.useEffect(() => { setPage(1); }, [tab, search]);
@@ -563,6 +683,121 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     await pres.writeFile({ fileName: `${deckTitle || "phoenix-slides"}.pptx` });
   };
 
+  // ---- T5.9 저장/복원/CRUD ----
+  const workspaceHasResult = slides.some((s) => s.imageUrl) || htmlItems.some((s) => s.html);
+
+  const buildProject = (status: ProjectStatus): Project => ({
+    id: currentProjectId || `proj-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    title: (deckTitle || "제목 없는 작품").trim(),
+    savedAt: new Date().toISOString(),
+    status,
+    mode,
+    skill: htmlSkill,
+    slideCount,
+    provider,
+    deckTitle,
+    content,
+    selectedRef,
+    customTemplates,
+    selectedDsId: selectedDs?.id ?? null,
+    tweaks,
+    slides,
+    htmlItems
+  });
+
+  const persist = async (status: ProjectStatus, opts?: { silent?: boolean }) => {
+    if (!workspaceHasResult) return;
+    const project = buildProject(status);
+    setCurrentProjectId(project.id);
+    setProjectStatus(status);
+    try {
+      await saveProjectToDb(project);
+      setProjects((prev) => [project, ...prev.filter((p) => p.id !== project.id)]);
+      maybeShowCapacityNotice();
+      if (!opts?.silent && status === "저장됨") {
+        showToast("결과함에 저장했습니다. 홈보드에서 다시 열 수 있습니다.");
+        setView("results");
+      }
+    } catch (e) {
+      // 저장 실패가 생성 파이프라인을 막지 않도록 토스트만 (안전장치)
+      const err = e as Error;
+      const msg = err?.name === "QuotaExceededError"
+        ? "브라우저 저장 용량이 가득 찼습니다. 오래된 작품을 삭제하거나 다운로드 후 정리해주세요."
+        : `저장 실패: ${err?.message || "알 수 없는 오류"}`;
+      showToast(msg);
+    }
+  };
+
+  // 자동 임시저장 — 최신 상태를 참조하도록 ref로 (stale closure 방지)
+  const persistRef = React.useRef(persist);
+  persistRef.current = persist;
+  const restoreGuard = React.useRef(false); // 작품 복원(openProject) 직후 1회 자동저장 억제 → 저장됨 강등 방지
+  React.useEffect(() => {
+    if (restoreGuard.current) { restoreGuard.current = false; return; }
+    if (!workspaceHasResult || running || outlining) return;
+    const t = setTimeout(() => { void persistRef.current("임시", { silent: true }); }, 900);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slides, htmlItems, tweaks, running, outlining]);
+
+  const saveProject = () => { void persist("저장됨"); };
+
+  const openProject = (p: Project) => {
+    restoreGuard.current = true; // 복원으로 인한 상태 변경이 자동저장(임시 강등)을 트리거하지 않도록
+    setDeckTitle(p.deckTitle);
+    setContent(p.content);
+    setMode(p.mode);
+    setHtmlSkill(p.skill);
+    setSlideCount(p.slideCount);
+    setProvider(p.provider);
+    setSelectedRef(p.selectedRef);
+    setCustomTemplates(p.customTemplates || []);
+    setSelectedDs(p.selectedDsId ? designSystems.find((d) => d.id === p.selectedDsId) || null : null);
+    setTweaks(p.tweaks);
+    setSlides(p.slides || []);
+    setHtmlItems(p.htmlItems || []);
+    setCurrentProjectId(p.id);
+    setProjectStatus(p.status);
+    setView("workspace");
+  };
+
+  const startNewProject = () => {
+    setSlides([]);
+    setHtmlItems([]);
+    setCurrentProjectId(null);
+    setProjectStatus("임시");
+    setGlobalError("");
+    setView("workspace");
+  };
+
+  const renameProject = async (id: string, nextTitle: string) => {
+    const target = projects.find((x) => x.id === id);
+    if (!target) return;
+    const updated: Project = { ...target, title: nextTitle.trim() || target.title, savedAt: new Date().toISOString() };
+    try {
+      await saveProjectToDb(updated);
+      setProjects((prev) => prev.map((x) => (x.id === id ? updated : x)));
+      if (currentProjectId === id) setDeckTitle(updated.title);
+    } catch (e) {
+      showToast(`제목 저장 실패: ${(e as Error)?.message || ""}`);
+    }
+    setRenamingId(null);
+  };
+
+  const confirmDeleteProject = async () => {
+    const p = confirmDelete;
+    if (!p) return;
+    try {
+      await deleteProjectFromDb(p.id);
+      setProjects((prev) => prev.filter((x) => x.id !== p.id));
+      if (currentProjectId === p.id) { setCurrentProjectId(null); setProjectStatus("임시"); }
+      showToast("작품을 삭제했습니다.");
+    } catch (e) {
+      showToast(`삭제 실패: ${(e as Error)?.message || ""}`);
+    }
+    setConfirmDelete(null);
+  };
+
   const pickImageRef = (r: ImageRef) => {
     setSelectedRef(r);
     setCustomTemplates([]);
@@ -572,25 +807,96 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     customTemplates.length === 0 && selectedRef.source === source && selectedRef.id === id;
 
   return (
-    <main className="mx-auto min-h-screen max-w-6xl px-4 py-6">
-      {/* Header */}
-      <header className="mb-6 flex items-center justify-between">
-        <div>
-          <h1 className="text-xl font-black tracking-tight text-navy">
-            PHOENIX <span className="text-flame">SLIDES</span> <span className="ml-2 rounded bg-gold/20 px-2 py-0.5 text-[10px] font-bold text-navy align-middle">v2</span>
-          </h1>
-          <p className="mt-1 text-xs text-muted-foreground">옷장(템플릿·브랜드 시스템) → AI 슬라이드 → PDF / PPTX</p>
-        </div>
-        <button
-          onClick={() => setSettingsOpen(true)}
-          className={cn(
-            "inline-flex items-center gap-2 rounded-md border px-3 py-2 text-xs font-semibold",
-            activeKeyMissing ? "border-flame bg-flame/10 text-flame" : "border-border bg-card"
-          )}
-        >
-          <KeyRound className="size-4" /> API 키 설정 {activeKeyMissing && "· 필요"}
+    <div className="grid min-h-screen grid-cols-[236px_minmax(0,1fr)] max-[1000px]:grid-cols-1">
+      {/* ---- 사이드바 (3뷰 네비 + 설정 박스) ---- */}
+      <aside className="sticky top-0 flex h-screen flex-col gap-4 border-r border-border bg-card/70 p-4 backdrop-blur max-[1000px]:static max-[1000px]:h-auto max-[1000px]:border-b max-[1000px]:border-r-0">
+        <button onClick={() => setView("dashboard")} className="flex items-center gap-3 rounded-lg border border-border bg-white p-2.5 text-left hover:border-flame" aria-label="홈보드로 이동">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/icon.png" alt="Phoenix" width={40} height={40} className="size-10 rounded-md" />
+          <div className="min-w-0">
+            <strong className="block truncate text-sm font-black text-navy">PHOENIX <span className="text-flame">SLIDES</span></strong>
+            <span className="block text-[10px] font-semibold text-muted-foreground">AI 슬라이드 스튜디오</span>
+          </div>
         </button>
-      </header>
+        <nav className="grid gap-1.5">
+          {VIEWS.map(([id, label, idx]) => (
+            <button
+              key={id}
+              onClick={() => setView(id)}
+              className={cn(
+                "flex h-10 items-center justify-between rounded-md border px-3 text-sm font-semibold transition",
+                view === id ? "border-navy bg-navy text-white" : "border-transparent text-muted-foreground hover:border-border hover:bg-white hover:text-navy"
+              )}
+            >
+              <span>{label}</span>
+              <span className={cn("text-[11px] font-black", view === id ? "text-gold" : "text-muted-foreground")}>{idx}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="mt-auto rounded-lg border border-border bg-white p-3">
+          <div className="mb-2 flex items-center justify-between border-b border-border pb-2">
+            <strong className="text-[11px] font-black text-muted-foreground">설정 박스</strong>
+            <span className={cn("size-2 rounded-full", activeKeyMissing ? "bg-red-500" : "bg-teal-400")} />
+          </div>
+          <div className="space-y-2">
+            {([["OpenAI Image 2", !!openaiKey], ["Google Nano Banana 2", !!googleKey]] as [string, boolean][]).map(([label, set]) => (
+              <button key={label} onClick={() => setSettingsOpen(true)} className="flex w-full items-center justify-between gap-2 rounded-md bg-muted/60 px-2 py-1.5 text-left text-[11px] hover:bg-muted">
+                <span className="min-w-0 flex-1 truncate">{label}</span>
+                <span className={cn("shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold", set ? "bg-blue-100 text-blue-700" : "bg-red-100 text-red-600")}>{set ? "설정됨" : "미설정"}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      {/* ---- 메인 영역 (뷰 전환) ---- */}
+      <main className="min-w-0 px-4 py-6 sm:px-6">
+        {view === "dashboard" && (
+          <DashboardView
+            projects={projects}
+            onNew={startNewProject}
+            onOpen={openProject}
+            onRenameStart={(p) => { setRenamingId(p.id); setRenameText(p.title); }}
+            renamingId={renamingId}
+            renameText={renameText}
+            setRenameText={setRenameText}
+            onRenameCommit={renameProject}
+            onRenameCancel={() => setRenamingId(null)}
+            onDelete={(p) => setConfirmDelete(p)}
+          />
+        )}
+        {view === "results" && (
+          <ResultsView
+            mode={mode}
+            skill={htmlSkill}
+            deckTitle={deckTitle}
+            projectStatus={projectStatus}
+            hasResult={workspaceHasResult}
+            doneSlides={doneSlides}
+            doneHtml={doneHtml}
+            tweaks={tweaks}
+            onExportPdf={exportPdf}
+            onExportPptx={exportPptx}
+            onExportHtmlPdf={exportHtmlPdf}
+            onDownloadHtml={downloadHtml}
+            onEdit={() => setView("workspace")}
+            pdfBusy={pdfBusy}
+          />
+        )}
+
+        {/* 제작실 — 항상 마운트 유지(뷰 전환 시 상태·iframe 보존) */}
+        <div className={cn(view !== "workspace" && "hidden")}>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-black text-navy">제작실 <span className="text-xs font-normal text-muted-foreground">Workspace</span></h2>
+              <p className="mt-0.5 text-xs text-muted-foreground">옷장 → AI 슬라이드 → 저장 · 내보내기</p>
+            </div>
+            {workspaceHasResult && (
+              <span className={cn("rounded-full px-2.5 py-1 text-[11px] font-bold", projectStatus === "저장됨" ? "bg-blue-100 text-blue-700" : "bg-amber-100 text-amber-700")}>
+                {projectStatus === "저장됨" ? "저장됨" : "임시 저장"}
+              </span>
+            )}
+          </div>
 
       <div className="grid gap-6 lg:grid-cols-[380px_1fr]">
         {/* Left panel */}
@@ -896,7 +1202,15 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                 ? doneSlides.length > 0 && <span className="text-muted-foreground">· {doneSlides.length}/{slides.length}장 완료</span>
                 : doneHtml.length > 0 && <span className="text-muted-foreground">· {doneHtml.length}/{htmlItems.length}장 완료</span>}
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              {workspaceHasResult && (
+                <button
+                  onClick={saveProject}
+                  className="inline-flex items-center gap-1.5 rounded-md bg-flame px-3 py-1.5 text-xs font-black text-white hover:bg-[#ff6d3f]"
+                >
+                  <Save className="size-3.5" /> 저장하기
+                </button>
+              )}
               {mode === "image" ? (
                 <>
                   <button
@@ -1090,6 +1404,8 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
           )}
         </section>
       </div>
+        </div>{/* /제작실 래퍼 */}
+      </main>
 
       {/* Settings dialog */}
       {settingsOpen && (
@@ -1187,7 +1503,28 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
           </div>
         </div>
       )}
-    </main>
+
+      {/* 삭제 확인 다이얼로그 (안전장치) */}
+      {confirmDelete && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={() => setConfirmDelete(null)}>
+          <div className="w-full max-w-sm rounded-xl bg-white p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <p className="mb-2 text-sm font-black text-navy">작품을 삭제할까요?</p>
+            <p className="mb-4 text-xs text-muted-foreground">「{confirmDelete.title}」을(를) 삭제하면 되돌릴 수 없습니다.</p>
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setConfirmDelete(null)} className="rounded-md border border-border px-4 py-2 text-xs font-bold">취소</button>
+              <button onClick={confirmDeleteProject} className="rounded-md bg-red-600 px-4 py-2 text-xs font-bold text-white">삭제</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 토스트 */}
+      {toast && (
+        <div className="fixed bottom-5 left-1/2 z-[60] max-w-lg -translate-x-1/2 rounded-lg bg-navy px-4 py-3 text-center text-xs font-semibold text-white shadow-2xl">
+          {toast}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -1412,6 +1749,170 @@ function PaginatedDs({
           <button onClick={onMore} className="rounded border border-border px-2 py-1 font-semibold hover:bg-muted">더 보기</button>
         )}
       </div>
+    </div>
+  );
+}
+
+// ---- 홈보드 (dashboard) ----
+function projectThumb(p: Project): string | null {
+  if (p.mode === "image") return p.slides.find((s) => s.imageUrl)?.imageUrl || null;
+  return null; // HTML 프로젝트는 이미지 썸네일 대신 스킬 라벨 카드
+}
+
+function DashboardView({
+  projects, onNew, onOpen, renamingId, renameText, setRenameText, onRenameStart, onRenameCommit, onRenameCancel, onDelete
+}: {
+  projects: Project[];
+  onNew: () => void;
+  onOpen: (p: Project) => void;
+  renamingId: string | null;
+  renameText: string;
+  setRenameText: (v: string) => void;
+  onRenameStart: (p: Project) => void;
+  onRenameCommit: (id: string, title: string) => void;
+  onRenameCancel: () => void;
+  onDelete: (p: Project) => void;
+}) {
+  return (
+    <div>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-black text-navy">홈보드 <span className="text-xs font-normal text-muted-foreground">최근 작업</span></h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">저장한 작품을 다시 열거나 새 작품을 시작하세요.</p>
+        </div>
+        <button onClick={onNew} className="inline-flex items-center gap-1.5 rounded-md bg-flame px-3.5 py-2 text-xs font-black text-white hover:bg-[#ff6d3f]">
+          <Plus className="size-4" /> 새 작품 만들기
+        </button>
+      </div>
+
+      {projects.length === 0 ? (
+        <div className="grid h-64 place-items-center rounded-xl border border-dashed border-border bg-card/50 text-center text-sm text-muted-foreground">
+          <div>
+            <p>아직 저장된 작품이 없습니다.</p>
+            <button onClick={onNew} className="mt-3 rounded-md bg-navy px-4 py-2 text-xs font-bold text-white">첫 작품 만들기</button>
+          </div>
+        </div>
+      ) : (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((p) => {
+            const thumb = projectThumb(p);
+            return (
+              <div key={p.id} className="group overflow-hidden rounded-xl border border-border bg-card">
+                <button onClick={() => onOpen(p)} className="block w-full text-left" title="제작실에서 열기">
+                  <div className="relative flex aspect-video items-center justify-center bg-muted">
+                    {thumb ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={thumb} alt={p.title} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="rounded-md bg-navy/90 px-3 py-1.5 text-[11px] font-bold text-white">
+                        {p.mode === "html" ? `HTML · ${p.skill === "3d" ? "3D" : p.skill}` : "이미지"}
+                      </span>
+                    )}
+                    <span className={cn("absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold", p.status === "저장됨" ? "bg-blue-100 text-blue-700" : "bg-amber-100 text-amber-700")}>{p.status}</span>
+                  </div>
+                </button>
+                <div className="flex items-center justify-between gap-2 px-3 py-2">
+                  <div className="min-w-0 flex-1">
+                    {renamingId === p.id ? (
+                      <input
+                        autoFocus
+                        value={renameText}
+                        onChange={(e) => setRenameText(e.target.value)}
+                        onKeyDown={(e) => { if (e.key === "Enter") onRenameCommit(p.id, renameText); if (e.key === "Escape") onRenameCancel(); }}
+                        onBlur={() => onRenameCommit(p.id, renameText)}
+                        className="w-full rounded border border-flame px-1.5 py-0.5 text-xs font-bold outline-none"
+                      />
+                    ) : (
+                      <p className="truncate text-xs font-bold text-navy">{p.title}</p>
+                    )}
+                    <p className="mt-0.5 truncate text-[10px] text-muted-foreground">{new Date(p.savedAt).toLocaleString("ko-KR")}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button onClick={() => onRenameStart(p)} title="제목 수정" className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-navy"><Pencil className="size-3.5" /></button>
+                    <button onClick={() => onDelete(p)} title="삭제" className="rounded p-1 text-muted-foreground hover:bg-red-50 hover:text-red-600"><Trash2 className="size-3.5" /></button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---- 결과함 (results) — 저장 작품 갤러리 + 내보내기 ----
+function ResultsView({
+  mode, skill, deckTitle, projectStatus, hasResult, doneSlides, doneHtml, tweaks, onExportPdf, onExportPptx, onExportHtmlPdf, onDownloadHtml, onEdit, pdfBusy
+}: {
+  mode: "image" | "html";
+  skill: HtmlSkill;
+  deckTitle: string;
+  projectStatus: ProjectStatus;
+  hasResult: boolean;
+  doneSlides: SlideItem[];
+  doneHtml: HtmlItem[];
+  tweaks: Tweaks | null;
+  onExportPdf: () => void;
+  onExportPptx: () => void;
+  onExportHtmlPdf: () => void;
+  onDownloadHtml: () => void;
+  onEdit: () => void;
+  pdfBusy: boolean;
+}) {
+  return (
+    <div>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-black text-navy">결과함 <span className="text-xs font-normal text-muted-foreground">{deckTitle}</span></h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">완성된 작품 미리보기 · 내보내기 {projectStatus === "저장됨" ? "(저장됨)" : ""}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button onClick={onEdit} className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold hover:bg-muted"><Wand2 className="size-3.5" /> 제작실에서 수정</button>
+          {mode === "image" ? (
+            <>
+              <button onClick={onExportPdf} disabled={doneSlides.length === 0} className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold disabled:opacity-40"><Download className="size-3.5" /> PDF</button>
+              <button onClick={onExportPptx} disabled={doneSlides.length === 0} className="inline-flex items-center gap-1.5 rounded-md bg-navy px-3 py-1.5 text-xs font-bold text-white disabled:opacity-40"><Presentation className="size-3.5" /> PPTX</button>
+            </>
+          ) : (
+            <>
+              <button onClick={onDownloadHtml} disabled={doneHtml.length === 0} className="inline-flex items-center gap-1.5 rounded-md bg-gold px-3 py-1.5 text-xs font-bold text-navy disabled:opacity-40"><Download className="size-3.5" /> HTML</button>
+              {skill !== "3d" && (
+                <button onClick={onExportHtmlPdf} disabled={doneHtml.length === 0 || pdfBusy} className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-3 py-1.5 text-xs font-bold disabled:opacity-40">{pdfBusy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />} PDF</button>
+              )}
+            </>
+          )}
+        </div>
+      </div>
+
+      {!hasResult ? (
+        <div className="grid h-64 place-items-center rounded-xl border border-dashed border-border bg-card/50 text-sm text-muted-foreground">
+          저장된 결과가 없습니다. 제작실에서 슬라이드를 생성·저장하세요.
+        </div>
+      ) : mode === "image" ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {doneSlides.map((s) => (
+            <div key={s.no} className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="aspect-video bg-muted">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.imageUrl} alt={s.title} className="h-full w-full object-cover" />
+              </div>
+              <p className="truncate px-3 py-2 text-xs font-bold">{s.no}. {s.title}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className={cn("grid gap-4", skill === "3d" ? "grid-cols-1" : "sm:grid-cols-2")}>
+          {doneHtml.map((s) => (
+            <div key={s.no} className="overflow-hidden rounded-xl border border-border bg-card">
+              <div className="relative aspect-video bg-muted">
+                {s.html && <HtmlSlidePreview html={s.html} interactive={skill === "3d"} tweaks={tweaks} />}
+              </div>
+              <p className="truncate px-3 py-2 text-xs font-bold">{s.no}. {s.title}</p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
