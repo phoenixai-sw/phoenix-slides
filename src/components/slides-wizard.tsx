@@ -1207,7 +1207,17 @@ function sanitizeSlideFragment(html: string): string {
     .replace(/\son\w+\s*=\s*"[^"]*"/gi, "")
     .replace(/\son\w+\s*=\s*'[^']*'/gi, "")
     .replace(/\son\w+\s*=\s*[^\s>]+/gi, "")
-    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+    .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"')
+    // CSS 원격 요청/외부 로드 차단 (@import, 외부 url(), IE expression)
+    .replace(/@import[^;]*;?/gi, "")
+    .replace(/url\(\s*['"]?\s*https?:\/\/[^)]*\)/gi, "url()")
+    .replace(/expression\s*\([^)]*\)/gi, "");
+}
+
+// CSS 값으로 안전한 색만 허용 (커스텀 프로퍼티 주입 시 브레이크아웃 방지)
+function cssColor(v: string): string {
+  const t = String(v || "").trim();
+  return /^#[0-9a-fA-F]{3,8}$|^(?:rgb|hsl)a?\([0-9.,%\s/]+\)$|^[a-zA-Z]{3,20}$/.test(t) ? t : "#000000";
 }
 
 function escapeHtml(s: string): string {
@@ -1234,23 +1244,26 @@ function sanitizeFileName(s: string): string {
 // deck/magazine 슬라이드 조각들을 키보드 좌우 내비게이션이 있는 단일 자기완결 HTML로 병합
 function buildDeckHtml(fragments: string[], tweaks: Tweaks | null, title: string): string {
   const tweakStyle = tweaks
-    ? `#slide{--accent:${tweaks.accent};--bg:${tweaks.bg};--ink:${tweaks.ink};--muted:${tweaks.muted}}`
+    ? `.pslide{--accent:${cssColor(tweaks.accent)};--bg:${cssColor(tweaks.bg)};--ink:${cssColor(tweaks.ink)};--muted:${cssColor(tweaks.muted)}}`
     : "";
+  // 조각별 중복 id="slide" 제거 → 공용 class="pslide"로 리맵(유효 HTML + 페이지 균일 스타일)
+  const remap = (frag: string) =>
+    sanitizeSlideFragment(frag).replace(/id=(["'])slide\1/g, 'class="pslide"').replace(/#slide\b/g, ".pslide");
   const pages = fragments
-    .map((frag, i) => `<div class="page${i === 0 ? " active" : ""}">${sanitizeSlideFragment(frag)}</div>`)
+    .map((frag, i) => `<div class="page${i === 0 ? " active" : ""}">${remap(frag)}</div>`)
     .join("\n");
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <style>
 html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:system-ui,sans-serif}
 .stage{position:fixed;inset:0;display:grid;place-items:center}
-.page{display:none}
+.page{display:none;width:1280px;height:720px}
 .page.active{display:block}
-#slide{box-shadow:0 24px 70px rgba(0,0,0,.55);border-radius:8px}
+.pslide{box-shadow:0 24px 70px rgba(0,0,0,.55);border-radius:8px}
 ${tweakStyle}
 .hud{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font:600 12px system-ui;color:#fff;background:rgba(0,0,0,.5);padding:7px 14px;border-radius:999px;user-select:none}
 .hud b{color:#C9A84C}
-.nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer;z-index:5}
 #prev{left:16px}#next{right:16px}
 </style></head><body>
 <div class="stage">${pages}</div>
@@ -1260,7 +1273,7 @@ ${tweakStyle}
 <script>
 (function(){
   var pages=[].slice.call(document.querySelectorAll('.page'));var i=0;
-  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720)*0.9;pages.forEach(function(p){p.style.transform='scale('+s+')';p.style.transformOrigin='center';});}
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720)*0.9;pages.forEach(function(p){p.style.transform='scale('+s+')';p.style.transformOrigin='center center';});}
   function show(n){i=(n+pages.length)%pages.length;pages.forEach(function(p,k){p.classList.toggle('active',k===i);});document.getElementById('cur').textContent=i+1;}
   document.getElementById('prev').addEventListener('click',function(){show(i-1);});
   document.getElementById('next').addEventListener('click',function(){show(i+1);});
