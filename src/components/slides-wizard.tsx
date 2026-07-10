@@ -509,6 +509,25 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     }
   };
 
+  // HTML 다운로드 — 3d는 자기완결 문서 그대로(인터랙티브 유지), deck/magazine은 키보드 내비 deck.html로 병합
+  const downloadItemHtml = (item: HtmlItem) => {
+    if (!item.html) return;
+    if (htmlSkill === "3d") {
+      downloadBlob(item.html, `${sanitizeFileName(deckTitle)}_3D.html`);
+    } else {
+      downloadBlob(buildDeckHtml([item.html], tweaks, `${deckTitle} · ${item.no}`), `${sanitizeFileName(deckTitle)}_${item.no}.html`);
+    }
+  };
+
+  const downloadHtml = () => {
+    if (doneHtml.length === 0) return;
+    if (htmlSkill === "3d") {
+      downloadBlob(doneHtml[0].html!, `${sanitizeFileName(deckTitle)}_3D.html`);
+    } else {
+      downloadBlob(buildDeckHtml(doneHtml.map((s) => s.html!), tweaks, deckTitle), `${sanitizeFileName(deckTitle)}_deck.html`);
+    }
+  };
+
   const doneSlides = slides.filter((s) => s.status === "done" && s.imageUrl);
 
   const exportPdf = async () => {
@@ -897,6 +916,14 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                 </>
               ) : (
                 <>
+                  <button
+                    onClick={downloadHtml}
+                    disabled={doneHtml.length === 0}
+                    title={htmlSkill === "3d" ? "인터랙티브 3D를 그대로 담은 HTML 파일" : "키보드 좌우로 넘기는 단일 HTML 덱"}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-gold px-3 py-1.5 text-xs font-bold text-navy disabled:opacity-40"
+                  >
+                    <Download className="size-3.5" /> HTML 다운로드
+                  </button>
                   {htmlSkill !== "3d" && (
                     <button
                       onClick={exportHtmlPdf}
@@ -948,6 +975,12 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                     </button>
                   </div>
                 )}
+                {/* 3D PDF 안내 (인터랙티브 → HTML 권장) */}
+                {htmlSkill === "3d" && (
+                  <div className="mb-4 rounded-xl border border-gold/50 bg-gold/10 px-4 py-2.5 text-[11px] leading-relaxed text-navy">
+                    3D 슬라이드는 PDF에서 정지 화면으로 저장됩니다. 인터랙티브 효과(드래그 회전·휠 확대)는 <b>HTML 다운로드</b>를 이용하세요.
+                  </div>
+                )}
               <div className={cn("grid gap-4", htmlSkill === "3d" ? "grid-cols-1" : "sm:grid-cols-2")}>
                 {htmlItems.map((s) => (
                   <div key={s.no} className="overflow-hidden rounded-xl border border-border bg-card">
@@ -964,15 +997,25 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
                         </div>
                       )}
                     </div>
-                    <div className="flex items-center justify-between px-3 py-2">
+                    <div className="flex items-center justify-between gap-2 px-3 py-2">
                       <p className="truncate text-xs font-bold">{s.no}. {s.title}</p>
-                      <button
-                        onClick={() => { setHtmlRefineTarget(s.no); setRefineText(""); }}
-                        disabled={s.status === "generating" || running}
-                        className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
-                      >
-                        <RefreshCw className="size-3" /> 수정 재생성
-                      </button>
+                      <div className="flex shrink-0 items-center gap-1">
+                        <button
+                          onClick={() => downloadItemHtml(s)}
+                          disabled={!s.html}
+                          title={htmlSkill === "3d" ? "3D HTML 다운로드 (인터랙티브)" : "이 슬라이드 HTML 다운로드"}
+                          className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
+                        >
+                          <Download className="size-3" /> HTML
+                        </button>
+                        <button
+                          onClick={() => { setHtmlRefineTarget(s.no); setRefineText(""); }}
+                          disabled={s.status === "generating" || running}
+                          className="inline-flex items-center gap-1 rounded border border-border px-2 py-1 text-[11px] font-semibold hover:bg-muted disabled:opacity-40"
+                        >
+                          <RefreshCw className="size-3" /> 수정 재생성
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -1165,6 +1208,66 @@ function sanitizeSlideFragment(html: string): string {
     .replace(/\son\w+\s*=\s*'[^']*'/gi, "")
     .replace(/\son\w+\s*=\s*[^\s>]+/gi, "")
     .replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi, '$1="#"');
+}
+
+function escapeHtml(s: string): string {
+  return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" } as Record<string, string>)[c]);
+}
+
+// 클라이언트 다운로드: Blob → objectURL → a[download] 클릭
+function downloadBlob(content: string, filename: string, mime = "text/html") {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+function sanitizeFileName(s: string): string {
+  return (s || "phoenix-slides").replace(/[\\/:*?"<>|]+/g, "_").replace(/\s+/g, " ").trim() || "phoenix-slides";
+}
+
+// deck/magazine 슬라이드 조각들을 키보드 좌우 내비게이션이 있는 단일 자기완결 HTML로 병합
+function buildDeckHtml(fragments: string[], tweaks: Tweaks | null, title: string): string {
+  const tweakStyle = tweaks
+    ? `#slide{--accent:${tweaks.accent};--bg:${tweaks.bg};--ink:${tweaks.ink};--muted:${tweaks.muted}}`
+    : "";
+  const pages = fragments
+    .map((frag, i) => `<div class="page${i === 0 ? " active" : ""}">${sanitizeSlideFragment(frag)}</div>`)
+    .join("\n");
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${escapeHtml(title)}</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1020;overflow:hidden;font-family:system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.page{display:none}
+.page.active{display:block}
+#slide{box-shadow:0 24px 70px rgba(0,0,0,.55);border-radius:8px}
+${tweakStyle}
+.hud{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font:600 12px system-ui;color:#fff;background:rgba(0,0,0,.5);padding:7px 14px;border-radius:999px;user-select:none}
+.hud b{color:#C9A84C}
+.nav{position:fixed;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
+#prev{left:16px}#next{right:16px}
+</style></head><body>
+<div class="stage">${pages}</div>
+<button class="nav" id="prev" aria-label="이전">‹</button>
+<button class="nav" id="next" aria-label="다음">›</button>
+<div class="hud">← → 넘기기 · <b><span id="cur">1</span> / ${fragments.length}</b></div>
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));var i=0;
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720)*0.9;pages.forEach(function(p){p.style.transform='scale('+s+')';p.style.transformOrigin='center';});}
+  function show(n){i=(n+pages.length)%pages.length;pages.forEach(function(p,k){p.classList.toggle('active',k===i);});document.getElementById('cur').textContent=i+1;}
+  document.getElementById('prev').addEventListener('click',function(){show(i-1);});
+  document.getElementById('next').addEventListener('click',function(){show(i+1);});
+  addEventListener('keydown',function(e){if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
+  addEventListener('resize',fit);fit();show(0);
+})();
+</script></body></html>`;
 }
 
 // 모드B HTML 결과 프리뷰 — 1280x720 슬라이드를 컨테이너 폭에 맞춰 스케일한 sandbox iframe.
