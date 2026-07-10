@@ -267,8 +267,17 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   React.useEffect(() => {
     setOpenaiKey(localStorage.getItem(OPENAI_KEY_STORAGE) || "");
     setGoogleKey(localStorage.getItem(GOOGLE_KEY_STORAGE) || "");
-    // 저장된 작품 로드 (실패해도 앱은 계속)
-    loadProjectsFromDb().then(setProjects).catch(() => setProjects([]));
+    // 저장된 작품 로드 (실패해도 앱은 계속). 초기 로드가 이른 저장을 덮어쓰지 않도록 id별 최신본 병합.
+    loadProjectsFromDb()
+      .then((loaded) => setProjects((prev) => {
+        const byId = new Map<string, Project>();
+        for (const p of [...loaded, ...prev]) {
+          const ex = byId.get(p.id);
+          if (!ex || new Date(p.savedAt).getTime() > new Date(ex.savedAt).getTime()) byId.set(p.id, p);
+        }
+        return [...byId.values()].sort((a, b) => new Date(b.savedAt).getTime() - new Date(a.savedAt).getTime());
+      }))
+      .catch(() => { /* 로드 실패 시 기존 상태 유지 */ });
   }, []);
 
   // 보관함 첫 사용 시 용량 안내 1회
@@ -708,10 +717,11 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
   const persist = async (status: ProjectStatus, opts?: { silent?: boolean }) => {
     if (!workspaceHasResult) return;
     const project = buildProject(status);
-    setCurrentProjectId(project.id);
-    setProjectStatus(status);
     try {
       await saveProjectToDb(project);
+      // 저장 성공 후에만 UI 상태 갱신 (실패 시 저장됨/ID를 남기지 않음)
+      setCurrentProjectId(project.id);
+      setProjectStatus(status);
       setProjects((prev) => [project, ...prev.filter((p) => p.id !== project.id)]);
       maybeShowCapacityNotice();
       if (!opts?.silent && status === "저장됨") {
@@ -737,8 +747,9 @@ export default function SlidesWizard({ presenton = [], designSystems = [] }: Pro
     if (!workspaceHasResult || running || outlining) return;
     const t = setTimeout(() => { void persistRef.current("임시", { silent: true }); }, 900);
     return () => clearTimeout(t);
+    // 결과 + 저장되는 메타데이터가 바뀌면 자동 임시저장 (deckTitle/content/mode/skill 등 포함)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [slides, htmlItems, tweaks, running, outlining]);
+  }, [slides, htmlItems, tweaks, running, outlining, deckTitle, content, mode, htmlSkill, slideCount, provider, selectedRef, selectedDs, customTemplates]);
 
   const saveProject = () => { void persist("저장됨"); };
 
