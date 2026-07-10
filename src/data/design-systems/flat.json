@@ -1,0 +1,26 @@
+{
+  "id": "flat",
+  "name": "Flat",
+  "palette": {
+    "primary": "#F2673C",
+    "accent": "#8B5CF6",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Two-dimensional minimalist style with vibrant colors, clean typography, and no 3D effects for fast, user-friendly interfaces.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

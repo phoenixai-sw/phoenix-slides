@@ -1,0 +1,27 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "palette": {
+    "primary": "#0070F3",
+    "accent": "#0070F3",
+    "bg": "#FFFFFF",
+    "text": "#171717",
+    "muted": "#666666"
+  },
+  "typography": {
+    "title": "Geist",
+    "body": "Geist",
+    "mono": "Geist Mono"
+  },
+  "grammar": "Vercel Dev Tools design reference inspired by public brand materials.",
+  "avoid": [
+    "Decorate with shadows or gradient fills on UI chrome.",
+    "Use Vercel blue as a primary CTA — black does that job.",
+    "Mix two accent colors on the same page.",
+    "Add icons to badges or buttons unless functionally required.",
+    "Use rounded-full radii on anything except avatars and pill badges."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

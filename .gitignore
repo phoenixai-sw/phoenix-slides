@@ -2,3 +2,22 @@ node_modules
 .next
 out
 .env*
+
+# 참조용 오픈소스 클론 (커밋 금지 — WORK_ORDER §1)
+_ref/
+
+# T1 렌더 하네스 산출물 (중간 파일)
+harvest/node_modules
+harvest/slide_*.html
+harvest/_html/
+harvest/_rendered.json
+harvest/_harvest-log.json
+harvest/_run-full.log
+harvest/_contact.png
+harvest/_contact.html
+
+# T2 design-system 수확 도구 산출물
+scripts/node_modules
+scripts/_swatches.html
+scripts/_swatches.png
+scripts/_ds-brand-count.txt

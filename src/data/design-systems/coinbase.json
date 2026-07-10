@@ -1,0 +1,27 @@
+{
+  "id": "coinbase",
+  "name": "Coinbase",
+  "palette": {
+    "primary": "#0052FF",
+    "accent": "#0052FF",
+    "bg": "#FFFFFF",
+    "text": "#0A0B0D",
+    "muted": "#5B616E"
+  },
+  "typography": {
+    "title": "Coinbase Display",
+    "body": "Coinbase Sans",
+    "mono": "Coinbase Mono"
+  },
+  "grammar": "Coinbase Fintech design reference inspired by public brand materials.",
+  "avoid": [
+    "Use a secondary brand color — blue does the work.",
+    "Decorate charts with gradient fills or glows.",
+    "Show prices in proportional figures.",
+    "Use rounded-full corners on primary CTAs; 12 px radius is the brand norm.",
+    "Cluster many CTAs; the user is making financial decisions — clarity wins."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

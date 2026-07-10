@@ -1,0 +1,26 @@
+{
+  "id": "brutalism",
+  "name": "Brutalism",
+  "palette": {
+    "primary": "#DD614C",
+    "accent": "#DAA144",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Darker Grotesque",
+    "body": "Darker Grotesque",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Raw, anti-design aesthetic inspired by concrete architecture with unadorned elements, jarring layouts, and functional minimalism.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

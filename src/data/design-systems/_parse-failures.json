@@ -1,0 +1,202 @@
+[
+  {
+    "source": "open-design",
+    "id": "airbnb",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "apple",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "atelier-zero",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "bugatti",
+    "error": "palette.accent invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "coinbase",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "cursor",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "default",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "elevenlabs",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "ferrari",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "figma",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "framer",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "hud",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "ibm",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "loom",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "lovable",
+    "error": "palette.accent invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "mission-control",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "nike",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "notion",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "ollama",
+    "error": "palette.accent invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "perplexity",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "posthog",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "raycast",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "revolut",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "runwayml",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "shopify",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "slack",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "spacex",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "spotify",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "starbucks",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "stripe",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "supabase",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "tom-modern",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "trading-terminal",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "uber",
+    "error": "palette.accent invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "urdu",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "vercel",
+    "error": "duplicate id (merged, kept open-codesign)"
+  },
+  {
+    "source": "open-design",
+    "id": "warm-editorial",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "warp",
+    "error": "palette.accent invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "wechat",
+    "error": "palette.primary invalid"
+  },
+  {
+    "source": "open-design",
+    "id": "x-ai",
+    "error": "palette.accent invalid"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "id": "openai",
+  "name": "OpenAI",
+  "palette": {
+    "primary": "#10a37f",
+    "accent": "#f5a623",
+    "bg": "#ffffff",
+    "text": "#0d0d0d",
+    "muted": "#1a1a1a"
+  },
+  "typography": {
+    "title": "Signifier",
+    "body": "Söhne",
+    "mono": "Söhne Mono"
+  },
+  "grammar": "OpenAI's product surface reads like a research lab dressed for the public — clinical, restrained, deliberately quiet. The page background is a true white (`#ffffff`) layered against a near-black ink (`#0d0d0d`) with a subtle teal undertone, so even the text feels slightly cooled rather than aggressively dark. The result is a chromatic neutrality that puts model output, code, and prose front and ce",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

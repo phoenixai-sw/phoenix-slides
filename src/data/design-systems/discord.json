@@ -1,0 +1,21 @@
+{
+  "id": "discord",
+  "name": "Discord",
+  "palette": {
+    "primary": "#5865f2",
+    "accent": "#00a8fc",
+    "bg": "#ffffff",
+    "text": "#00a8fc",
+    "muted": "#7289da"
+  },
+  "typography": {
+    "title": "gg sans",
+    "body": "gg sans",
+    "mono": "gg mono"
+  },
+  "grammar": "Discord's product is engineered for evenings, raids, and group voice — so the entire surface is dark-first. The default canvas is the deep `Background Primary` (`#313338` light theme, `#1e1f22` dark theme), with chat columns layered on slightly lighter or darker shades to denote channels, threads, and side panels. The signature **Blurple** (`#5865f2`) is reserved for the brand mark, primary CTAs, ",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

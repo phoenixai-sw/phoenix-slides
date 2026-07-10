@@ -1,0 +1,26 @@
+{
+  "id": "contemporary",
+  "name": "Contemporary",
+  "palette": {
+    "primary": "#C800DF",
+    "accent": "#E60076",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Jost",
+    "body": "Jost",
+    "mono": "Overpass Mono"
+  },
+  "grammar": "Current-era minimalist design with bento grids, dark mode support, and high-performance accessible layouts.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

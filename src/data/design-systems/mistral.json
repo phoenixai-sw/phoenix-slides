@@ -1,0 +1,27 @@
+{
+  "id": "mistral",
+  "name": "Mistral",
+  "palette": {
+    "primary": "#FA520F",
+    "accent": "#FA520F",
+    "bg": "#FAF7F2",
+    "text": "#0F0E0E",
+    "muted": "#5C5A55"
+  },
+  "typography": {
+    "title": "GT America",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Mistral AI design reference inspired by public brand materials.",
+  "avoid": [
+    "Use a cool gray background — the brand is warm.",
+    "Apply the flame gradient to UI chrome (buttons, cards).",
+    "Use a bold (700+) display weight.",
+    "Stack multiple competing accent colors; flame-orange does the job.",
+    "Add drop shadows to inline content."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

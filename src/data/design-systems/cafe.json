@@ -1,0 +1,26 @@
+{
+  "id": "cafe",
+  "name": "Cafe",
+  "palette": {
+    "primary": "#5D4432",
+    "accent": "#E9E3DD",
+    "bg": "#F9F7F5",
+    "text": "#3E2B1E",
+    "muted": "#F9F7F5"
+  },
+  "typography": {
+    "title": "Poppins",
+    "body": "Poppins",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Cozy cafe-inspired interface with warm tones, soft typography, and clean layouts for a relaxed browsing experience.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

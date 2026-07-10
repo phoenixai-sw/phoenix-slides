@@ -1,0 +1,21 @@
+{
+  "id": "superhuman",
+  "name": "Superhuman",
+  "palette": {
+    "primary": "#cbb7fb",
+    "accent": "#714cb6",
+    "bg": "#ffffff",
+    "text": "#292827",
+    "muted": "#e9e5dd"
+  },
+  "typography": {
+    "title": "Super Sans VF",
+    "body": "Super Sans VF",
+    "mono": "monospace"
+  },
+  "grammar": "Superhuman's website feels like opening a luxury envelope — predominantly white, immaculately clean, with a single dramatic gesture of color that commands attention. The hero section is a cinematic purple gradient, a deep twilight wash of `#1b1938` that evokes the moment just before dawn, overlaid with confident white typography. Below this dramatic entrance, the rest of the site is almost entirel",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

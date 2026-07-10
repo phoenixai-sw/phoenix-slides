@@ -1,0 +1,26 @@
+{
+  "id": "fantasy",
+  "name": "Fantasy",
+  "palette": {
+    "primary": "#0250CC",
+    "accent": "#FDC800",
+    "bg": "#FFFFFF",
+    "text": "#111827",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "New Rocker",
+    "body": "New Rocker",
+    "mono": "IBM Plex Mono"
+  },
+  "grammar": "Game-inspired fantasy aesthetic with bold, premium visuals, rich color palettes, and immersive thematic elements.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

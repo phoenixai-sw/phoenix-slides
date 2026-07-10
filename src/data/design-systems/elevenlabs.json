@@ -1,0 +1,27 @@
+{
+  "id": "elevenlabs",
+  "name": "ElevenLabs",
+  "palette": {
+    "primary": "#000000",
+    "accent": "#000000",
+    "bg": "#FFFFFF",
+    "text": "#0A0A0A",
+    "muted": "#737373"
+  },
+  "typography": {
+    "title": "Söhne",
+    "body": "Söhne",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "ElevenLabs AI design reference inspired by public brand materials.",
+  "avoid": [
+    "Introduce a brand accent color — the brand is rigorously monochrome.",
+    "Decorate with gradients or glows.",
+    "Use bold (700+) weights on display copy.",
+    "Color the waveforms; they stay gray.",
+    "Cluster CTAs; one primary action per band."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "spacex",
+  "name": "SpaceX",
+  "palette": {
+    "primary": "#FFFFFF",
+    "accent": "#005288",
+    "bg": "#000000",
+    "text": "#FFFFFF",
+    "muted": "#A7A7A7"
+  },
+  "typography": {
+    "title": "D-DIN Condensed",
+    "body": "D-DIN",
+    "mono": "ui-monospace"
+  },
+  "grammar": "SpaceX Tech design reference inspired by public brand materials.",
+  "avoid": [
+    "Round any corners — the brand is rectilinear.",
+    "Add color anywhere outside the wordmark.",
+    "Decorate with gradients, glows, or shadows.",
+    "Use a serif typeface; D-DIN/condensed-sans is the language.",
+    "Stack multiple CTAs in a hero — one is enough."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

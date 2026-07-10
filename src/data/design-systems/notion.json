@@ -1,0 +1,27 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "palette": {
+    "primary": "#000000",
+    "accent": "#2383E2",
+    "bg": "#FFFFFF",
+    "text": "#37352F",
+    "muted": "#787774"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "iA Writer Mono"
+  },
+  "grammar": "Notion Productivity design reference inspired by public brand materials.",
+  "avoid": [
+    "Use pure black (`#000000`) for body copy.",
+    "Stack heavy borders or shadows on inline content.",
+    "Add color to UI chrome — keep accents to the rare blue link.",
+    "Reflow content into multi-column layouts; Notion is single-column.",
+    "Use cool grays — the palette is warm."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

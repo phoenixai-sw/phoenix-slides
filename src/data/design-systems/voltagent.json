@@ -1,0 +1,21 @@
+{
+  "id": "voltagent",
+  "name": "VoltAgent",
+  "palette": {
+    "primary": "#00d992",
+    "accent": "#008b00",
+    "bg": "#f2f2f2",
+    "text": "#10b981",
+    "muted": "#00d992"
+  },
+  "typography": {
+    "title": "system-ui",
+    "body": "Inter",
+    "mono": "SFMono-Regular"
+  },
+  "grammar": "VoltAgent's interface is a deep-space command terminal for the AI age — a developer-facing darkness built on near-pure-black surfaces (`#050507`) where the only interruption is the electric pulse of emerald green energy. The entire experience evokes the feeling of staring into a high-powered IDE at 2am: dark, focused, and alive with purpose. This is not a friendly SaaS landing page — it's an engin",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "claymorphism",
+  "name": "Claymorphism",
+  "palette": {
+    "primary": "#3B82F6",
+    "accent": "#FFFFFF",
+    "bg": "#FFFFFF",
+    "text": "#1C398E",
+    "muted": "#FFFFFF"
+  },
+  "typography": {
+    "title": "Poppins",
+    "body": "Montserrat",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Soft, rounded 3D-like shapes mimicking malleable clay with playful, puffy elements and colorful surfaces.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

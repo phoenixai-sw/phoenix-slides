@@ -1,0 +1,27 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "palette": {
+    "primary": "#3ECF8E",
+    "accent": "#3ECF8E",
+    "bg": "#1C1C1C",
+    "text": "#EDEDED",
+    "muted": "#A0A0A0"
+  },
+  "typography": {
+    "title": "Custom Display",
+    "body": "Custom Sans",
+    "mono": "Source Code Pro"
+  },
+  "grammar": "Supabase Dev Tools design reference inspired by public brand materials.",
+  "avoid": [
+    "Use a second accent color; mint green does the whole job.",
+    "Use pure black backgrounds — Supabase greys are warm.",
+    "Add drop shadows to inline content; rely on background tone.",
+    "Decorate with neon glows or gradients on UI chrome.",
+    "Use proportional digits in dense data tables."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

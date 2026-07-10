@@ -1,0 +1,2700 @@
+[
+  {
+    "id": "phoenix-3d-agent",
+    "name": "3D 에이전트 그래프",
+    "category": "3d",
+    "palette": {
+      "primary": "#C9A84C",
+      "accent": "#F1592A",
+      "bg": "#0A0F1C",
+      "text": "#F5F3EC",
+      "muted": "#8896B0"
+    },
+    "typography": {
+      "title": "Pretendard",
+      "body": "Pretendard",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "phoenix-3d-bible",
+    "license": "Phoenix"
+  },
+  {
+    "id": "agentic",
+    "name": "Agentic",
+    "category": "brand",
+    "palette": {
+      "primary": "#FF5701",
+      "accent": "#F6F6F1",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Playfair Display",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "airbnb",
+    "name": "Airbnb",
+    "category": "brand",
+    "palette": {
+      "primary": "#FF385C",
+      "accent": "#FF385C",
+      "bg": "#FFFFFF",
+      "text": "#222222",
+      "muted": "#717171"
+    },
+    "typography": {
+      "title": "Cereal",
+      "body": "Cereal",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "airtable",
+    "name": "Airtable",
+    "category": "brand",
+    "palette": {
+      "primary": "#1b61c9",
+      "accent": "#006400",
+      "bg": "#ffffff",
+      "text": "#181d26",
+      "muted": "#333333"
+    },
+    "typography": {
+      "title": "Haas Groot Disp",
+      "body": "Haas",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "ant",
+    "name": "Ant",
+    "category": "brand",
+    "palette": {
+      "primary": "#1677FF",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "category": "brand",
+    "palette": {
+      "primary": "#0071E3",
+      "accent": "#0071E3",
+      "bg": "#FFFFFF",
+      "text": "#1D1D1F",
+      "muted": "#6E6E73"
+    },
+    "typography": {
+      "title": "SF Pro Display",
+      "body": "SF Pro Text",
+      "mono": "SF Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "application",
+    "name": "Application",
+    "category": "brand",
+    "palette": {
+      "primary": "#9333EA",
+      "accent": "#A855F7",
+      "bg": "#FFFFFF",
+      "text": "#09090B",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "arc",
+    "name": "Arc Browser",
+    "category": "brand",
+    "palette": {
+      "primary": "#ff5f5f",
+      "accent": "#ff7e5f",
+      "bg": "#fafafa",
+      "text": "#1a1a1f",
+      "muted": "#54545a"
+    },
+    "typography": {
+      "title": "Argent CF",
+      "body": "Inter",
+      "mono": "Berkeley Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "artistic",
+    "name": "Artistic",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Limelight",
+      "body": "Limelight",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "bento",
+    "name": "Bento",
+    "category": "brand",
+    "palette": {
+      "primary": "#FAD4C0",
+      "accent": "#80A1C1",
+      "bg": "#FFF5E6",
+      "text": "#111827",
+      "muted": "#FFF5E6"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "binance",
+    "name": "Binance.US",
+    "category": "brand",
+    "palette": {
+      "primary": "#F0B90B",
+      "accent": "#FFD000",
+      "bg": "#FFFFFF",
+      "text": "#1E2026",
+      "muted": "#FFD000"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "bmw",
+    "name": "BMW",
+    "category": "brand",
+    "palette": {
+      "primary": "#1c69d4",
+      "accent": "#0653b6",
+      "bg": "#ffffff",
+      "text": "#1c69d4",
+      "muted": "#757575"
+    },
+    "typography": {
+      "title": "BMWTypeNextLatin Light",
+      "body": "BMWTypeNextLatin",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "bmw-m",
+    "name": "BMW M",
+    "category": "brand",
+    "palette": {
+      "primary": "#0066b1",
+      "accent": "#f4b400",
+      "bg": "#ffffff",
+      "text": "#262626",
+      "muted": "#1a1a1a"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "bold",
+    "name": "Bold",
+    "category": "brand",
+    "palette": {
+      "primary": "#0077BC",
+      "accent": "#009866",
+      "bg": "#111111",
+      "text": "#111827",
+      "muted": "#111111"
+    },
+    "typography": {
+      "title": "Archivo Black",
+      "body": "Archivo Black",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "brutalism",
+    "name": "Brutalism",
+    "category": "brand",
+    "palette": {
+      "primary": "#DD614C",
+      "accent": "#DAA144",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Darker Grotesque",
+      "body": "Darker Grotesque",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cafe",
+    "name": "Cafe",
+    "category": "brand",
+    "palette": {
+      "primary": "#5D4432",
+      "accent": "#E9E3DD",
+      "bg": "#F9F7F5",
+      "text": "#3E2B1E",
+      "muted": "#F9F7F5"
+    },
+    "typography": {
+      "title": "Poppins",
+      "body": "Poppins",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cal",
+    "name": "Cal.com",
+    "category": "brand",
+    "palette": {
+      "primary": "#0099ff",
+      "accent": "#0099ff",
+      "bg": "#ffffff",
+      "text": "#242424",
+      "muted": "#898989"
+    },
+    "typography": {
+      "title": "Cal Sans",
+      "body": "Inter",
+      "mono": "Roboto Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cal-com",
+    "name": "Cal.com",
+    "category": "brand",
+    "palette": {
+      "primary": "#111827",
+      "accent": "#292929",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#6B7280"
+    },
+    "typography": {
+      "title": "Cal Sans",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "canva",
+    "name": "Canva",
+    "category": "brand",
+    "palette": {
+      "primary": "#7d2ae8",
+      "accent": "#00c4cc",
+      "bg": "#ffffff",
+      "text": "#ff5757",
+      "muted": "#00c4cc"
+    },
+    "typography": {
+      "title": "Canva Sans",
+      "body": "Canva Sans",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cisco",
+    "name": "Cisco",
+    "category": "brand",
+    "palette": {
+      "primary": "#049fd9",
+      "accent": "#005073",
+      "bg": "#e8ebf1",
+      "text": "#049fd9",
+      "muted": "#64bbe3"
+    },
+    "typography": {
+      "title": "CiscoSansTT",
+      "body": "CiscoSansTT",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "claude",
+    "name": "Claude (Anthropic)",
+    "category": "brand",
+    "palette": {
+      "primary": "#c96442",
+      "accent": "#dedc01",
+      "bg": "#f5f4ed",
+      "text": "#141413",
+      "muted": "#d97757"
+    },
+    "typography": {
+      "title": "Anthropic Serif",
+      "body": "Anthropic Sans",
+      "mono": "Anthropic Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "clay",
+    "name": "Clay",
+    "category": "brand",
+    "palette": {
+      "primary": "#fbbd41",
+      "accent": "#0089ad",
+      "bg": "#ffffff",
+      "text": "#000000",
+      "muted": "#9f9b93"
+    },
+    "typography": {
+      "title": "Roobert",
+      "body": "Roobert",
+      "mono": "Space Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "claymorphism",
+    "name": "Claymorphism",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#FFFFFF",
+      "bg": "#FFFFFF",
+      "text": "#1C398E",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Poppins",
+      "body": "Montserrat",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "clean",
+    "name": "Clean",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Poppins",
+      "body": "Roboto",
+      "mono": "Inconsolata"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse",
+    "category": "brand",
+    "palette": {
+      "primary": "#166534",
+      "accent": "#4f5100",
+      "bg": "#faff69",
+      "text": "#161600",
+      "muted": "#faff69"
+    },
+    "typography": {
+      "title": "Basier",
+      "body": "Inter",
+      "mono": "Inconsolata"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cohere",
+    "name": "Cohere",
+    "category": "brand",
+    "palette": {
+      "primary": "#1863dc",
+      "accent": "#9b60aa",
+      "bg": "#ffffff",
+      "text": "#000000",
+      "muted": "#9b60aa"
+    },
+    "typography": {
+      "title": "CohereText",
+      "body": "Unica77 Cohere Web",
+      "mono": "CohereMono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "coinbase",
+    "name": "Coinbase",
+    "category": "brand",
+    "palette": {
+      "primary": "#0052FF",
+      "accent": "#0052FF",
+      "bg": "#FFFFFF",
+      "text": "#0A0B0D",
+      "muted": "#5B616E"
+    },
+    "typography": {
+      "title": "Coinbase Display",
+      "body": "Coinbase Sans",
+      "mono": "Coinbase Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "colorful",
+    "name": "Colorful",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "composio",
+    "name": "Composio",
+    "category": "brand",
+    "palette": {
+      "primary": "#00ffff",
+      "accent": "#00ffff",
+      "bg": "#ffffff",
+      "text": "#444444",
+      "muted": "#444444"
+    },
+    "typography": {
+      "title": "abcDiatype",
+      "body": "abcDiatype",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "contemporary",
+    "name": "Contemporary",
+    "category": "brand",
+    "palette": {
+      "primary": "#C800DF",
+      "accent": "#E60076",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Jost",
+      "body": "Jost",
+      "mono": "Overpass Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "corporate",
+    "name": "Corporate",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Poppins",
+      "body": "Open Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cosmic",
+    "name": "Cosmic",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Audiowide",
+      "body": "Audiowide",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "creative",
+    "name": "Creative",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Bangers",
+      "body": "Bangers",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "category": "brand",
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#A6A6A6",
+      "bg": "#000000",
+      "text": "#F5F5F5",
+      "muted": "#888888"
+    },
+    "typography": {
+      "title": "GT America",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "dashboard",
+    "name": "Dashboard",
+    "category": "brand",
+    "palette": {
+      "primary": "#0C5CAB",
+      "accent": "#0A4A8A",
+      "bg": "#09090B",
+      "text": "#FAFAFA",
+      "muted": "#09090B"
+    },
+    "typography": {
+      "title": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Sans"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "category": "brand",
+    "palette": {
+      "primary": "#5865f2",
+      "accent": "#00a8fc",
+      "bg": "#ffffff",
+      "text": "#00a8fc",
+      "muted": "#7289da"
+    },
+    "typography": {
+      "title": "gg sans",
+      "body": "gg sans",
+      "mono": "gg mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "dithered",
+    "name": "Dithered",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Space Grotesk",
+      "body": "Open Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "doodle",
+    "name": "Doodle",
+    "category": "brand",
+    "palette": {
+      "primary": "#49B6E5",
+      "accent": "#263D5B",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Delius Swash Caps",
+      "body": "Delius Swash Caps",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "dramatic",
+    "name": "Dramatic",
+    "category": "brand",
+    "palette": {
+      "primary": "#8B5CF6",
+      "accent": "#F43F5E",
+      "bg": "#09090B",
+      "text": "#FAFAFA",
+      "muted": "#09090B"
+    },
+    "typography": {
+      "title": "Outfit",
+      "body": "Outfit",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "duolingo",
+    "name": "Duolingo",
+    "category": "brand",
+    "palette": {
+      "primary": "#58cc02",
+      "accent": "#58a700",
+      "bg": "#dbf8c5",
+      "text": "#1cb0f6",
+      "muted": "#f7f7f7"
+    },
+    "typography": {
+      "title": "Feather Bold",
+      "body": "Mona Sans",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "editorial",
+    "name": "Editorial",
+    "category": "brand",
+    "palette": {
+      "primary": "#111111",
+      "accent": "#F1F1F1",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Gelasio",
+      "body": "Gelasio",
+      "mono": "Ubuntu Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "elegant",
+    "name": "Elegant",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Google Sans",
+      "body": "Google Sans",
+      "mono": "Anonymous Pro"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "brand",
+    "palette": {
+      "primary": "#000000",
+      "accent": "#000000",
+      "bg": "#FFFFFF",
+      "text": "#0A0A0A",
+      "muted": "#737373"
+    },
+    "typography": {
+      "title": "Söhne",
+      "body": "Söhne",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "energetic",
+    "name": "Energetic",
+    "category": "brand",
+    "palette": {
+      "primary": "#EA580B",
+      "accent": "#F59E0B",
+      "bg": "#FDBA74",
+      "text": "#EA580C",
+      "muted": "#FDBA74"
+    },
+    "typography": {
+      "title": "Limelight",
+      "body": "Limelight",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "enterprise",
+    "name": "Enterprise",
+    "category": "brand",
+    "palette": {
+      "primary": "#072C2C",
+      "accent": "#FF5F03",
+      "bg": "#EDEADE",
+      "text": "#111827",
+      "muted": "#EDEADE"
+    },
+    "typography": {
+      "title": "Oswald",
+      "body": "Ubuntu",
+      "mono": "Ubuntu Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "expo",
+    "name": "Expo",
+    "category": "brand",
+    "palette": {
+      "primary": "#0d74ce",
+      "accent": "#476cff",
+      "bg": "#f0f0f3",
+      "text": "#1c2024",
+      "muted": "#f0f0f3"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "expressive",
+    "name": "Expressive",
+    "category": "brand",
+    "palette": {
+      "primary": "#DB2777",
+      "accent": "#2563EB",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "IBM Plex Mono",
+      "body": "IBM Plex Mono",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "fantasy",
+    "name": "Fantasy",
+    "category": "brand",
+    "palette": {
+      "primary": "#0250CC",
+      "accent": "#FDC800",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "New Rocker",
+      "body": "New Rocker",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari",
+    "category": "brand",
+    "palette": {
+      "primary": "#DA291C",
+      "accent": "#DA291C",
+      "bg": "#000000",
+      "text": "#FFFFFF",
+      "muted": "#9A9A9A"
+    },
+    "typography": {
+      "title": "Ferrari Sans",
+      "body": "Ferrari Sans",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "figma",
+    "name": "Figma",
+    "category": "brand",
+    "palette": {
+      "primary": "#0D99FF",
+      "accent": "#A259FF",
+      "bg": "#FFFFFF",
+      "text": "#1E1E1E",
+      "muted": "#757575"
+    },
+    "typography": {
+      "title": "Whyte",
+      "body": "Whyte",
+      "mono": "Whyte Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "flat",
+    "name": "Flat",
+    "category": "brand",
+    "palette": {
+      "primary": "#F2673C",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "category": "brand",
+    "palette": {
+      "primary": "#0099FF",
+      "accent": "#0099FF",
+      "bg": "#FFFFFF",
+      "text": "#0F0F0F",
+      "muted": "#6B6B6B"
+    },
+    "typography": {
+      "title": "Inter Display",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "friendly",
+    "name": "Friendly",
+    "category": "brand",
+    "palette": {
+      "primary": "#F2D9DC",
+      "accent": "#D9F2D8",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Noto Serif Display",
+      "body": "Noto Serif Display",
+      "mono": "Space Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "futuristic",
+    "name": "Futuristic",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Audiowide",
+      "body": "Roboto",
+      "mono": "Anonymous Pro"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "category": "brand",
+    "palette": {
+      "primary": "#0969da",
+      "accent": "#9a6700",
+      "bg": "#ffffff",
+      "text": "#1f2328",
+      "muted": "#f6f8fa"
+    },
+    "typography": {
+      "title": "system-ui",
+      "body": "-apple-system",
+      "mono": "ui-monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "glassmorphism",
+    "name": "Glassmorphism",
+    "category": "brand",
+    "palette": {
+      "primary": "#1856FF",
+      "accent": "#3A344E",
+      "bg": "#FFFFFF",
+      "text": "#141414",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Plus Jakarta Sans",
+      "body": "Plus Jakarta Sans",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "gradient",
+    "name": "Gradient",
+    "category": "brand",
+    "palette": {
+      "primary": "#990FFA",
+      "accent": "#E60076",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Space Grotesk",
+      "body": "Montserrat",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "hashicorp",
+    "name": "HashiCorp",
+    "category": "brand",
+    "palette": {
+      "primary": "#7b42bc",
+      "accent": "#ffcf25",
+      "bg": "#f1f2f3",
+      "text": "#000000",
+      "muted": "#f1f2f3"
+    },
+    "typography": {
+      "title": "HashiCorp Sans",
+      "body": "__hashicorpSans_96f0ca",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "huggingface",
+    "name": "Hugging Face",
+    "category": "brand",
+    "palette": {
+      "primary": "#ffd21e",
+      "accent": "#f59e0b",
+      "bg": "#fff4cc",
+      "text": "#0d1117",
+      "muted": "#374151"
+    },
+    "typography": {
+      "title": "IBM Plex Mono",
+      "body": "Source Sans Pro",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "ibm",
+    "name": "IBM",
+    "category": "brand",
+    "palette": {
+      "primary": "#0F62FE",
+      "accent": "#0F62FE",
+      "bg": "#FFFFFF",
+      "text": "#161616",
+      "muted": "#525252"
+    },
+    "typography": {
+      "title": "IBM Plex Sans",
+      "body": "IBM Plex Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "intercom",
+    "name": "Intercom",
+    "category": "brand",
+    "palette": {
+      "primary": "#ff5600",
+      "accent": "#65b5ff",
+      "bg": "#ffffff",
+      "text": "#111111",
+      "muted": "#313130"
+    },
+    "typography": {
+      "title": "Saans",
+      "body": "Saans",
+      "mono": "SaansMono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "kami",
+    "name": "kami (紙 / 纸)",
+    "category": "brand",
+    "palette": {
+      "primary": "#1B365D",
+      "accent": "#2D5A8A",
+      "bg": "#f5f4ed",
+      "text": "#1B365D",
+      "muted": "#e8e6dc"
+    },
+    "typography": {
+      "title": "Macro tokens (font",
+      "body": "Macro tokens (font",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "kraken",
+    "name": "Kraken",
+    "category": "brand",
+    "palette": {
+      "primary": "#7132f5",
+      "accent": "#026b3f",
+      "bg": "#ffffff",
+      "text": "#7132f5",
+      "muted": "#5741d8"
+    },
+    "typography": {
+      "title": "Kraken-Brand",
+      "body": "Kraken-Product",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "lamborghini",
+    "name": "Lamborghini",
+    "category": "brand",
+    "palette": {
+      "primary": "#FFC000",
+      "accent": "#917300",
+      "bg": "#FFFFFF",
+      "text": "#3860BE",
+      "muted": "#202020"
+    },
+    "typography": {
+      "title": "LamboType",
+      "body": "Open Sans",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "levels",
+    "name": "Levels",
+    "category": "brand",
+    "palette": {
+      "primary": "#27272A",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "category": "brand",
+    "palette": {
+      "primary": "#5E6AD2",
+      "accent": "#5E6AD2",
+      "bg": "#08090A",
+      "text": "#F7F8F8",
+      "muted": "#8A8F98"
+    },
+    "typography": {
+      "title": "Inter Display",
+      "body": "Inter",
+      "mono": "Berkeley Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "linear-app",
+    "name": "Linear",
+    "category": "brand",
+    "palette": {
+      "primary": "#5e6ad2",
+      "accent": "#7170ff",
+      "bg": "#f7f8f8",
+      "text": "#62666d",
+      "muted": "#28282c"
+    },
+    "typography": {
+      "title": "Inter Variable",
+      "body": "Inter Variable",
+      "mono": "Berkeley Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "lingo",
+    "name": "Lingo",
+    "category": "brand",
+    "palette": {
+      "primary": "#58CC02",
+      "accent": "#CE82FF",
+      "bg": "#FFFFFF",
+      "text": "#3C3C3C",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Nunito",
+      "body": "Nunito",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "luxury",
+    "name": "Luxury",
+    "category": "brand",
+    "palette": {
+      "primary": "#FAFAFA",
+      "accent": "#FAFAFA",
+      "bg": "#000000",
+      "text": "#FFFFFF",
+      "muted": "#000000"
+    },
+    "typography": {
+      "title": "Oswald",
+      "body": "Oswald",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "mastercard",
+    "name": "Mastercard",
+    "category": "brand",
+    "palette": {
+      "primary": "#EB001B",
+      "accent": "#CF4500",
+      "bg": "#F3F0EE",
+      "text": "#141413",
+      "muted": "#9A3A0A"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "MarkForMC",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "material",
+    "name": "Material",
+    "category": "brand",
+    "palette": {
+      "primary": "#6442D6",
+      "accent": "#C8B3FD",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Roboto",
+      "body": "Inter",
+      "mono": "Fira Code"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "meta",
+    "name": "Meta (Store)",
+    "category": "brand",
+    "palette": {
+      "primary": "#0064E0",
+      "accent": "#004BB9",
+      "bg": "#C8E4E8",
+      "text": "#0064E0",
+      "muted": "#ADD4E0"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "minimal",
+    "name": "Minimal",
+    "category": "brand",
+    "palette": {
+      "primary": "#0C0C09",
+      "accent": "#312C85",
+      "bg": "#F4F4F1",
+      "text": "#0C0C09",
+      "muted": "#F4F4F1"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Open Sans",
+      "mono": "Inconsolata"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "minimax",
+    "name": "MiniMax",
+    "category": "brand",
+    "palette": {
+      "primary": "#1456f0",
+      "accent": "#3daeff",
+      "bg": "#bfdbfe",
+      "text": "#222222",
+      "muted": "#ea5ec1"
+    },
+    "typography": {
+      "title": "Outfit",
+      "body": "DM Sans",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "mintlify",
+    "name": "Mintlify",
+    "category": "brand",
+    "palette": {
+      "primary": "#18E299",
+      "accent": "#c37d0d",
+      "bg": "#ffffff",
+      "text": "#0d0d0d",
+      "muted": "#0d0d0d"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "Geist Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "miro",
+    "name": "Miro",
+    "category": "brand",
+    "palette": {
+      "primary": "#5b76fe",
+      "accent": "#00b473",
+      "bg": "#ffffff",
+      "text": "#1c1c1e",
+      "muted": "#e3c5c5"
+    },
+    "typography": {
+      "title": "Roobert PRO Medium",
+      "body": "Noto Sans",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral",
+    "category": "brand",
+    "palette": {
+      "primary": "#FA520F",
+      "accent": "#FA520F",
+      "bg": "#FAF7F2",
+      "text": "#0F0E0E",
+      "muted": "#5C5A55"
+    },
+    "typography": {
+      "title": "GT America",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "mistral-ai",
+    "name": "Mistral AI",
+    "category": "brand",
+    "palette": {
+      "primary": "#fa520f",
+      "accent": "#ff8105",
+      "bg": "#ffd06a",
+      "text": "#1f1f1f",
+      "muted": "#fb6424"
+    },
+    "typography": {
+      "title": "Arial (custom)",
+      "body": "Arial (custom)",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "modern",
+    "name": "Modern",
+    "category": "brand",
+    "palette": {
+      "primary": "#553F83",
+      "accent": "#111111",
+      "bg": "#553F83",
+      "text": "#FFFFFF",
+      "muted": "#553F83"
+    },
+    "typography": {
+      "title": "IBM Plex Serif",
+      "body": "IBM Plex Serif",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "category": "brand",
+    "palette": {
+      "primary": "#00ed64",
+      "accent": "#00684a",
+      "bg": "#e8edeb",
+      "text": "#00684a",
+      "muted": "#00684a"
+    },
+    "typography": {
+      "title": "MongoDB Value Serif",
+      "body": "Euclid Circular A",
+      "mono": "Source Code Pro"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "mono",
+    "name": "Mono",
+    "category": "brand",
+    "palette": {
+      "primary": "#37F712",
+      "accent": "#00A6F4",
+      "bg": "#E7E5E4",
+      "text": "#78716B",
+      "muted": "#E7E5E4"
+    },
+    "typography": {
+      "title": "Space Mono",
+      "body": "Space Mono",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "neobrutalism",
+    "name": "Neobrutalism",
+    "category": "brand",
+    "palette": {
+      "primary": "#FDC800",
+      "accent": "#432DD7",
+      "bg": "#FBFBF9",
+      "text": "#1C293C",
+      "muted": "#FBFBF9"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "neon",
+    "name": "Neon",
+    "category": "brand",
+    "palette": {
+      "primary": "#BBF351",
+      "accent": "#00BCFF",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "STIX Two Text",
+      "body": "Roboto",
+      "mono": "Source Code Pro"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "neumorphism",
+    "name": "Neumorphism",
+    "category": "brand",
+    "palette": {
+      "primary": "#006666",
+      "accent": "#F1F2F5",
+      "bg": "#E7E5E4",
+      "text": "#1E2938",
+      "muted": "#E7E5E4"
+    },
+    "typography": {
+      "title": "Space Mono",
+      "body": "Space Mono",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "nike",
+    "name": "Nike",
+    "category": "brand",
+    "palette": {
+      "primary": "#000000",
+      "accent": "#FA5400",
+      "bg": "#FFFFFF",
+      "text": "#111111",
+      "muted": "#757575"
+    },
+    "typography": {
+      "title": "Nike Futura",
+      "body": "Helvetica Neue",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "notion",
+    "name": "Notion",
+    "category": "brand",
+    "palette": {
+      "primary": "#000000",
+      "accent": "#2383E2",
+      "bg": "#FFFFFF",
+      "text": "#37352F",
+      "muted": "#787774"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "iA Writer Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "nvidia",
+    "name": "NVIDIA",
+    "category": "brand",
+    "palette": {
+      "primary": "#76b900",
+      "accent": "#df6500",
+      "bg": "#ffffff",
+      "text": "#000000",
+      "muted": "#76b900"
+    },
+    "typography": {
+      "title": "NVIDIA-EMEA",
+      "body": "NVIDIA-EMEA",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "openai",
+    "name": "OpenAI",
+    "category": "brand",
+    "palette": {
+      "primary": "#10a37f",
+      "accent": "#f5a623",
+      "bg": "#ffffff",
+      "text": "#0d0d0d",
+      "muted": "#1a1a1a"
+    },
+    "typography": {
+      "title": "Signifier",
+      "body": "Söhne",
+      "mono": "Söhne Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "opencode-ai",
+    "name": "OpenCode",
+    "category": "brand",
+    "palette": {
+      "primary": "#007aff",
+      "accent": "#0056b3",
+      "bg": "#fdfcfc",
+      "text": "#201d1d",
+      "muted": "#9a9898"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "pacman",
+    "name": "Pacman",
+    "category": "brand",
+    "palette": {
+      "primary": "#2A3FE5",
+      "accent": "#F4B9B0",
+      "bg": "#000000",
+      "text": "#111827",
+      "muted": "#000000"
+    },
+    "typography": {
+      "title": "Press Start 2P",
+      "body": "Press Start 2P",
+      "mono": "Space Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "paper",
+    "name": "Paper",
+    "category": "brand",
+    "palette": {
+      "primary": "#111111",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Montserrat",
+      "body": "Roboto",
+      "mono": "PT Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "perspective",
+    "name": "Perspective",
+    "category": "brand",
+    "palette": {
+      "primary": "#00BD7D",
+      "accent": "#00BD7D",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Oswald",
+      "body": "Poppins",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "pinterest",
+    "name": "Pinterest",
+    "category": "brand",
+    "palette": {
+      "primary": "#e60023",
+      "accent": "#0866ff",
+      "bg": "#ffffff",
+      "text": "#211922",
+      "muted": "#000000"
+    },
+    "typography": {
+      "title": "Pin Sans",
+      "body": "Pin Sans",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "playstation",
+    "name": "PlayStation",
+    "category": "brand",
+    "palette": {
+      "primary": "#0070cc",
+      "accent": "#0068bd",
+      "bg": "#ffffff",
+      "text": "#0070cc",
+      "muted": "#1eaedb"
+    },
+    "typography": {
+      "title": "SST",
+      "body": "SST",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "posthog",
+    "name": "PostHog",
+    "category": "brand",
+    "palette": {
+      "primary": "#1D4AFF",
+      "accent": "#F54E00",
+      "bg": "#EEEFE9",
+      "text": "#151515",
+      "muted": "#5F5F5F"
+    },
+    "typography": {
+      "title": "MatterSQ",
+      "body": "MatterSQ",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "premium",
+    "name": "Premium",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "professional",
+    "name": "Professional",
+    "category": "brand",
+    "palette": {
+      "primary": "#FECE14",
+      "accent": "#000000",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Poppins",
+      "body": "Poppins",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "publication",
+    "name": "Publication",
+    "category": "brand",
+    "palette": {
+      "primary": "#A855F7",
+      "accent": "#0A1829",
+      "bg": "#FFFFFF",
+      "text": "#0A1829",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Oswald",
+      "body": "Nunito",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "raycast",
+    "name": "Raycast",
+    "category": "brand",
+    "palette": {
+      "primary": "#FF6363",
+      "accent": "#FF6363",
+      "bg": "#0D0D0D",
+      "text": "#F2F2F2",
+      "muted": "#8C8C8C"
+    },
+    "typography": {
+      "title": "Söhne",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "refined",
+    "name": "Refined",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Playfair Display",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "renault",
+    "name": "Renault",
+    "category": "brand",
+    "palette": {
+      "primary": "#EFDF00",
+      "accent": "#1883FD",
+      "bg": "#FFFFFF",
+      "text": "#000000",
+      "muted": "#F8EB4C"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "replicate",
+    "name": "Replicate",
+    "category": "brand",
+    "palette": {
+      "primary": "#ea2804",
+      "accent": "#dd4425",
+      "bg": "#ffffff",
+      "text": "#202020",
+      "muted": "#202020"
+    },
+    "typography": {
+      "title": "rb-freigeist-neue",
+      "body": "basier-square",
+      "mono": "jetbrains-mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "resend",
+    "name": "Resend",
+    "category": "brand",
+    "palette": {
+      "primary": "#ff801f",
+      "accent": "#ff5900",
+      "bg": "#f0f0f0",
+      "text": "#3b9eff",
+      "muted": "#ffa057"
+    },
+    "typography": {
+      "title": "domaine",
+      "body": "inter",
+      "mono": "commitMono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "retro",
+    "name": "Retro",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Macondo",
+      "body": "Macondo",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "revolut",
+    "name": "Revolut",
+    "category": "brand",
+    "palette": {
+      "primary": "#0666EB",
+      "accent": "#0666EB",
+      "bg": "#FFFFFF",
+      "text": "#191C1F",
+      "muted": "#6E7178"
+    },
+    "typography": {
+      "title": "Aeonik",
+      "body": "Aeonik",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "runwayml",
+    "name": "Runway",
+    "category": "brand",
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#FFFFFF",
+      "bg": "#000000",
+      "text": "#F5F5F5",
+      "muted": "#7A7A7A"
+    },
+    "typography": {
+      "title": "Söhne",
+      "body": "Söhne",
+      "mono": "Söhne Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "sanity",
+    "name": "Sanity",
+    "category": "brand",
+    "palette": {
+      "primary": "#f36458",
+      "accent": "#0052ef",
+      "bg": "#ffffff",
+      "text": "#0052ef",
+      "muted": "#000000"
+    },
+    "typography": {
+      "title": "waldenburgNormal",
+      "body": "waldenburgNormal",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "category": "brand",
+    "palette": {
+      "primary": "#6a5fc1",
+      "accent": "#ffb287",
+      "bg": "#ffffff",
+      "text": "#6a5fc1",
+      "muted": "#150f23"
+    },
+    "typography": {
+      "title": "Dammit Sans",
+      "body": "Rubik",
+      "mono": "Monaco"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "shadcn",
+    "name": "Shadcn",
+    "category": "brand",
+    "palette": {
+      "primary": "#000000",
+      "accent": "#111111",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Geist",
+      "body": "Geist",
+      "mono": "Fira Code"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "category": "brand",
+    "palette": {
+      "primary": "#008060",
+      "accent": "#008060",
+      "bg": "#FFFFFF",
+      "text": "#1A1A1A",
+      "muted": "#6D7175"
+    },
+    "typography": {
+      "title": "ABC Diatype",
+      "body": "Inter",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "simple",
+    "name": "Simple",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "skeumorphism",
+    "name": "Skeumorphism",
+    "category": "brand",
+    "palette": {
+      "primary": "#FA3C00",
+      "accent": "#F08321",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Germania One",
+      "body": "Roboto",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "sleek",
+    "name": "Sleek",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "spacex",
+    "name": "SpaceX",
+    "category": "brand",
+    "palette": {
+      "primary": "#FFFFFF",
+      "accent": "#005288",
+      "bg": "#000000",
+      "text": "#FFFFFF",
+      "muted": "#A7A7A7"
+    },
+    "typography": {
+      "title": "D-DIN Condensed",
+      "body": "D-DIN",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "spacious",
+    "name": "Spacious",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Montserrat",
+      "body": "Open Sans",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "category": "brand",
+    "palette": {
+      "primary": "#1DB954",
+      "accent": "#1ED760",
+      "bg": "#121212",
+      "text": "#FFFFFF",
+      "muted": "#B3B3B3"
+    },
+    "typography": {
+      "title": "Spotify Circular",
+      "body": "Spotify Circular",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "starbucks",
+    "name": "Starbucks",
+    "category": "brand",
+    "palette": {
+      "primary": "#006241",
+      "accent": "#D4E9E2",
+      "bg": "#FFFFFF",
+      "text": "#1E3932",
+      "muted": "#6E6E6E"
+    },
+    "typography": {
+      "title": "SoDo Sans",
+      "body": "SoDo Sans",
+      "mono": "ui-monospace"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "storytelling",
+    "name": "Storytelling",
+    "category": "brand",
+    "palette": {
+      "primary": "#3B82F6",
+      "accent": "#8B5CF6",
+      "bg": "#FFFFFF",
+      "text": "#111827",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Abril Fatface",
+      "body": "Inter",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "category": "brand",
+    "palette": {
+      "primary": "#635BFF",
+      "accent": "#00D4FF",
+      "bg": "#FFFFFF",
+      "text": "#0A2540",
+      "muted": "#425466"
+    },
+    "typography": {
+      "title": "Sohne",
+      "body": "Sohne",
+      "mono": "Sohne Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "category": "brand",
+    "palette": {
+      "primary": "#3ECF8E",
+      "accent": "#3ECF8E",
+      "bg": "#1C1C1C",
+      "text": "#EDEDED",
+      "muted": "#A0A0A0"
+    },
+    "typography": {
+      "title": "Custom Display",
+      "body": "Custom Sans",
+      "mono": "Source Code Pro"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "superhuman",
+    "name": "Superhuman",
+    "category": "brand",
+    "palette": {
+      "primary": "#cbb7fb",
+      "accent": "#714cb6",
+      "bg": "#ffffff",
+      "text": "#292827",
+      "muted": "#e9e5dd"
+    },
+    "typography": {
+      "title": "Super Sans VF",
+      "body": "Super Sans VF",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "tesla",
+    "name": "Tesla",
+    "category": "brand",
+    "palette": {
+      "primary": "#3E6AE1",
+      "accent": "#3E6AE1",
+      "bg": "#FFFFFF",
+      "text": "#3E6AE1",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Universal Sans Display",
+      "body": "Universal Sans Text",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "tetris",
+    "name": "Tetris",
+    "category": "brand",
+    "palette": {
+      "primary": "#1C202B",
+      "accent": "#7107E7",
+      "bg": "#DFE7FF",
+      "text": "#1C398E",
+      "muted": "#DFE7FF"
+    },
+    "typography": {
+      "title": "Bangers",
+      "body": "Bangers",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "theverge",
+    "name": "The Verge",
+    "category": "brand",
+    "palette": {
+      "primary": "#3cffd0",
+      "accent": "#5200ff",
+      "bg": "#ffffff",
+      "text": "#3860be",
+      "muted": "#3cffd0"
+    },
+    "typography": {
+      "title": "Manuka",
+      "body": "Manuka",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "together-ai",
+    "name": "Together AI",
+    "category": "brand",
+    "palette": {
+      "primary": "#ef2cc1",
+      "accent": "#bdbbff",
+      "bg": "#ffffff",
+      "text": "#ef2cc1",
+      "muted": "#fc4c02"
+    },
+    "typography": {
+      "title": "The Future",
+      "body": "The Future",
+      "mono": "PP Neue Montreal Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "totality-festival",
+    "name": "Totality Festival",
+    "category": "brand",
+    "palette": {
+      "primary": "#fff6df",
+      "accent": "#bdf4ff",
+      "bg": "#121318",
+      "text": "#e3e1e9",
+      "muted": "#bdf4ff"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "category": "brand",
+    "palette": {
+      "primary": "#0070F3",
+      "accent": "#0070F3",
+      "bg": "#FFFFFF",
+      "text": "#171717",
+      "muted": "#666666"
+    },
+    "typography": {
+      "title": "Geist",
+      "body": "Geist",
+      "mono": "Geist Mono"
+    },
+    "source": "open-codesign",
+    "license": "MIT"
+  },
+  {
+    "id": "vibrant",
+    "name": "Vibrant",
+    "category": "brand",
+    "palette": {
+      "primary": "#7C61D4",
+      "accent": "#EAAE87",
+      "bg": "#FFFFFF",
+      "text": "#2F281D",
+      "muted": "#FFFFFF"
+    },
+    "typography": {
+      "title": "Fascinate",
+      "body": "Noto Sans",
+      "mono": "Fira Code"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "vintage",
+    "name": "Vintage",
+    "category": "brand",
+    "palette": {
+      "primary": "#008080",
+      "accent": "#C0C0C0",
+      "bg": "#C0C0C0",
+      "text": "#000000",
+      "muted": "#C0C0C0"
+    },
+    "typography": {
+      "title": "Silkscreen",
+      "body": "Silkscreen",
+      "mono": "JetBrains Mono"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "vodafone",
+    "name": "Vodafone",
+    "category": "brand",
+    "palette": {
+      "primary": "#e60000",
+      "accent": "#ac1811",
+      "bg": "#ffffff",
+      "text": "#3860be",
+      "muted": "#f2f2f2"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Vodafone",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "voltagent",
+    "name": "VoltAgent",
+    "category": "brand",
+    "palette": {
+      "primary": "#00d992",
+      "accent": "#008b00",
+      "bg": "#f2f2f2",
+      "text": "#10b981",
+      "muted": "#00d992"
+    },
+    "typography": {
+      "title": "system-ui",
+      "body": "Inter",
+      "mono": "SFMono-Regular"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "webex",
+    "name": "Webex",
+    "category": "brand",
+    "palette": {
+      "primary": "#1170cf",
+      "accent": "#0353a8",
+      "bg": "#ffffff",
+      "text": "#1170cf",
+      "muted": "#9AA0A6"
+    },
+    "typography": {
+      "title": "Momentum",
+      "body": "Momentum",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "webflow",
+    "name": "Webflow",
+    "category": "brand",
+    "palette": {
+      "primary": "#146ef5",
+      "accent": "#3b89ff",
+      "bg": "#FFFFFF",
+      "text": "#080808",
+      "muted": "#7a3dff"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "wired",
+    "name": "WIRED",
+    "category": "brand",
+    "palette": {
+      "primary": "#057dbc",
+      "accent": "#057dbc",
+      "bg": "#ffffff",
+      "text": "#000000",
+      "muted": "#000000"
+    },
+    "typography": {
+      "title": "WiredDisplay",
+      "body": "WiredDisplay",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "wise",
+    "name": "Wise",
+    "category": "brand",
+    "palette": {
+      "primary": "#9fe870",
+      "accent": "#163300",
+      "bg": "#e2f6d5",
+      "text": "#0e0f0c",
+      "muted": "#454745"
+    },
+    "typography": {
+      "title": "Wise Sans",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "xiaohongshu",
+    "name": "Xiaohongshu",
+    "category": "brand",
+    "palette": {
+      "primary": "#FF2442",
+      "accent": "#FF2E4D",
+      "bg": "#FFFFFF",
+      "text": "#FF2E4D",
+      "muted": "#FF2E4D"
+    },
+    "typography": {
+      "title": "Inter",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "zapier",
+    "name": "Zapier",
+    "category": "brand",
+    "palette": {
+      "primary": "#ff4f00",
+      "accent": "#ff4f00",
+      "bg": "#fffefb",
+      "text": "#201515",
+      "muted": "#fffdf9"
+    },
+    "typography": {
+      "title": "Degular Display",
+      "body": "Inter",
+      "mono": "monospace"
+    },
+    "source": "open-design",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "phoenix-mag-dune",
+    "name": "듄",
+    "category": "magazine",
+    "palette": {
+      "primary": "#1F1A14",
+      "accent": "#B99770",
+      "bg": "#F0E6D2",
+      "text": "#1F1A14",
+      "muted": "#7E7461"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Noto Serif KR",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "phoenix-original",
+    "license": "Phoenix"
+  },
+  {
+    "id": "phoenix-mag-forest",
+    "name": "포레스트 잉크",
+    "category": "magazine",
+    "palette": {
+      "primary": "#1A2E1F",
+      "accent": "#5F8A5A",
+      "bg": "#F5F1E8",
+      "text": "#1A2E1F",
+      "muted": "#6C7A66"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Noto Serif KR",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "phoenix-original",
+    "license": "Phoenix"
+  },
+  {
+    "id": "phoenix-mag-indigo",
+    "name": "인디고 포슬린",
+    "category": "magazine",
+    "palette": {
+      "primary": "#0A1F3D",
+      "accent": "#4E82C8",
+      "bg": "#F1F3F5",
+      "text": "#0A1F3D",
+      "muted": "#5A6B82"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Noto Serif KR",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "phoenix-original",
+    "license": "Phoenix"
+  },
+  {
+    "id": "phoenix-mag-ink",
+    "name": "잉크 클래식",
+    "category": "magazine",
+    "palette": {
+      "primary": "#0A0A0B",
+      "accent": "#C9A84C",
+      "bg": "#F1EFEA",
+      "text": "#0A0A0B",
+      "muted": "#6E6A61"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Noto Serif KR",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "phoenix-original",
+    "license": "Phoenix"
+  },
+  {
+    "id": "phoenix-mag-kraft",
+    "name": "크래프트 페이퍼",
+    "category": "magazine",
+    "palette": {
+      "primary": "#2A1E13",
+      "accent": "#B07A3C",
+      "bg": "#EEDFC7",
+      "text": "#2A1E13",
+      "muted": "#8A7355"
+    },
+    "typography": {
+      "title": "Playfair Display",
+      "body": "Noto Serif KR",
+      "mono": "IBM Plex Mono"
+    },
+    "source": "phoenix-original",
+    "license": "Phoenix"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "id": "raycast",
+  "name": "Raycast",
+  "palette": {
+    "primary": "#FF6363",
+    "accent": "#FF6363",
+    "bg": "#0D0D0D",
+    "text": "#F2F2F2",
+    "muted": "#8C8C8C"
+  },
+  "typography": {
+    "title": "Söhne",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Raycast Productivity design reference inspired by public brand materials.",
+  "avoid": [
+    "Use a light theme as default; Raycast's identity is dark.",
+    "Cluster multiple coral elements; the accent should be rare.",
+    "Use heavy 700+ display weights; 600 is the brand's max.",
+    "Decorate with neon glows or hard color gradients.",
+    "Show the full app UI on marketing; show focused mockups instead."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

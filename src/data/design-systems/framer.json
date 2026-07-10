@@ -1,0 +1,27 @@
+{
+  "id": "framer",
+  "name": "Framer",
+  "palette": {
+    "primary": "#0099FF",
+    "accent": "#0099FF",
+    "bg": "#FFFFFF",
+    "text": "#0F0F0F",
+    "muted": "#6B6B6B"
+  },
+  "typography": {
+    "title": "Inter Display",
+    "body": "Inter",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Framer Design Tools design reference inspired by public brand materials.",
+  "avoid": [
+    "Ship a static page; Framer is a motion brand.",
+    "Use small (≤4 px) corner radii on chrome — the brand is rounded.",
+    "Cluster many CTAs; one or two primary actions per band.",
+    "Use serif type — the brand is geometric sans.",
+    "Underuse white space — section padding is generous."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

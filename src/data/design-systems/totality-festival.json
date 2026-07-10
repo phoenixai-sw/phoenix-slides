@@ -1,0 +1,21 @@
+{
+  "id": "totality-festival",
+  "name": "Totality Festival",
+  "palette": {
+    "primary": "#fff6df",
+    "accent": "#bdf4ff",
+    "bg": "#121318",
+    "text": "#e3e1e9",
+    "muted": "#bdf4ff"
+  },
+  "typography": {
+    "title": "Inter",
+    "body": "Inter",
+    "mono": "monospace"
+  },
+  "grammar": "> Surface: web",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

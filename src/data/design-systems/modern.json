@@ -1,0 +1,26 @@
+{
+  "id": "modern",
+  "name": "Modern",
+  "palette": {
+    "primary": "#553F83",
+    "accent": "#111111",
+    "bg": "#553F83",
+    "text": "#FFFFFF",
+    "muted": "#553F83"
+  },
+  "typography": {
+    "title": "IBM Plex Serif",
+    "body": "IBM Plex Serif",
+    "mono": "JetBrains Mono"
+  },
+  "grammar": "Contemporary editorial style with serif typography, minimal palettes, and clean layouts for polished digital products.",
+  "avoid": [
+    "Do not introduce off-palette colors when an existing token can solve the problem.",
+    "Do not flatten hierarchy by using the same type size/weight for all text.",
+    "Do not add decorative effects that reduce readability or accessibility.",
+    "Do not mix unrelated visual metaphors in the same interface."
+  ],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

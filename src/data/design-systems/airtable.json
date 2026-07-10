@@ -1,0 +1,21 @@
+{
+  "id": "airtable",
+  "name": "Airtable",
+  "palette": {
+    "primary": "#1b61c9",
+    "accent": "#006400",
+    "bg": "#ffffff",
+    "text": "#181d26",
+    "muted": "#333333"
+  },
+  "typography": {
+    "title": "Haas Groot Disp",
+    "body": "Haas",
+    "mono": "monospace"
+  },
+  "grammar": "Airtable's website is a clean, enterprise-friendly platform that communicates \"sophisticated simplicity\" through a white canvas with deep navy text (`#181d26`) and Airtable Blue (`#1b61c9`) as the primary interactive accent. The Haas font family (display + text variants) creates a Swiss-precision typography system with positive letter-spacing throughout.",
+  "avoid": [],
+  "category": "brand",
+  "source": "open-design",
+  "license": "Apache-2.0"
+}

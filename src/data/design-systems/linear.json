@@ -1,0 +1,27 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "palette": {
+    "primary": "#5E6AD2",
+    "accent": "#5E6AD2",
+    "bg": "#08090A",
+    "text": "#F7F8F8",
+    "muted": "#8A8F98"
+  },
+  "typography": {
+    "title": "Inter Display",
+    "body": "Inter",
+    "mono": "Berkeley Mono"
+  },
+  "grammar": "Linear Productivity design reference inspired by public brand materials.",
+  "avoid": [
+    "Use drop shadows for non-floating elements.",
+    "Add iconography to row items unless functionally required.",
+    "Switch to a warm gray; Linear's grays are cool.",
+    "Use the periwinkle as a background fill at full saturation — it's an accent.",
+    "Animate longer than 300 ms; Linear feels fast."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "figma",
+  "name": "Figma",
+  "palette": {
+    "primary": "#0D99FF",
+    "accent": "#A259FF",
+    "bg": "#FFFFFF",
+    "text": "#1E1E1E",
+    "muted": "#757575"
+  },
+  "typography": {
+    "title": "Whyte",
+    "body": "Whyte",
+    "mono": "Whyte Mono"
+  },
+  "grammar": "Figma Design Tools design reference inspired by public brand materials.",
+  "avoid": [
+    "Use the five brand colors as UI chrome inside the editor.",
+    "Make editor controls bigger to match marketing scale.",
+    "Apply gradients in the editor; flat fills only.",
+    "Use pure black; `#1E1E1E` is the brand text color.",
+    "Drop shadow editor panels — they live on hairline borders."
+  ],
+  "category": "brand",
+  "source": "open-codesign",
+  "license": "MIT"
+}
