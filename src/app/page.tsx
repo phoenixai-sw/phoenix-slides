@@ -29,8 +29,10 @@ export default function Page() {
           </Link>
         </div>
       </section>
-      <footer className="relative z-10 flex min-h-16 items-center justify-center border-t border-white/10 text-xs font-semibold text-white/60">
-        © Phoenix AI · phoenixai.kr
+      <footer className="relative z-10 flex min-h-16 items-center justify-center gap-4 border-t border-white/10 text-xs font-semibold text-white/60">
+        <span>© Phoenix AI · phoenixai.kr</span>
+        <span className="text-white/25">·</span>
+        <Link href="/licenses" className="hover:text-white">오픈소스 라이선스</Link>
       </footer>
     </main>
   );
